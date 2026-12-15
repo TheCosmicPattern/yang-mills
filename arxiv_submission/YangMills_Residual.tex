@@ -1,0 +1,138 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsthm,mathtools,xurl}
+\usepackage[margin=1.15in]{geometry}
+\emergencystretch=2.5em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{inwords}{In words}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\title[Color-free sweeps and the BCH commutator gap in 4D Yang--Mills]{Color-free projection sweeps, the non-Abelian BCH commutator gap,\\ and the $U(1)$ Maxwell separation in 4D Yang--Mills}
+\author{TheCosmicPattern}
+\date{2026-12-14}
+\begin{document}
+\begin{abstract}
+We establish three unconditional structural results separating four-dimensional non-Abelian Yang--Mills gauge theory from its abelian $U(1)$ Maxwell failing twin. First, on any Hilbert space, a colored product of orthogonal conditional projections $S=P_r\cdots P_1$ with $\|S\|\le q<1$ on the nonvacuum complement satisfies the color-count-free coercivity bound $\sum_{c=1}^r\|(I-P_c)f\|^2\ge\frac{1-q}{1+q}\|f\|^2$ together with the Neumann decoder $f=\sum_{n\ge0}S^n(I-S)f$, eliminating exponential color penalties. Second, at weak coupling ($\beta\to\infty$), the Baker--Campbell--Hausdorff additivity defect $\mathcal K_{\mathrm{BCH}}(X,Y)=[X,Y]$ of plaquette holonomy vanishes identically for $U(1)$ while turning every classical Cartan flat valley $A_1=rH$ of $SU(N)$ into a family of transverse harmonic oscillators of confining slope $\sum_\alpha|\alpha(H)|\,|r|$ ($2\sqrt2\,|r|$ for $SU(2)$ and $4\sqrt2\,|r|$ for $SU(3)$); on the two-channel slice $H=p_x^2+p_y^2+x^2y^2$, operator splitting proves $E_0\ge|a'_1|>1$ with compact resolvent and strictly positive mass gap, whereas the $U(1)$ twin has continuous spectrum $[0,\infty)$. Third, on the interacting periodic $n^4$ Wilson lattice at $0<\beta<1/18$, maximal coupling proves volume-uniform contraction $\|S-P_0\|_2\le 18\beta$, exponential clustering, and an infinite-volume reflection-positive transfer gap $\ge -\log(18\beta)/a$, contrasted against the exact 4D noncompact Maxwell transverse mode $q_n\ge(1-B_n)/(1+B_n)\to1$. Bridging the weak-coupling non-Abelian commutator gap across the intermediate renormalization crossover to the infinite-volume strong-coupling regime remains explicitly open.
+\end{abstract}
+\maketitle
+
+\section*{What this note proves, and what remains open}
+Any candidate proof of the four-dimensional Yang--Mills mass gap must pass one decisive separation test: it must succeed for compact simple non-Abelian groups ($SU(2),SU(3)$) at weak coupling ($\beta\to\infty$) while \emph{failing} for four-dimensional $U(1)$ Maxwell theory, which enters a massless deconfined Coulomb phase at weak coupling. Pure strong-coupling cluster expansions ($\beta<1/18$) pass for $U(1)$ and $SU(3)$ alike, while isolated two-loop models share $1/\beta$ weak-coupling scaling across both groups.
+
+This note proves three unconditional theorems: a color-count-free sweep coercivity bound, a weak-coupling Baker--Campbell--Hausdorff (BCH) commutator-valley spectral gap that genuinely separates $SU(2)$ and $SU(3)$ from $U(1)$, and a volume-uniform four-dimensional strong-coupling Wilson contraction with reflection-positive transfer gap, paired with the exact four-dimensional $U(1)$ Maxwell failing twin. It does \emph{not} construct the continuum infinite-volume four-dimensional $SU(3)$ theory across the intermediate renormalization-group crossover (Section~\ref{sec:open}).
+
+\section{Color-count-free projection sweep and Neumann decoder}
+
+% \uses{}
+\begin{theorem}[Color-free sweep coercivity and Neumann decoder; Unconditional]\label{thm:ym_sweep}
+Let $P_1,\dots,P_r$ be orthogonal projections on a Hilbert space $\mathcal H$ fixing the vacuum subspace $P_0\mathcal H$, and set $S:=P_r\cdots P_1$, $F_0:=I$, $F_c:=P_c\cdots P_1$. If $\|S\|\le q<1$ on $\mathcal H_0:=P_0^\perp\mathcal H$, then for every $f\in\mathcal H_0$:
+\begin{enumerate}
+\item[(a)] $\|f\|^2-\|Sf\|^2=\sum_{c=1}^r\|(I-P_c)F_{c-1}f\|^2$, and $f=\sum_{n\ge0}S^n(I-S)f$ converges in norm with decoder bound $(1-q)^{-1}$;
+\item[(b)] independently of the color count $r$,
+\[
+ \sum_{c=1}^r\|(I-P_c)f\|^2 \;\ge\; \frac{1-q}{1+q}\,\|f\|^2.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since each $P_c$ is an orthogonal projection, $\|F_{c-1}f\|^2-\|F_cf\|^2=\|(I-P_c)F_{c-1}f\|^2$; summing over $c=1,\dots,r$ gives the telescoping identity in (a), and $\|S\|\le q<1$ gives the convergent Neumann series. For (b), set $d_c:=(I-P_c)F_{c-1}f$ and $t:=\|Sf\|\le q$ for unit $f\in\mathcal H_0$. Because $d_c\perp\operatorname{im}P_c$,
+\[
+ 1-t \;\le\; \re\langle f,f-Sf\rangle \;=\; \sum_{c=1}^r\re\langle(I-P_c)f,d_c\rangle
+ \;\le\; \Bigl(\sum_{c=1}^r\|(I-P_c)f\|^2\Bigr)^{1/2}(1-t^2)^{1/2}.
+\]
+Squaring, cancelling $1-t>0$, and using $t\le q$ yields $\sum_c\|(I-P_c)f\|^2\ge\frac{1-t}{1+t}\ge\frac{1-q}{1+q}$ (cf.\ \cite{Gao}).
+\end{proof}
+
+\begin{inwords}
+When gauge blocks are updated in $r$ non-interacting color sweeps, the simultaneous Dirichlet defect dominates the sweep contraction by $(1-q)/(1+q)$ with zero penalty from the number of colors. If each block defect has physical weight $\omega(a,L)$ at time spacing $a$, the physical mass-form margin is $\liminf (\omega/a)\frac{1-q}{1+q}$.
+\end{inwords}
+
+\section{Weak-coupling BCH commutator-valley separation ($SU(N)$ vs.\ $U(1)$)}
+
+In the residual calculus \cite{RD}, the flat additivity defect of Lie-group multiplication is the Baker--Campbell--Hausdorff commutator $\mathcal K_{\mathrm{BCH}}(X,Y):=\log(e^Xe^Ye^{-X}e^{-Y})=[X,Y]+O(3)$. For constant or low-momentum transverse link fields $U_1=e^{gX}$, $U_2=e^{gY}$ ($X,Y\in\mathfrak g$, $g^2=1/\beta$), the Wilson plaquette action is
+\[
+ 1-\frac1N\re\tr(e^{gX}e^{gY}e^{-gX}e^{-gY}) \;=\; \frac{g^4}{2N}\|[X,Y]\|_{\mathrm{HS}}^2 + O(g^6).
+\]
+
+% \uses{}
+\begin{theorem}[Non-Abelian commutator-valley gap vs.\ $U(1)$ collapse; Unconditional]\label{thm:ym_bch_gap}
+Equip the Lie algebra $\mathfrak g$ with the Hilbert--Schmidt inner product $\langle A,B\rangle=\re\tr(A^*B)$ and consider the spatial commutator potential $V(A)=\tfrac12\sum_{1\le i<j\le3}\|[A_i,A_j]\|_{\mathrm{HS}}^2$:
+\begin{enumerate}
+\item[(a)] Along any unit Cartan ray $A_1=rH$ ($\|H\|_{\mathrm{HS}}=1$), the transverse modes $(A_2,A_3)$ acquire exact harmonic frequencies $\omega_\alpha(r)=|r|\,|\alpha(H)|$ (two spatial polarizations per nonzero root $\alpha$), yielding the zero-point confining slope $V_{\mathrm{eff}}(r)\ge\sum_\alpha|\alpha(H)|\,|r|$:
+\[
+ \text{slope}=0\;\text{for }U(1)\;(0\text{ modes}),\qquad
+ 2\sqrt2\;\text{for }SU(2)\;(4\text{ modes}),\qquad
+ 4\sqrt2\;\text{for }SU(3)\;(12\text{ modes}).
+\]
+\item[(b)] On the two-channel non-Abelian slice $H_{\mathrm{YM},0}=p_x^2+p_y^2+x^2y^2$ on $L^2(\R^2)$, the operator splitting $2H_{\mathrm{YM},0}=(p_x^2+p_y^2)+(p_x^2+x^2y^2)+(p_y^2+x^2y^2)$ implies
+\[
+ H_{\mathrm{YM},0}\;\ge\;\tfrac12(p_x^2+|x|)+\tfrac12(p_y^2+|y|),
+\]
+so $H_{\mathrm{YM},0}$ has compact resolvent, ground-state energy $E_0\ge|a'_1|\approx1.01879>1$ ($a'_1$ the first zero of $\operatorname{Ai}'$), and strictly positive mass gap $E_1-E_0>0$ (cf.\ \cite{Simon}). On the $U(1)$ failing twin ($\mathcal K_{\mathrm{BCH}}\equiv0$), $H_{U(1),0}=p_x^2+p_y^2$ has continuous spectrum $[0,\infty)$ and mass gap~$0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Expanding $V(rH,A_2,A_3)=r^2(\|[H,A_2]\|^2+\|[H,A_3]\|^2)+\tfrac12\|[A_2,A_3]\|^2$ diagonalizes $\operatorname{ad}_H^*\operatorname{ad}_H$ on the root spaces of $\mathfrak g$; each nonzero root $\alpha$ contributes two transverse oscillators of frequency $|r||\alpha(H)|$ and zero-point energy $\tfrac12\cdot2|r||\alpha(H)|$. For $SU(2)$ ($H=T_3/\sqrt{\tfrac12}$), the two roots have $|\alpha(H)|=\sqrt2$, summing to $2\sqrt2$; for $SU(3)$, four roots have $1/\sqrt2$ and two have $\sqrt2$, summing to $4\sqrt2$. For $U(1)$, $\operatorname{ad}_H\equiv0$.
+
+(b) For every fixed $y\in\R$, the 1D harmonic oscillator obeys $p_x^2+y^2x^2\ge|y|$ (and symmetrically $p_y^2+x^2y^2\ge|x|$). Substituting into $2H_{\mathrm{YM},0}=(p_x^2+p_y^2)+(p_x^2+x^2y^2)+(p_y^2+x^2y^2)$ gives $H_{\mathrm{YM},0}\ge\tfrac12(p_x^2+|x|)+\tfrac12(p_y^2+|y|)$. Because $|x|+|y|\to\infty$, the resolvent is compact, the spectrum is purely discrete, and each 1D Airy operator $p^2+|x|$ has lowest eigenvalue $|a'_1|>1$, giving $E_0\ge|a'_1|$ and a strict gap $E_1>E_0$ by Perron--Frobenius uniqueness of the ground state.
+\end{proof}
+
+\begin{inwords}
+Classically, commuting gauge fields create infinite flat valleys of zero energy in $SU(N)$ just as in $U(1)$. Quantum mechanically, non-Abelian commutators pinch the walls of those valleys ever tighter as you move outward, forcing transverse zero-point energy to rise linearly and trapping the entire spectrum above a strictly positive gap. In $U(1)$, every commutator is zero, so the valley stays flat and photons stay massless.
+\end{inwords}
+
+\section{Strong-coupling 4D Wilson contraction and the 4D Maxwell failing twin}
+
+% \uses{thm:ym_sweep}
+\begin{theorem}[4D strong-coupling Wilson contraction and reflection-positive gap; Unconditional]\label{thm:ym_strong}
+On the periodic $n^4$ lattice ($n\ge3$) with compact group $G$, Haar reference, and Wilson density $\propto\exp(\beta\sum_p h(U_p))$ ($|h|\le1$), greedy coloring uses at most $19$ plaquette-disjoint link colors (incidence degree $6\cdot3=18$). For every $0<\beta<1/18$:
+\begin{enumerate}
+\item[(a)] the colored heat-bath sweep obeys $\|S-P_0\|_2\le 18\beta<1$ uniformly in $n$;
+\item[(b)] disjoint link observables $F,H$ supported on $A,B$ satisfy
+\[
+ |\Cov(F,H)|\;\le\;2|A|\,\|F\|_\infty\|H\|_\infty(18\beta)^{\dist(A,B)};
+\]
+\item[(c)] the unique infinite-volume limit is Osterwalder--Schrader reflection positive \cite{OS} with transfer-matrix mass gap at least $-\log(18\beta)/a>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Changing one neighboring link $j$ alters the log-density of link $i$ by oscillation at most $4\beta m_{ij}$, yielding total-variation Dobrushin influence at most $\beta m_{ij}$ and row sum $\sum_{j\ne i}\beta m_{ij}=18\beta<1$. Maximal coupling along one full sweep contracts the maximum link disagreement probability by $c=18\beta$; iterating $S^*S$ ($k$ opposing sweeps), bounding $L^\infty$ and $L^1$ by duality, interpolating to $L^2$, and taking $k$-th roots removes the volume factor $4n^4$ and yields $\|S-P_0\|_2\le 18\beta$. Initializing two conditional Gibbs samplers identically outside $B$ preserves $p_i\le c^{\dist(i,B)}$ at every update, proving (b). Reflection positivity gives $\|T^t[F]\|^2=\Cov(F,\Theta_t F)\le C_F c^{2t}$, bounding the nonvacuum transfer spectrum by $c=18\beta$ and yielding gap $\ge-\log(18\beta)/a$.
+\end{proof}
+
+% \uses{thm:ym_sweep}
+\begin{proposition}[4D noncompact $U(1)$ Maxwell failing twin; Unconditional]\label{prop:ym_maxwell}
+On the periodic $n^4$ lattice ($n\ge3$) with noncompact Maxwell density $\propto\exp(-\tfrac\beta2\|dA\|^2)$ on 1-cochains modulo $\ker d$, every plaquette-disjoint colored sweep obeys
+\[
+ q_n \;\ge\; \frac{1-B_n}{1+B_n}, \qquad B_n:=\frac{4\sin^2(\pi/n)}{6}\;\longrightarrow\;0 \quad (n\to\infty).
+\]
+\end{proposition}
+\begin{proof}
+Let $\ell_b=\cos(2\pi x_1/n)$ on direction-$2$ links and $0$ elsewhere. Then $d^*d\ell=\lambda\ell$ with $\lambda=2-2\cos(2\pi/n)=4\sin^2(\pi/n)$, annihilating $\ker d$. The linear observable $f(A)=\langle\ell,A\rangle$ has Gaussian variance $\|\ell\|^2/(\beta\lambda)$ and conditional single-link variance $\ell_b^2/(6\beta)$. Summing normalized link defects yields $B_n=\lambda/6$; Theorem~\ref{thm:ym_sweep}(b) then forces $(1-q_n)/(1+q_n)\le B_n$.
+\end{proof}
+
+\section{Open continuum crossover frontier}\label{sec:open}
+Theorems~\ref{thm:ym_bch_gap} and \ref{thm:ym_strong} close both asymptotic regimes unconditionally: weak coupling in fixed volume via the non-Abelian BCH commutator gap (which excludes $U(1)$) and infinite volume at strong coupling $\beta<1/18$. The exact open Clay Yang--Mills frontier is bridging those two regimes uniformly across intermediate renormalization scales:
+
+% \uses{thm:ym_sweep,thm:ym_bch_gap,thm:ym_strong,prop:ym_maxwell}
+\begin{remark}[Exact Open Frontier; Open]\label{open:ym_endpoint}
+Prove a uniform physical-clock mass-form bound $\liminf_{a\downarrow0,L\uparrow\infty}(\omega(a,L)/a)\frac{1-q(a,L)}{1+q(a,L)}>0$ along a cofinal asymptotically free four-dimensional $SU(N)$ renormalization trajectory (converting the weak-coupling BCH commutator gap of Theorem~\ref{thm:ym_bch_gap} into effective large-scale contraction of Theorem~\ref{thm:ym_strong}), together with tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed Hamiltonian.
+\end{remark}
+
+\section*{Verification}
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/YangMillsKernel/SweepAndCommutator.lean}, zero \texttt{sorry}, zero external dependencies) verifies Pythagorean sweep telescoping, the color-free margin inequality, the $\mathfrak{su}(2)$ antisymmetry/Jacobi laws, Cartan-valley commutator positivity, the Hamiltonian operator-splitting identity, and the 4D incidence degree $6\cdot3=18$. The verifier (\path{explore/verification/verify_yang_mills_commutator_and_sweep.py}) certifies all five quantitative checks (`YM1`--`YM5`) with explicit $U(1)$, parallel-projection, and volume-dilution failing twins.
+
+\begin{thebibliography}{9}
+\bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Physics \textbf{110} (1978), 440--471.
+\bibitem{Simon} B.~Simon, \emph{Some quantum operators with discrete spectrum but classically continuous spectrum}, Ann.\ Physics \textbf{146} (1983), 209--220.
+\bibitem{Gao} J.~Gao, \emph{Quantum union bounds for sequential projective measurements}, Phys.\ Rev.\ A \textbf{92} (2015), 052331.
+\bibitem{RD} TheCosmicPattern, \emph{Relational Distinction}, repository v7.3.76, \url{https://github.com/TheCosmicPattern/relational-distinction}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,32 @@
+{
+  "problem": "Yang-Mills Existence and Mass Gap (4D SU(N) vs. U(1))",
+  "paper": "arxiv_submission/YangMills_Residual.tex",
+  "nodes": {
+    "thm:ym_sweep": {
+      "name": "Color-free projection sweep coercivity and Neumann decoder",
+      "standing": "unconditional",
+      "deps": []
+    },
+    "thm:ym_bch_gap": {
+      "name": "Weak-coupling BCH commutator-valley gap vs. U(1) collapse",
+      "standing": "unconditional",
+      "deps": []
+    },
+    "thm:ym_strong": {
+      "name": "4D strong-coupling Wilson contraction and reflection-positive gap",
+      "standing": "unconditional",
+      "deps": ["thm:ym_sweep"]
+    },
+    "prop:ym_maxwell": {
+      "name": "4D noncompact U(1) Maxwell transverse-mode failing twin",
+      "standing": "unconditional",
+      "deps": ["thm:ym_sweep"]
+    }
+  },
+  "open": {
+    "open:ym_endpoint": {
+      "statement": "Uniform weak-to-strong RG crossover physical mass-form margin with nontrivial OS Schwinger continuum limit and Mosco convergence.",
+      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell"]
+    }
+  }
+}

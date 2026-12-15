@@ -1,0 +1,13 @@
+name = "yang_mills_kernel"
+version = "1.0.0"
+defaultTargets = ["YangMillsKernel", "check"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "YangMillsKernel"
+
+[[lean_exe]]
+name = "check"
+root = "Main"

@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use these theorems, Lean 4 proofs, or verifiers, please cite this repository."
+title: "Color-Free Projection Sweeps, the Non-Abelian BCH Commutator Gap, and the U(1) Maxwell Separation in 4D Yang-Mills"
+authors:
+  - name: "TheCosmicPattern"
+license: Apache-2.0
+date-released: 2026-12-14
