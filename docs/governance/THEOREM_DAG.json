@@ -26,12 +26,17 @@
       "name": "Universal all-SU(N) Cartan-sphere confinement, C4 Sachs holonomy, and denominator-free RG cocycle",
       "standing": "unconditional",
       "deps": ["thm:ym_bch_gap"]
+    },
+    "thm:ym_ten_interrogative_eversion": {
+      "name": "Weyl-Casimir packing identity (2 S_Weyl = N ||X||^2), 3-cube Bianchi minimal packing, and transfer Schur eversion",
+      "standing": "unconditional",
+      "deps": ["thm:ym_bch_gap", "thm:ym_weyl_sachs_rg"]
     }
   },
   "open": {
     "open:ym_endpoint": {
       "statement": "Uniform weak-to-strong RG crossover physical mass-form margin with nontrivial OS Schwinger continuum limit and Mosco convergence.",
-      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg"]
+      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg", "thm:ym_ten_interrogative_eversion"]
     }
   }
 }

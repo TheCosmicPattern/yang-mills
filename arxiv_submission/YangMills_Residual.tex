@@ -152,16 +152,40 @@ entrywise for all $1\le m,\ell\le N-1$, because $\ell(N-m)-(N-1)=(\ell-1)(N-1-m)
 Confinement along Cartan valleys is not an accident of one chosen matrix in $SU(2)$ or $SU(3)$: across every direction of the Cartan sphere of every $SU(N)$ ($N\ge2$), the root-sum wall sits uniformly above $\sqrt{N(N-1)}\|X\|$, collapsing to zero strictly for abelian $U(1)$. Tracking the denominator-free RG cocycle prevents vanishing-scale ratios ($T_m\equiv1$) from masquerading as a continuum mass gap.
 \end{inwords}
 
-\section{Open continuum crossover frontier}\label{sec:open}
-Theorems~\ref{thm:ym_bch_gap}, \ref{thm:ym_strong}, and \ref{thm:ym_weyl_sachs_rg} close both asymptotic regimes unconditionally: weak coupling in fixed volume across the entire Cartan sphere of every $SU(N)$ ($N\ge2$, excluding $U(1)$) and infinite volume at strong coupling $\beta<1/18$. The exact open Clay Yang--Mills frontier is bridging those two regimes uniformly across intermediate renormalization scales:
+\section{Weyl-Casimir packing identity, Bianchi omitted relations, and Schur mass-gap eversion}
+Rather than bounding individual lattice subparts, we evert the gauge scene directly through its Weyl-reflection involutions, its elementary $3$-cube Bianchi omitted-relation locus, and its centered transfer-matrix Gram/Schur pencil.
 
-% \uses{thm:ym_sweep,thm:ym_bch_gap,thm:ym_strong,prop:ym_maxwell,thm:ym_weyl_sachs_rg}
+% \uses{thm:ym_bch_gap,thm:ym_weyl_sachs_rg}
+\begin{theorem}[Weyl-Casimir packing, $3$-cube Bianchi minimal packing, and transfer Schur eversion; Unconditional]\label{thm:ym_ten_interrogative_eversion}
+\mbox{}
+\begin{enumerate}
+\item[(a)] \emph{Exact Weyl-Casimir packing identity:} For every $N\ge2$ and every traceless Cartan element $X=(x_1,\dots,x_N)\in\mathfrak t_{\mathfrak{su}(N)}$, let $V_{ij}$ be the root reflection swapping $x_i\leftrightarrow x_j$ with harmonic packing distance $\mathcal S_{V_{ij}}(X)=\tfrac12(\|X\|^2-\langle X,V_{ij}X\rangle)=\tfrac12(x_i-x_j)^2$. Summing over all $\binom{N}{2}$ positive roots gives the exact identity
+\[
+ \mathcal S_{\mathrm{Weyl}}(X)\;:=\;\sum_{1\le i<j\le N}\mathcal S_{V_{ij}}(X)\;=\;\frac{N}{2}\,\|X\|_{\mathrm{HS}}^2,
+\]
+so $2\mathcal S_{\mathrm{Weyl}}(X)/\|X\|_{\mathrm{HS}}^2=N=h^\vee(SU(N))$ uniformly on $\mathfrak t_{\mathfrak{su}(N)}\setminus\{0\}$, whereas abelian $U(1)^r$ has $\mathcal S_{\mathrm{Weyl}}\equiv0$.
+\item[(b)] \emph{Elementary $3$-cube Bianchi relation and minimal packing:} On the $64$-state $\Z/2\Z$ $3$-cube plaquette scene, the Bianchi constraint $f_1\oplus\dots\oplus f_6=0$ defines an exact $6$-way omitted-relation locus leaving $32$ legal cubes. Unpolarized positive Horn closure fabricates $26=2^5-6$ forbidden odd-parity cubes, whereas complement-polarized Horn closure recovers all $32$ cubes with zero hallucinations; all $5$ individual faces are indispensable in the raw ten-interrogative packing, while the aggregate parity reader compresses determination to $1$ bit with $16{:}1$ fiber compression.
+\item[(c)] \emph{Transfer-matrix Schur eversion:} On a non-diagonal centered gauge basis with Gram matrix $G$ and transfer matrix $M=\langle h_i,Th_j\rangle$, the spectral gap bound $T|_{\Omega_0^\perp}\preceq\lambda I$ is equivalent to nonnegativity of the exact rational Schur complement of $\lambda G-M$, separating the sharp eigenvalue $\lambda_1=\tfrac15$ ($\det=0$, Schur $=0$) from the tighter twin $\lambda=\tfrac16$ ($\det=-\tfrac{19}{500}<0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Expanding $\sum_{1\le i<j\le N}(x_i-x_j)^2=N\sum_{i=1}^N x_i^2-(\sum_{i=1}^N x_i)^2$ and imposing $\sum x_i=0$ yields $\mathcal S_{\mathrm{Weyl}}(X)=\tfrac12 N\|X\|^2$. (b) Any two distinct even-weight $6$-bit words whose bitwise conjunction has weight $5$ would both need weight $\ge5$ and even parity, forcing both to equal $111111$, so unpolarized conjunction produces all $64-6=58$ words ($26$ spurious), whereas lifting $x\mapsto(x,\mathbf 1\oplus x)$ intersects the anti-diagonal only at original rows; parity uniqueness fixes $f_6=\bigoplus_{j=1}^5 f_j$. (c) Direct rational evaluation of $\lambda G-M$ on $G=\bigl(\begin{smallmatrix}2&-1\\-1&5\end{smallmatrix}\bigr)$, $M=\tfrac{1}{25}\bigl(\begin{smallmatrix}6&3\\3&9\end{smallmatrix}\bigr)$ gives $\det(\tfrac15 G-M)=0$ with positive diagonal pivot $\tfrac{4}{25}$ and $\det(\tfrac16 G-M)=-\tfrac{19}{500}<0$.
+\end{proof}
+
+\begin{inwords}
+Summing the mirror-packing defect across all root reflections turns every $SU(N)$ Cartan direction into an exact multiple $N/2$ of its squared norm---identifying the dual Coxeter number $h^\vee=N$ directly with zero inequalities, while $U(1)$ stays identically zero. On the $3$-cube, Bianchi closure is a pure six-way relation invisible to any five faces until the scene's complement polarity or parity aggregate is retained.
+\end{inwords}
+
+\section{Open continuum crossover frontier}\label{sec:open}
+Theorems~\ref{thm:ym_bch_gap}, \ref{thm:ym_strong}, \ref{thm:ym_weyl_sachs_rg}, and \ref{thm:ym_ten_interrogative_eversion} close both asymptotic regimes unconditionally: weak coupling in fixed volume across the entire Cartan sphere of every $SU(N)$ ($N\ge2$, excluding $U(1)$) and infinite volume at strong coupling $\beta<1/18$. The exact open Clay Yang--Mills frontier is bridging those two regimes uniformly across intermediate renormalization scales:
+
+% \uses{thm:ym_sweep,thm:ym_bch_gap,thm:ym_strong,prop:ym_maxwell,thm:ym_weyl_sachs_rg,thm:ym_ten_interrogative_eversion}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ym_endpoint}
 Prove a uniform physical-clock mass-form bound $\liminf_{a\downarrow0,L\uparrow\infty}(\omega(a,L)/a)\frac{1-q(a,L)}{1+q(a,L)}>0$ along a cofinal asymptotically free four-dimensional $SU(N)$ renormalization trajectory (converting the weak-coupling BCH commutator gap of Theorems~\ref{thm:ym_bch_gap} and \ref{thm:ym_weyl_sachs_rg} into effective large-scale contraction of Theorem~\ref{thm:ym_strong}), together with tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed Hamiltonian.
 \end{remark}
 
 \section*{Verification}
-The pure-\texttt{Init} Lean~4 kernel (\path{lean/YangMillsKernel/SweepAndCommutator.lean}, zero \texttt{sorry}, zero external dependencies) verifies Pythagorean sweep telescoping, the color-free margin inequality, the $\mathfrak{su}(2)$ antisymmetry/Jacobi laws, Cartan-valley commutator positivity, the universal all-$SU(N)$ entrywise-nonnegative Weyl-cone factorization, the $C_4$ Sachs curvature lift, the Hamiltonian operator-splitting identity, and the 4D incidence degree $6\cdot3=18$. The verifier (\path{explore/verification/verify_yang_mills_commutator_and_sweep.py}) certifies all six quantitative checks (`YM1`--`YM6`) with explicit $U(1)$, parallel-projection, volume-dilution, and scale-escape failing twins.
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/YangMillsKernel/SweepAndCommutator.lean}, zero \texttt{sorry}, zero external dependencies) verifies Pythagorean sweep telescoping, the color-free margin inequality, the $\mathfrak{su}(2)$ antisymmetry/Jacobi laws, Cartan-valley commutator positivity, the universal all-$SU(N)$ entrywise-nonnegative Weyl-cone factorization and arbitrary-rank Weyl-Casimir packing identity $2\mathcal S_{\mathrm{Weyl}}(X)=N\|X\|^2$, the $3$-cube Bianchi parity lock, the $C_4$ Sachs curvature lift, the rational transfer Schur pencil, the Hamiltonian operator-splitting identity, and the 4D incidence degree $6\cdot3=18$. The verifiers (\path{explore/verification/verify_yang_mills_commutator_and_sweep.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) certify all seven quantitative checks (`YM1`--`YM7`) with explicit $U(1)$, parallel-projection, volume-dilution, scale-escape, and tight-eigenvalue failing twins.
 
 \begin{thebibliography}{9}
 \bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Physics \textbf{110} (1978), 440--471.

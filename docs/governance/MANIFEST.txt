@@ -14,10 +14,12 @@ README.md
 SCENE.md
 SECURITY.md
 arxiv_submission/YangMills_Residual.tex
+arxiv_submission/anc/verify_ten_interrogative_eversion.py
 arxiv_submission/anc/verify_yang_mills_commutator_and_sweep.py
 docs/governance/MANIFEST.txt
 docs/governance/THEOREM_DAG.json
 examples/worked_run.py
+explore/verification/verify_ten_interrogative_eversion.py
 explore/verification/verify_yang_mills_commutator_and_sweep.py
 lean/Main.lean
 lean/YangMillsKernel.lean

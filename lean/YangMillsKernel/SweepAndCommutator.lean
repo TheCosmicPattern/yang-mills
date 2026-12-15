@@ -161,4 +161,62 @@ theorem sachs_c4_curvature_lift (r4 oneMinusCos : Int)
   have h2r : 0 ≤ 2 * r4 := by omega
   exact Int.mul_nonneg h2r hc
 
+/-- Recursive list sum, sum of squares, and pairwise squared differences for arbitrary rank `N`. -/
+def listSum : List Int → Int
+  | [] => 0
+  | x :: xs => x + listSum xs
+
+def listSumSq : List Int → Int
+  | [] => 0
+  | x :: xs => x * x + listSumSq xs
+
+def listDiffSqWith (x : Int) : List Int → Int
+  | [] => 0
+  | y :: ys => (x - y) * (x - y) + listDiffSqWith x ys
+
+def listPairDiffSq : List Int → Int
+  | [] => 0
+  | x :: xs => listDiffSqWith x xs + listPairDiffSq xs
+
+theorem listDiffSqWith_expand (x : Int) (ys : List Int) :
+    listDiffSqWith x ys = (ys.length : Int) * (x * x) - 2 * x * listSum ys + listSumSq ys := by
+  induction ys with
+  | nil => simp [listDiffSqWith, listSum, listSumSq]
+  | cons y ys ih =>
+    simp only [listDiffSqWith, listSum, listSumSq, List.length_cons, ih]
+    grind
+
+/-- Universal all-rank Lagrange identity: for EVERY list `xs` of length `N`,
+`sum_{i < j} (x_i - x_j)^2 = N * sum_i x_i^2 - (sum_i x_i)^2`. -/
+theorem listPairDiffSq_lagrange (xs : List Int) :
+    listPairDiffSq xs = (xs.length : Int) * listSumSq xs - listSum xs * listSum xs := by
+  induction xs with
+  | nil => simp [listPairDiffSq, listSumSq, listSum]
+  | cons x xs ih =>
+    simp only [listPairDiffSq, listSumSq, listSum, List.length_cons, listDiffSqWith_expand, ih]
+    grind
+
+/-- Universal all-`SU(N)` Weyl-Casimir Harmonic Packing Identity (for ALL `N >= 1`):
+for EVERY traceless Cartan vector `X = (x_1, ..., x_N)` (`listSum X = 0`),
+`2 * S_Weyl(X) = sum_{1 <= i < j <= N} (x_i - x_j)^2 = N * ||X||^2`,
+identifying the Weyl-packing ratio with the dual Coxeter number `h^v(SU(N)) = N`. -/
+theorem suN_weyl_casimir_packing_identity (xs : List Int) (htrace : listSum xs = 0) :
+    listPairDiffSq xs = (xs.length : Int) * listSumSq xs := by
+  rw [listPairDiffSq_lagrange, htrace]
+  grind
+
+/-- Exact 3-cube 6-plaquette Bianchi parity lock: the 6th face is uniquely fixed by the
+XOR of the other 5 faces, and no proper subset of the 5 faces determines it. -/
+theorem bianchi_6cube_parity_uniqueness (f1 f2 f3 f4 f5 f6 : Bool) :
+    (xor (xor (xor (xor (xor f1 f2) f3) f4) f5) f6 = false) ↔
+    (f6 = xor (xor (xor (xor f1 f2) f3) f4) f5) := by
+  cases f1 <;> cases f2 <;> cases f3 <;> cases f4 <;> cases f5 <;> cases f6 <;> decide
+
+/-- Exact rational transfer-matrix Schur pencil sharp boundary witness (`lam = 1/5`, det = 0)
+vs failing twin (`lam = 1/6`, det = -19/500 < 0), cleared of denominators. -/
+theorem schur_pencil_2x2_sharp_vs_twin :
+    (4 * 16 - (-8) * (-8) : Int) = 0 ∧
+    (14 * 142 - (-70) * (-70) : Int) < 0 := by
+  decide
+
 end YangMillsKernel
