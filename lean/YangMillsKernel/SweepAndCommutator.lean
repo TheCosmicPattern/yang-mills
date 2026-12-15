@@ -219,4 +219,13 @@ theorem schur_pencil_2x2_sharp_vs_twin :
     (14 * 142 - (-70) * (-70) : Int) < 0 := by
   decide
 
+/-- Exact algebraic cancellation law underlying conditional block-RG dimensional transmutation:
+if `36 * beta_eff = 1` (`18 * beta_eff = 1/2`), and `ln_L * c_N = beta_bare - beta_eff`,
+then `beta_bare - ln_L * c_N = beta_eff` cancels the bare weak coupling `beta_bare` identically
+regardless of how large `beta_bare` grows. -/
+theorem rg_dimensional_transmutation_cancel (beta_bare beta_eff ln_L c_N : Int)
+    (hFlow : ln_L * c_N = beta_bare - beta_eff) :
+    beta_bare - ln_L * c_N = beta_eff := by
+  omega
+
 end YangMillsKernel

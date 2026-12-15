@@ -31,12 +31,17 @@
       "name": "Weyl-Casimir packing identity (2 S_Weyl = N ||X||^2), 3-cube Bianchi minimal packing, and transfer Schur eversion",
       "standing": "unconditional",
       "deps": ["thm:ym_bch_gap", "thm:ym_weyl_sachs_rg"]
+    },
+    "thm:ym_rg_dimensional_transmutation": {
+      "name": "Conditional block-RG dimensional-transmutation continuum mass-gap closure (vs. U(1) c_1 = 0)",
+      "standing": "conditional",
+      "deps": ["thm:ym_sweep", "thm:ym_strong", "thm:ym_ten_interrogative_eversion"]
     }
   },
   "open": {
     "open:ym_endpoint": {
-      "statement": "Uniform weak-to-strong RG crossover physical mass-form margin with nontrivial OS Schwinger continuum limit and Mosco convergence.",
-      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg", "thm:ym_ten_interrogative_eversion"]
+      "statement": "Non-perturbative reflection-positive block-RG flow carrying 4D SU(N) from weak coupling down to beta_eff <= 1/36 with OS Schwinger limits and Mosco convergence.",
+      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg", "thm:ym_ten_interrogative_eversion", "thm:ym_rg_dimensional_transmutation"]
     }
   }
 }
