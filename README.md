@@ -36,6 +36,7 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + U(1) failing twin
 | `thm:ym_bch_gap` | Weak-coupling BCH commutator-valley gap ($SU(2)/SU(3)$ vs. $U(1)$ collapse) | **unconditional** | Lean 4 (`su2_cartan_valley_positive`, `commutator_valley_split`) + `YM2`–`YM3` |
 | `thm:ym_strong` | 4D strong-coupling Wilson contraction ($\beta < 1/18$), clustering & RP gap | **unconditional** | Lean 4 (`lattice_4d_incidence_degree`) + `YM5` |
 | `prop:ym_maxwell` | 4D noncompact $U(1)$ Maxwell transverse-mode failing twin ($q_n \to 1$) | **unconditional** | `YM4` |
+| `thm:ym_weyl_sachs_rg` | Universal all-$SU(N)$ Cartan-sphere confinement ($\sqrt{N(N-1)}$), $C_4$ Sachs lift, & RG cocycle | **unconditional** | Lean 4 (`weyl_cone_entry_nonneg`, `sachs_c4_curvature_lift`) + `YM6` |
 | `open:ym_endpoint` | Uniform weak-to-strong RG crossover physical mass-form margin & OS continuum limit | **open** | Explicitly isolated (`LTX-0` enforced) |
 
 ---

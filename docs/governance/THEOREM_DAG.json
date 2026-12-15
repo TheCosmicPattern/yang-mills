@@ -21,12 +21,17 @@
       "name": "4D noncompact U(1) Maxwell transverse-mode failing twin",
       "standing": "unconditional",
       "deps": ["thm:ym_sweep"]
+    },
+    "thm:ym_weyl_sachs_rg": {
+      "name": "Universal all-SU(N) Cartan-sphere confinement, C4 Sachs holonomy, and denominator-free RG cocycle",
+      "standing": "unconditional",
+      "deps": ["thm:ym_bch_gap"]
     }
   },
   "open": {
     "open:ym_endpoint": {
       "statement": "Uniform weak-to-strong RG crossover physical mass-form margin with nontrivial OS Schwinger continuum limit and Mosco convergence.",
-      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell"]
+      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg"]
     }
   }
 }

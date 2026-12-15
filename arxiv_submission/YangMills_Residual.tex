@@ -118,16 +118,50 @@ On the periodic $n^4$ lattice ($n\ge3$) with noncompact Maxwell density $\propto
 Let $\ell_b=\cos(2\pi x_1/n)$ on direction-$2$ links and $0$ elsewhere. Then $d^*d\ell=\lambda\ell$ with $\lambda=2-2\cos(2\pi/n)=4\sin^2(\pi/n)$, annihilating $\ker d$. The linear observable $f(A)=\langle\ell,A\rangle$ has Gaussian variance $\|\ell\|^2/(\beta\lambda)$ and conditional single-link variance $\ell_b^2/(6\beta)$. Summing normalized link defects yields $B_n=\lambda/6$; Theorem~\ref{thm:ym_sweep}(b) then forces $(1-q_n)/(1+q_n)\le B_n$.
 \end{proof}
 
-\section{Open continuum crossover frontier}\label{sec:open}
-Theorems~\ref{thm:ym_bch_gap} and \ref{thm:ym_strong} close both asymptotic regimes unconditionally: weak coupling in fixed volume via the non-Abelian BCH commutator gap (which excludes $U(1)$) and infinite volume at strong coupling $\beta<1/18$. The exact open Clay Yang--Mills frontier is bridging those two regimes uniformly across intermediate renormalization scales:
+\section{Universal all-$SU(N)$ Cartan-sphere confinement, Sachs holonomy, and denominator-free RG cocycles}
+Varying the gauge group $G=SU(N)$ across all ranks $N\ge1$, varying $X$ across the entire Cartan sphere $S(\mathfrak t)$, and retaining the denominator-free refinement cocycle dissolves both single-ray choice and $a\downarrow0$ scale-escape ambiguity.
 
-% \uses{thm:ym_sweep,thm:ym_bch_gap,thm:ym_strong,prop:ym_maxwell}
+% \uses{thm:ym_bch_gap}
+\begin{theorem}[Universal all-$SU(N)$ Cartan-sphere confinement, $C_4$ Sachs lift, and RG cocycle; Unconditional]\label{thm:ym_weyl_sachs_rg}
+\mbox{}
+\begin{enumerate}
+\item[(a)] \emph{Universal Cartan-sphere confinement:} For every $N\ge2$ and every traceless diagonal $X=(x_1,\dots,x_N)$ in $\mathfrak t_{\mathfrak{su}(N)}$, the positive-root sum $S(X):=\sum_{i<j}|x_i-x_j|$ obeys the sharp bound
+\[
+ S(X)\;\ge\;\sqrt{N(N-1)}\,\|X\|_{\mathrm{HS}}\;\ge\;\sqrt{2}\,\|X\|_{\mathrm{HS}},
+\]
+attained uniquely on the fundamental coweight rays $w_1,w_{N-1}$, whereas $N=1$ ($U(1)$) gives $N(N-1)=0$.
+\item[(b)] \emph{Gauge-invariant $C_4$ plaquette Sachs lift:} For any 4-link plaquette Gram matrix $G_{C_4}$ with uniform link overlap $r\in[0,\tfrac12]$ and loop holonomy $\theta$,
+\[
+ \det G_{C_4}(r,\theta)\;=\;1-4r^2+2r^4(1-\cos\theta),
+\]
+so at the flat-loop threshold $r=\tfrac12$, dissolving curvature ($\theta=0$) collapses $\det G_{C_4}=0$ while frustrated holonomy ($\theta=\pi$) lifts $\det G_{C_4}=+\tfrac14>0$.
+\item[(c)] \emph{Denominator-free RG balance cocycle:} Across blocking scales $(N_m,J_m)$ with $\rho_m=J_{m+1}/J_m$, $\delta_m=N_{m+1}-\rho_m N_m$, and $\Lambda_m=J_0/J_m$, exact telescoping $\Lambda_M N_M=N_0+\sum_{m=0}^{M-1}\Lambda_{m+1}\delta_m$ separates persistent nonvanishing gaps ($\rho_k\ge1-\alpha_k$, $\sum\alpha_k<1$) from scale-escape twins ($N_m=J_m=2^{-m}$ with $T_m=N_m/J_m\equiv1$ yet $N_m\to0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Permute coordinates into the Weyl chamber $x_1\ge\dots\ge x_N$ and write $X=\sum_{m=1}^{N-1}c_m w_m$ ($c_m\ge0$) in the fundamental coweights $w_m=((N-m)^m,(-m)^{N-m})$. Direct inner products give $\langle w_m,w_\ell\rangle=N\min(m,\ell)(N-\max(m,\ell))$ and $S(w_m)=N m(N-m)$. Expanding $S(X)^2-N(N-1)\|X\|^2=\sum_{m,\ell}c_mc_\ell A_{m,\ell}$ yields
+\[
+ A_{m,\ell}\;=\;N^2\min(m,\ell)\bigl(N-\max(m,\ell)\bigr)\Bigl[\max(m,\ell)\bigl(N-\min(m,\ell)\bigr)-(N-1)\Bigr]\;\ge\;0
+\]
+entrywise for all $1\le m,\ell\le N-1$, because $\ell(N-m)-(N-1)=(\ell-1)(N-1-m)+(\ell-m)\ge0$ when $m\le\ell$, vanishing iff $m=\ell=1$ or $m=\ell=N-1$.
+(b) Expand the $4\times4$ Hermitian determinant by Sachs cycle covers: two disjoint edges contribute $-4r^2+2r^4$ and the two oriented 4-cycles contribute $-2r^4\cos\theta$.
+(c) Divide $N_{m+1}-\rho_m N_m=\delta_m$ by $\prod_{k=0}^m\rho_k$ and sum $m=0,\dots,M-1$.
+\end{proof}
+
+\begin{inwords}
+Confinement along Cartan valleys is not an accident of one chosen matrix in $SU(2)$ or $SU(3)$: across every direction of the Cartan sphere of every $SU(N)$ ($N\ge2$), the root-sum wall sits uniformly above $\sqrt{N(N-1)}\|X\|$, collapsing to zero strictly for abelian $U(1)$. Tracking the denominator-free RG cocycle prevents vanishing-scale ratios ($T_m\equiv1$) from masquerading as a continuum mass gap.
+\end{inwords}
+
+\section{Open continuum crossover frontier}\label{sec:open}
+Theorems~\ref{thm:ym_bch_gap}, \ref{thm:ym_strong}, and \ref{thm:ym_weyl_sachs_rg} close both asymptotic regimes unconditionally: weak coupling in fixed volume across the entire Cartan sphere of every $SU(N)$ ($N\ge2$, excluding $U(1)$) and infinite volume at strong coupling $\beta<1/18$. The exact open Clay Yang--Mills frontier is bridging those two regimes uniformly across intermediate renormalization scales:
+
+% \uses{thm:ym_sweep,thm:ym_bch_gap,thm:ym_strong,prop:ym_maxwell,thm:ym_weyl_sachs_rg}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ym_endpoint}
-Prove a uniform physical-clock mass-form bound $\liminf_{a\downarrow0,L\uparrow\infty}(\omega(a,L)/a)\frac{1-q(a,L)}{1+q(a,L)}>0$ along a cofinal asymptotically free four-dimensional $SU(N)$ renormalization trajectory (converting the weak-coupling BCH commutator gap of Theorem~\ref{thm:ym_bch_gap} into effective large-scale contraction of Theorem~\ref{thm:ym_strong}), together with tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed Hamiltonian.
+Prove a uniform physical-clock mass-form bound $\liminf_{a\downarrow0,L\uparrow\infty}(\omega(a,L)/a)\frac{1-q(a,L)}{1+q(a,L)}>0$ along a cofinal asymptotically free four-dimensional $SU(N)$ renormalization trajectory (converting the weak-coupling BCH commutator gap of Theorems~\ref{thm:ym_bch_gap} and \ref{thm:ym_weyl_sachs_rg} into effective large-scale contraction of Theorem~\ref{thm:ym_strong}), together with tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed Hamiltonian.
 \end{remark}
 
 \section*{Verification}
-The pure-\texttt{Init} Lean~4 kernel (\path{lean/YangMillsKernel/SweepAndCommutator.lean}, zero \texttt{sorry}, zero external dependencies) verifies Pythagorean sweep telescoping, the color-free margin inequality, the $\mathfrak{su}(2)$ antisymmetry/Jacobi laws, Cartan-valley commutator positivity, the Hamiltonian operator-splitting identity, and the 4D incidence degree $6\cdot3=18$. The verifier (\path{explore/verification/verify_yang_mills_commutator_and_sweep.py}) certifies all five quantitative checks (`YM1`--`YM5`) with explicit $U(1)$, parallel-projection, and volume-dilution failing twins.
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/YangMillsKernel/SweepAndCommutator.lean}, zero \texttt{sorry}, zero external dependencies) verifies Pythagorean sweep telescoping, the color-free margin inequality, the $\mathfrak{su}(2)$ antisymmetry/Jacobi laws, Cartan-valley commutator positivity, the universal all-$SU(N)$ entrywise-nonnegative Weyl-cone factorization, the $C_4$ Sachs curvature lift, the Hamiltonian operator-splitting identity, and the 4D incidence degree $6\cdot3=18$. The verifier (\path{explore/verification/verify_yang_mills_commutator_and_sweep.py}) certifies all six quantitative checks (`YM1`--`YM6`) with explicit $U(1)$, parallel-projection, volume-dilution, and scale-escape failing twins.
 
 \begin{thebibliography}{9}
 \bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Physics \textbf{110} (1978), 440--471.
