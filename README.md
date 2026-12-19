@@ -1,16 +1,16 @@
-# Color-Free Projection Sweeps & the Non-Abelian BCH Commutator Gap in 4D Yang–Mills
+# Yang–Mills — noncommuting interactions and the mass gap
 
-Any genuine mass-gap mechanism for 4D Yang–Mills must clear one decisive bar: **it must prove a strictly positive gap for non-Abelian $SU(2)/SU(3)$ at weak coupling ($\beta \to \infty$) while failing identically for 4D $U(1)$ Maxwell theory** (which has a massless Coulomb photon at weak coupling). Strong-coupling cluster expansions ($\beta < 1/18$) pass for $U(1)$ and $SU(3)$ alike.
+**A classically flat direction can have a confining transverse quantum interaction.** In a reduced nonabelian model, commutators create transverse oscillators; the corresponding abelian model has no such confinement. The difference is a relation among field directions, not a count of the fields.
 
-Here we separate both regimes cleanly using the **Relational Distinction** residual calculus (`Prop. 1(c)–(d)` sequential defect products & transverse excursions, `Law 2` BCH additivity defect $\mathcal{K}_{\mathrm{BCH}}$):
+This investigation studies projection-sweep coercivity, reduced commutator models, and volume-uniform strong-coupling lattice estimates. Their assumptions and the abelian comparison are explicit. A positive continuum mass gap in physical units remains open; neither a reduced gap nor strong-coupling bound alone establishes it.
 
-> **Verify everything locally in one command:** `./verify_all.sh` (manifest + exact rational/matrix/Hermite-spectrum verifiers with $U(1)$ failing twins + pure-`Init` Lean 4 kernel + `tectonic` `0pt` overfull build + `LTX-0` claim-typing gate + SVG Theorem DAG).
+[Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/YangMills_Residual.tex) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
----
+Verify: `./verify_all.sh` (Lean 4, exact matrix and spectral checks, manifest, PDF and theorem ledger).
 
-**Workshop connection.** The five-source binary closure model in [AXIOMS](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) proves why a compact reading need not reduce native dependency. For lattice holonomy one must instead retain the ordered nonabelian transport and the actual couplings of the scene. The separate [Navier–Stokes trajectory result](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) does not establish a Yang–Mills mass gap. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+<a id="1-the-four-unconditional-pillars"></a>
 
-## 1. The Four Unconditional Pillars
+## 1. Results and examples
 
 1. **Color-count-free sweep coercivity (`Theorem 1`):** For any $r$-color orthogonal projection sweep $S = P_r \cdots P_1$ with $\|S\| \le q < 1$ on $P_0^\perp$,
    $$\sum_{c=1}^r \|(I - P_c) f\|^2 \;\ge\; \frac{1 - q}{1 + q}\,\|f\|^2, \qquad f = \sum_{n \ge 0} S^n (I - S) f$$
@@ -51,3 +51,5 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + U(1) failing twin
 - **Reviewer Guide:** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md) · **Scene Audit:** [`SCENE.md`](SCENE.md) · **Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)
 - **Pure-`Init` Lean 4 Kernel:** [`lean/YangMillsKernel/SweepAndCommutator.lean`](lean/YangMillsKernel/SweepAndCommutator.lean)
 - **Verifier:** [`explore/verification/verify_yang_mills_commutator_and_sweep.py`](explore/verification/verify_yang_mills_commutator_and_sweep.py)
+
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) · [Workshop map](https://github.com/TheCosmicPattern/TheCosmicPattern).
