@@ -8,6 +8,8 @@ Here we separate both regimes cleanly using the **Relational Distinction** resid
 
 ---
 
+**Workshop connection.** The five-source binary closure model in [AXIOMS](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) proves why a compact reading need not reduce native dependency. For lattice holonomy one must instead retain the ordered nonabelian transport and the actual couplings of the scene. The separate [Navier–Stokes trajectory result](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md) does not establish a Yang–Mills mass gap. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+
 ## 1. The Four Unconditional Pillars
 
 1. **Color-count-free sweep coercivity (`Theorem 1`):** For any $r$-color orthogonal projection sweep $S = P_r \cdots P_1$ with $\|S\| \le q < 1$ on $P_0^\perp$,
