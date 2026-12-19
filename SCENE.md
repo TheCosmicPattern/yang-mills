@@ -13,3 +13,20 @@
 | Faithful 10-role Weyl + Bianchi + Schur scene | Weyl-Casimir $\mathcal{S}_{\mathrm{Weyl}}$, $6$-cube Bianchi $O_{\mathbf{q}}$, $\lambda G - M$ | Exact $h^\vee=N$ packing & spectral Schur eversion | $2\mathcal{S}_{\mathrm{Weyl}}(X)=N\|X\|^2$; $0$ vs $26$ Horn hallucinations; $5$-face raw vs `WHEN` `L1c` packing (Cysouw/Idiatov/Haspelmath/Reiter); sharp $\lambda=1/5$ | $U(1)^r$ gives $0$; unpolarized Horn adds $26$ cubes; $\lambda=1/6$ gives $\det=-19/500<0$ (`YM7`) |
 | Block-RG crossover scene | Flow $\beta_{\mathrm{eff}}(L) \le \beta - c_N \ln L$ into $\beta_{\mathrm{eff}} \le 1/36$ | Dimensional-transmutation continuum gap | Exact $\beta$-cancellation $m_{\mathrm{phys}} \ge (\log 2)e^{1/(36c_N)}\Lambda_{\mathrm{YM}} > 0$ (`Thm 7`, conditional) | Abelian $U(1)$ ($c_1=0$) never enters $\beta_{\mathrm{eff}} < 1/18$ (`YM7`) |
 | Weak-to-strong RG crossover | Non-perturbative block-RG trajectory | 4D continuum $SU(N)$ mass gap | Reflection-positive RG down to $\beta_{\mathrm{eff}} \le 1/36$ + OS/Mosco limit | Tracked `open` in `THEOREM_DAG.json` (`LTX-0`) |
+
+## The nonuniform plaquette: exact admissible holonomy region
+
+The manuscript's uniform overlap bound r≤1/2 is a sufficient scene, not the full positive-semidefinite region. Retain the four magnitudes r₁,r₂,r₃,r₄≥0 in cyclic edge order and the actual loop phase θ (when an edge vanishes its phase is irrelevant). The four unit-diagonal Hermitian Gram slots, with nonedges zero, can be reordered by the bipartition of C₄ to give
+
+    G = [[I₂, A], [A*, I₂]],
+
+where A has entries of the four magnitudes, with |det A|²=r₁²r₃²+r₂²r₄²−2r₁r₂r₃r₄ cosθ. Completing the square in the first block proves G≥0 iff I₂−A*A≥0. The latter is a Hermitian 2×2 matrix; its two real eigenvalues are nonnegative iff their sum and product are nonnegative. Therefore the exact region is
+
+    Σ_i r_i² ≤ 2,
+    1−Σ_i r_i²+r₁²r₃²+r₂²r₄²−2r₁r₂r₃r₄ cosθ ≥ 0.
+
+Strict inequalities characterize positive definiteness (the identity block is strictly positive). This is a necessary and sufficient Schur return for **every nonuniform** plaquette, not only a determinant sign test. For example all magnitudes 2, θ=π gives determinant 49>0 but trace of the Schur complement −14: the determinant alone accepts an indefinite Gram. (As overlaps of unit vectors such magnitudes are inadmissible in the first place; the matrix criterion detects that too.)
+
+For equal r, a diagonal unitary gauge reduces the loop to equal edge phases θ/4, and the four Fourier eigenvalues are 1+2r cos((θ+2πj)/4), j=0,1,2,3. Equivalently the largest squared singular value of A is 2r²(1+|cos(θ/2)|), so positivity requires and suffices that this be at most one. At flat holonomy θ=0 this gives r≤1/2; at θ=π it gives r≤1/√2. At r=3/5 the exact criterion is cosθ≤−113/162. The flat twin fails, the fully frustrated twin passes. Thus the attained phase relation increases the admissible overlap **without making the four edges equal by assumption**.
+
+This calculation belongs to the finite Gram/Schur scene, not to the existence of a continuum Yang–Mills measure or uniform mass gap. It gives the actual native local condition to use before asking whether a blocking map preserves it. The finite determinant and sign identity in [SweepAndCommutator](lean/YangMillsKernel/SweepAndCommutator.lean) is a base reading; the block argument supplies the complete region. [Exact rational replay](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/tools/check_relational_returns.py).
