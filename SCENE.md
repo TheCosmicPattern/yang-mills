@@ -25,7 +25,7 @@ where A has entries of the four magnitudes, with |det A|²=r₁²r₃²+r₂²r�
     Σ_i r_i² ≤ 2,
     1−Σ_i r_i²+r₁²r₃²+r₂²r₄²−2r₁r₂r₃r₄ cosθ ≥ 0.
 
-Strict inequalities characterize positive definiteness (the identity block is strictly positive). This is a necessary and sufficient Schur return for **every nonuniform** plaquette, not only a determinant sign test. For example all magnitudes 2, θ=π gives determinant 49>0 but trace of the Schur complement −14: the determinant alone accepts an indefinite Gram. (As overlaps of unit vectors such magnitudes are inadmissible in the first place; the matrix criterion detects that too.)
+Strict inequalities characterize positive definiteness (the identity block is strictly positive). This is a necessary and sufficient Schur return for **every nonuniform** plaquette, not only a determinant sign test. For example all magnitudes 4/5, θ=π gives determinant 49/625>0 but trace of the Schur complement −14/25: the determinant alone accepts an indefinite Gram even though every individual magnitude is below one.
 
 For equal r, a diagonal unitary gauge reduces the loop to equal edge phases θ/4, and the four Fourier eigenvalues are 1+2r cos((θ+2πj)/4), j=0,1,2,3. Equivalently the largest squared singular value of A is 2r²(1+|cos(θ/2)|), so positivity requires and suffices that this be at most one. At flat holonomy θ=0 this gives r≤1/2; at θ=π it gives r≤1/√2. At r=3/5 the exact criterion is cosθ≤−113/162. The flat twin fails, the fully frustrated twin passes. Thus the attained phase relation increases the admissible overlap **without making the four edges equal by assumption**.
 
