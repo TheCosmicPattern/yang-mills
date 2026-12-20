@@ -2,7 +2,7 @@
 
 **A classically flat direction can have a confining transverse quantum interaction.** In a reduced nonabelian model, commutators create transverse oscillators; the corresponding abelian model has no such confinement. The difference is a relation among field directions, not a count of the fields.
 
-This investigation studies projection-sweep coercivity, reduced commutator models, and volume-uniform strong-coupling lattice estimates. Their assumptions and the abelian comparison are explicit. A positive continuum mass gap in physical units remains open; neither a reduced gap nor strong-coupling bound alone establishes it.
+This investigation studies projection-sweep coercivity, reduced commutator models, and volume-uniform strong-coupling lattice estimates. Their assumptions and the abelian comparison are explicit. In the finite Gram scene, [the exact nonuniform phase region](SCENE.md#the-nonuniform-plaquette-exact-admissible-holonomy-region) applies to zero opposite contacts, while [unread opposite contacts](SCENE.md#exact-completion-and-least-rank-of-a-four-contact-loop) admit an exact disk-intersection criterion and least realization dimension. A positive continuum mass gap in physical units remains open; neither a reduced gap nor strong-coupling bound alone establishes it.
 
 [Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/YangMills_Residual.tex) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
