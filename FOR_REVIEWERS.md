@@ -1,13 +1,14 @@
 # Review: results, questions and evidence
 
-## Ward 1 — Unconditional Results
-1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `< 3s`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
+## Where to check the results
+
+1. **Lean proofs.** From `lean/`, run `lake build`. The package uses Lean's core library and treats warnings as errors.
    - Inspect [`lean/YangMillsKernel/SweepAndCommutator.lean`](lean/YangMillsKernel/SweepAndCommutator.lean): verifies `sweep_telescope`, `color_free_sweep_margin`, `su2_antisymm`, `su2_jacobi`, `su2_cartan_valley_positive`, `commutator_valley_split`, and `lattice_4d_incidence_degree`.
 2. **Exact Rational + Spectral + Lattice Verifier (`explore/verification/verify_yang_mills_commutator_and_sweep.py`):**
    - `YM1`: exact rational 2-projection color-free sweep margin (`1/4`) + parallel failing twin (`1/1999`).
    - `YM2`: numerical comparison to the leading $g^4$ Wilson plaquette BCH commutator defect & Cartan-valley confining slopes (`U(1) = 0`, `SU(2) = 2*sqrt(2)`, `SU(3) regular sample = 4*sqrt(2), wall = 2*sqrt(6)`).
    - `YM3`: Hermite-Galerkin spectrum of $H_{\mathrm{YM},0} = p_x^2 + p_y^2 + x^2 y^2$ (`E_0 = 1.1082 > |a'_1| = 1.0188`, gap `1.2704 > 0`) vs. $U(1)$ free spectrum (`gap -> 0`).
-   - `YM4`: 4D periodic Maxwell transverse mode (`q_12 >= 0.914 -> 1`).
+   - `YM4` evaluates the periodic cosine mode at lattice sizes 4, 6, 8 and 12. At size 12 the lower bound is $(4+\sqrt3)/(8-\sqrt3)$, approximately $0.914502$. The limit follows from the paper's formula $B_n=4\sin^2(\pi/n)/6\to0$ and the bound $(1-B_n)/(1+B_n)$.
    - `YM5`: 4D Wilson Dobrushin contraction (`deg = 18`, `beta < 1/18`) + `1/V` volume-dilution failing twin.
 
 ## Ward 2 — Three Hard Referee Questions

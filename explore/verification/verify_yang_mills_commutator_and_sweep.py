@@ -168,23 +168,26 @@ def check_ym3_commutator_hamiltonian_gap():
 
 
 def check_ym4_4d_maxwell_failing_twin():
-    """YM4: Exact 4D periodic lattice Maxwell transverse-mode obstruction q_n >= (1-B_n)/(1+B_n)."""
+    """Evaluate the transverse mode and its sweep bound on four periodic lattices."""
     import numpy as np
 
+    bounds = {}
     for n in (4, 6, 8, 12):
         # Transverse 1-cochain l_b = cos(2*pi*x1/n) on direction-2 links, 0 on others:
         x1 = np.arange(n)
         f = np.cos(2.0 * math.pi * x1 / n)
+        assert abs(np.dot(f, f) - n / 2) < 1e-12
         # Discrete 1D Laplacian along x1 (which equals d*d on direction-2 links!):
         lap_f = 2.0 * f - np.roll(f, 1) - np.roll(f, -1)
         lam = 2.0 - 2.0 * math.cos(2.0 * math.pi / n)
         assert np.max(np.abs(lap_f - lam * f)) < 1e-12
         B_n = (4.0 * math.sin(math.pi / n) ** 2) / 6.0
-        q_lb = (1.0 - B_n) / (1.0 + B_n)
+        bounds[n] = (1.0 - B_n) / (1.0 + B_n)
         assert abs(lam / 6.0 - B_n) < 1e-12
-        if n == 12:
-            assert q_lb > 0.91
-    return "YM4 PASS: 4D Maxwell transverse mode verified for n=4,6,8,12 (q_12 >= 0.914 -> 1 as n -> inf)"
+    # sin(pi/12)^2 = (2 - sqrt(3))/4 supplies an independent value.
+    exact_at_12 = (4 + math.sqrt(3)) / (8 - math.sqrt(3))
+    assert abs(bounds[12] - exact_at_12) < 1e-12
+    return f"YM4 PASS: periodic cosine mode at n=4,6,8,12; sweep lower bound at n=12 is {bounds[12]:.6f} (rounded)."
 
 
 def check_ym5_strong_coupling_and_dilution_twin():
