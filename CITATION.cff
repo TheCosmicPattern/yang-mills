@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: "If you use these theorems, Lean 4 proofs, or verifiers, please cite this repository."
+message: "Cite the paper when discussing a theorem. For a reproduced calculation or Lean build, also give the Git commit you ran."
+url: "https://thecosmicpattern.github.io/yang-mills/"
+repository-code: "https://github.com/TheCosmicPattern/yang-mills"
 title: "Color-Free Projection Sweeps, the Non-Abelian BCH Commutator Gap, and the U(1) Maxwell Separation in 4D Yang-Mills"
 authors:
   - name: "TheCosmicPattern"
