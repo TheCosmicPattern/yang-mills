@@ -17,6 +17,10 @@
 For the blocking argument, distinguish the physical duration of a lattice step from the ideal scale in the cancellation formula. YM7 gives $L_*=5/2$, $L=3$ and $L/L_*=6/5$. The paper specifies which continuum transfer elements must converge before the limiting duration can be used for a mass bound.
 
 ## Questions about the scope of the results
+
+**Can all elementary squares agree while a longer loop distinguishes the fields?**
+Run `python3 examples/worked_run.py`. On the same periodic grid, every elementary square has identity product in each of three SU(4) fields. A loop that winds once through the seam has normalized trace loss 0, 1 or 2 according to which diagonal matrix occupies that seam. Winding along a transverse axis gives identity in all three. These are exact products in finite configurations.
+
 1. **Does this claim to solve the Clay Yang–Mills Millennium problem?**
    **No.** `open:ym_endpoint` is explicitly typed `open` and enforced by `LTX-0`.
 2. **What actually separates $SU(3)$ from $U(1)$ here?**

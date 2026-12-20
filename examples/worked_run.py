@@ -17,24 +17,33 @@ def transverse_modes(diagonal):
     return 4 * len(gaps), Fraction((2 * sum(gaps)) ** 2, norm_squared)
 
 
-def winding_witness(L, N):
-    """Exponents of the same order-two SU(N) matrix on periodic seam links."""
+def winding_witness(L, N, seam=None):
+    """Normalized trace loss on a loop winding once through a diagonal seam."""
+    identity = (1,) * N
+    seam = (-1, -1) + (1,) * (N - 2) if seam is None else tuple(seam)
+    if L < 2 or N < 2 or len(seam) != N or set(seam) - {-1, 1} or math.prod(seam) != 1:
+        raise ValueError("Expected L,N >= 2 and a determinant-one diagonal of N signs")
     def exponent(x, axis):
         return int(axis == 0 and x[0] == L-1)
     def step(x, axis):
         return tuple((v+1) % L if i == axis else v for i, v in enumerate(x))
+    actions = set()
     for x in product(range(L), repeat=4):
         for i, j in combinations(range(4), 2):
             plaquette = (exponent(x, i)+exponent(step(x, i), j)
                          -exponent(step(x, j), i)-exponent(x, j))
             assert plaquette % 2 == 0
-        # The winding word is a different occurrence relation.
-        t, winding = x, 0
-        for _ in range(L):
-            winding += exponent(t, 0)
-            t = step(t, 0)
-        assert t == x and winding == 1
-    return Fraction(4, N)
+        for axis in range(4):
+            t, diagonal = x, identity
+            for _ in range(L):
+                if exponent(t, axis):
+                    diagonal = tuple(v * s for v, s in zip(diagonal, seam))
+                t = step(t, axis)
+            assert t == x and diagonal == (seam if axis == 0 else identity)
+            if axis == 0:
+                actions.add(1 - Fraction(sum(diagonal), N))
+    action, = actions
+    return action
 
 
 def main() -> None:
@@ -65,7 +74,12 @@ def main() -> None:
     print(f"Periodic Maxwell lattice at n={n}: sweep norm at least {(1-b_n)/(1+b_n):.4f}.")
     for L, N in product(range(2, 6), (2, 3)):
         winding = winding_witness(L, N)
+        assert winding == Fraction(4, N)
         print(f"  Flat SU({N}) lattice, L={L}: winding action {winding}.")
+    for seam, expected in [((1, 1, 1, 1), 0), ((-1, -1, 1, 1), 1), ((-1,) * 4, 2)]:
+        action = winding_witness(3, 4, seam)
+        assert action == expected
+        print(f"  SU(4) on the same periodic grid, seam {seam}: winding action {action}.")
     print("WORKED RUN PASSED.")
 
 
