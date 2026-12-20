@@ -165,7 +165,7 @@ Rather than bounding individual lattice subparts, we evert the gauge scene direc
 \]
 so $2\mathcal S_{\mathrm{Weyl}}(X)/\|X\|_{\mathrm{HS}}^2=N=h^\vee(SU(N))$ uniformly on $\mathfrak t_{\mathfrak{su}(N)}\setminus\{0\}$, whereas abelian $U(1)^r$ has $\mathcal S_{\mathrm{Weyl}}\equiv0$.
 \item[(b)] \emph{Elementary $3$-cube Bianchi relation and minimal packing:} On the $64$-state $\Z/2\Z$ $3$-cube plaquette scene \cite{Bianchi}, the constraint $f_1\oplus\dots\oplus f_6=0$ defines an exact $6$-way omitted-relation locus leaving $32$ legal cubes. Unpolarized positive Horn closure fabricates $26=2^5-6$ forbidden odd-parity cubes, whereas complement-polarized Horn closure recovers all $32$ cubes with zero hallucinations. Grounded in typological minimal-packing inquiry \cite{Cysouw,Idiatov,Haspelmath} and formalized algebraically via Reiter minimal hitting sets \cite{Reiter}, all $5$ explicit faces $(f_1,\dots,f_5)$ are indispensable on the raw face scene, while the faithful boundary-parity offset role compresses determination of $f_6$ to $1$ bit with $16{:}1$ fiber compression (with the guarantee coming strictly from the algebraic maps, never from headings).
-\item[(c)] \emph{Transfer-matrix Schur eversion:} On a non-diagonal centered gauge basis with Gram matrix $G$ and transfer matrix $M=\langle h_i,Th_j\rangle$, the spectral gap bound $T|_{\Omega_0^\perp}\preceq\lambda I$ is equivalent to nonnegativity of the exact rational Schur complement \cite{Schur} of $\lambda G-M$, separating the sharp eigenvalue $\lambda_1=\tfrac15$ ($\det=0$, Schur $=0$) from the tighter twin $\lambda=\tfrac16$ ($\det=-\tfrac{19}{500}<0$).
+\item[(c)] \emph{Transfer bound on a measured span:} For a bounded self-adjoint transfer operator $T$ on the centered space, put $G_{ij}=\langle h_i,h_j\rangle$ and $M_{ij}=\langle h_i,Th_j\rangle$. The bound on $E=\operatorname{span}\{h_i\}$ is equivalent to $\lambda G-M\succeq0$: its quadratic form is exactly $\lambda\|u\|^2-\langle u,Tu\rangle$ for $u=\sum_i z_i h_i$. With a positive definite leading block this is the Schur complement test \cite{Schur}. The two probes below give a sharp upper bound $1/5$ on $E$. A common bound on spans with dense union extends to the entire space by continuity.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -175,6 +175,18 @@ so $2\mathcal S_{\mathrm{Weyl}}(X)/\|X\|_{\mathrm{HS}}^2=N=h^\vee(SU(N))$ unifor
 \begin{inwords}
 Summing the mirror-packing defect across all root reflections turns every $SU(N)$ Cartan direction into an exact multiple $N/2$ of its squared norm---identifying the dual Coxeter number $h^\vee=N$ directly with zero inequalities, while $U(1)$ stays identically zero. On the $3$-cube, Bianchi closure is a pure six-way relation invisible to any five faces until the scene's complement polarity or boundary parity offset is retained.
 \end{inwords}
+
+\paragraph{What the two probes leave free.}
+Extend $G$ by an orthogonal unit vector and $M$ by a scalar $t$ on that
+vector. The two measured rows and columns on $E$ remain unchanged.
+The full upper edge is $\max(1/5,t)$, so $t=1/2$ violates the bound.
+Even a third diagonal reading below $1/5$ need not settle it.
+Fix $t=1/10$. With zero cross terms the bound holds. Instead set
+$M_{13}=M_{31}=1/100$ and keep every other entry fixed.
+The measured block has null vector $(2,1)$ in $(1/5)G-M$;
+on $(2,1,1/10)$ the extended form has value $-3/1000$.
+All three individual probe values agree across the two extensions.
+Their mixed matrix entry decides this case.
 
 % \uses{thm:ym_sweep,thm:ym_strong,thm:ym_ten_interrogative_eversion}
 \begin{theorem}[Conditional block-RG dimensional-transmutation closure; Conditional]\label{thm:ym_rg_dimensional_transmutation}

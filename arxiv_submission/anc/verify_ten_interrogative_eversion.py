@@ -25,7 +25,8 @@ Verifies:
        WHEN with 16:1 L1c fiber compression.
   3. Law 4 (2.7d) Rational Transfer-Matrix Schur Mass-Gap Pencil:
      On rotated non-diagonal centered basis, lam*G - M >= 0 attains exact zero Schur complement
-     at sharp gap lam_1 = 1/5 (m_gap = log 5), while failing twin lam = 1/6 gives det = -19/500 < 0.
+     at the sharp bound 1/5 on the measured span. A third mode can violate the
+     whole-space bound even when its own diagonal value is only 1/10.
   4. Conditional Block-RG Dimensional-Transmutation Cancellation:
      Exact arithmetic check that beta_eff(L) = beta - c_N * ln(L) <= 1/36 < 1/18 paired with
      a(beta) = Lambda^{-1} * exp(-beta / c_N) cancels bare beta identically to give a
@@ -211,6 +212,21 @@ def main() -> int:
     lam_twin = Fraction(1, 6)
     P_twin = [[lam_twin * G[i][j] - M[i][j] for j in range(2)] for i in range(2)]
     assert _det2(P_twin) == Fraction(-19, 500) and _det2(P_twin) < 0
+
+    # Extend the measured span by an orthogonal unit vector. The same
+    # first two probes allow either outcome of the whole-space bound.
+    def extended_pencil(t, cross):
+        return [P_sharp[0] + [-cross], P_sharp[1] + [0],
+                [-cross, 0, lam_sharp - t]]
+
+    assert extended_pencil(Fraction(1, 2), 0)[2][2] < 0
+    z = [2, 1, Fraction(1, 10)]
+    for cross, expected in [(0, Fraction(1, 1000)), (Fraction(1, 100), Fraction(-3, 1000))]:
+        pencil = extended_pencil(Fraction(1, 10), cross)
+        assert [row[:2] for row in pencil[:2]] == P_sharp
+        assert pencil[2][2] == Fraction(1, 10)
+        assert sum(z[i] * entry * z[j] for i, row in enumerate(pencil)
+                   for j, entry in enumerate(row)) == expected
 
     # 4. Exact algebraic log-exponent cancellation for Block-RG Dimensional Transmutation:
     #    For any bare beta and non-Abelian c_N > 0, setting ln(L) = (beta - 1/36)/c_N yields
