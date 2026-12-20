@@ -30,3 +30,13 @@ Strict inequalities characterize positive definiteness (the identity block is st
 For equal r, a diagonal unitary gauge reduces the loop to equal edge phases θ/4, and the four Fourier eigenvalues are 1+2r cos((θ+2πj)/4), j=0,1,2,3. Equivalently the largest squared singular value of A is 2r²(1+|cos(θ/2)|), so positivity requires and suffices that this be at most one. At flat holonomy θ=0 this gives r≤1/2; at θ=π it gives r≤1/√2. At r=3/5 the exact criterion is cosθ≤−113/162. The flat twin fails, the fully frustrated twin passes. Thus the attained phase relation increases the admissible overlap **without making the four edges equal by assumption**.
 
 This calculation belongs to the finite Gram/Schur scene, not to the existence of a continuum Yang–Mills measure or uniform mass gap. It gives the actual native local condition to use before asking whether a blocking map preserves it. The finite determinant and sign identity in [SweepAndCommutator](lean/YangMillsKernel/SweepAndCommutator.lean) is a base reading; the block argument supplies the complete region. [Exact rational replay](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/tools/check_relational_returns.py).
+
+## When more contacts participate than a plaquette
+
+For unit-diagonal Hermitian Gram data with genuinely zero within-group off-diagonals, let the cross-contact matrix be an arbitrary complex $m\times n$ matrix $A$. The actual positivity condition for the entire $G=\left(\begin{smallmatrix}I_m&A\\ A^*&I_n\end{smallmatrix}\right)$ is $I_n-A^*A\succeq0$ by completing the square. For every nonempty column selection $S$, this is equivalent to the joint inequalities
+
+$$\sum_{T\subseteq S}(-1)^{|T|}
+       \sum_{\substack{R\subseteq\{1,\dots,m\}\\ |R|=|T|}}
+             |\det A_{R,T}|^2\ \ge 0.$$
+
+The empty determinant is one. Indeed expanding the principal determinant of $I-A_S^*A_S$ in identity entries gives the alternating sum of principal minors of $A_S^*A_S$; Cauchy–Binet gives the displayed squares. A Hermitian matrix is positive semidefinite iff all its principal minors are nonnegative: the forward implication follows by restriction; conversely the coefficients of $\det(tI+H)$ are sums of these minors, hence that polynomial is strictly positive for $t>0$ and $H$ has no negative eigenvalue. This recovers the four-contact calculation when $m=n=2$ and retains the phases and magnitudes through the actual minors at arbitrary size. It requires the stated absent intra-group contacts; an arbitrary Gram network must retain those entries too. The inequalities are a finite local admissibility relation, not a claim of scale-uniform continuum coercivity.
