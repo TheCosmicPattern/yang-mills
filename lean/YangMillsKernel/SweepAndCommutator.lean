@@ -152,9 +152,8 @@ theorem weyl_cone_entry_nonneg (N m l : Int)
   have hb : 0 ≤ N * N * m * (N - l) := Int.mul_nonneg ha hNl
   exact Int.mul_nonneg hb hcore
 
-/-- Exact 4-link plaquette Sachs--Harary holonomy lift:
-for scaled rational edge magnitude `r = num / den` and loop cosine `c in [-1, 1]`,
-`det G_{C_4}(r, theta) - det G_{C_4}(r, 0) = 2 * r^4 * (1 - cos theta) >= 0`. -/
+/-- Sign of the determinant difference after the paper identifies it with
+`2 * r^4 * (1 - cos theta)`. The two nonnegative factors are hypotheses. -/
 theorem sachs_c4_curvature_lift (r4 oneMinusCos : Int)
     (hr : 0 ≤ r4) (hc : 0 ≤ oneMinusCos) :
     0 ≤ 2 * r4 * oneMinusCos := by
@@ -205,18 +204,45 @@ theorem suN_weyl_casimir_packing_identity (xs : List Int) (htrace : listSum xs =
   rw [listPairDiffSq_lagrange, htrace]
   grind
 
-/-- Exact 3-cube 6-plaquette Bianchi parity lock: the 6th face is uniquely fixed by the
-XOR of the other 5 faces, and no proper subset of the 5 faces determines it. -/
+/-- Under even boundary parity, the sixth face equals the XOR of the other five.
+YM7 separately checks which observations suffice when some faces are unread. -/
 theorem bianchi_6cube_parity_uniqueness (f1 f2 f3 f4 f5 f6 : Bool) :
     (xor (xor (xor (xor (xor f1 f2) f3) f4) f5) f6 = false) ↔
     (f6 = xor (xor (xor (xor f1 f2) f3) f4) f5) := by
   cases f1 <;> cases f2 <;> cases f3 <;> cases f4 <;> cases f5 <;> cases f6 <;> decide
 
-/-- Exact rational transfer-matrix Schur pencil sharp boundary witness (`lam = 1/5`, det = 0)
-vs failing twin (`lam = 1/6`, det = -19/500 < 0), cleared of denominators. -/
+/-- The measured form multiplied by `25*q`, at the rational trial bound `p/q`. -/
+def scaledTransferForm (p q x y : Int) : Int :=
+  (50*p - 6*q)*x*x + 2*(-25*p - 3*q)*x*y + (125*p - 9*q)*y*y
+
+theorem transfer_form_diagonal (p q x y : Int) :
+    scaledTransferForm p q x y =
+      (25*p - 5*q)*((x+y)*(x+y)) + (25*p - q)*((x-2*y)*(x-2*y)) := by
+  unfold scaledTransferForm
+  grind
+
+/-- The upper bound on the measured span is sharp. The direction (2,1)
+rules out every candidate below 1/5. -/
+theorem transfer_form_nonnegative_iff (p q : Int) (hq : 0 < q) :
+    (∀ x y : Int, 0 ≤ scaledTransferForm p q x y) ↔ q ≤ 5*p := by
+  constructor
+  · intro h
+    have hw := h 2 1
+    simp [scaledTransferForm] at hw
+    omega
+  · intro bound x y
+    rw [transfer_form_diagonal]
+    have square (z : Int) : 0 ≤ z*z := by
+      simpa [Int.pow_succ] using Int.sq_nonneg z
+    exact Int.add_nonneg
+      (Int.mul_nonneg (by omega) (square _))
+      (Int.mul_nonneg (by omega) (square _))
+
+/-- Determinants from the two measured matrices, scaled by 25 at 1/5
+and by 150 at 1/6. A matrix scale enters the determinant twice. -/
 theorem schur_pencil_2x2_sharp_vs_twin :
     (4 * 16 - (-8) * (-8) : Int) = 0 ∧
-    (14 * 142 - (-70) * (-70) : Int) < 0 := by
+    500 * (14 * 71 - (-43) * (-43) : Int) = -19 * (150 * 150) := by
   decide
 
 /-- Rearrangement of the equality case of the flow estimate, in integer units. -/

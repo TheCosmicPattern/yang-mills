@@ -206,6 +206,13 @@ def main() -> int:
     lam_twin = Fraction(1, 6)
     P_twin = [[lam_twin * G[i][j] - M[i][j] for j in range(2)] for i in range(2)]
     assert _det2(P_twin) == Fraction(-19, 500) and _det2(P_twin) < 0
+    assert [[150 * entry for entry in row] for row in P_twin] == [[14, -43], [-43, 71]]
+    # A zero determinant also occurs at the lower spectral edge.
+    # The measured directions distinguish the two roots and how they are ordered.
+    for vector, eigenvalue in [((2, 1), lam_sharp), ((1, -1), Fraction(1, 25))]:
+        for g_row, m_row in zip(G, M):
+            assert sum(m * z for m, z in zip(m_row, vector)) == (
+                eigenvalue * sum(g * z for g, z in zip(g_row, vector)))
 
     # Same compression, two different completions on the centered space.
     for t in (Fraction(0), Fraction(1, 2)):

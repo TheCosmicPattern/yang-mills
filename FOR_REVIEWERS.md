@@ -25,7 +25,7 @@ For the blocking argument, distinguish the physical duration of a lattice step f
 
 ## Errata
 
-None logged on initial release (2026-12-14).
+The earlier Lean check at $\lambda=1/6$ used different matrix entries that also had a negative determinant. YM7's rational calculation already used the measured matrices. To check the correction, multiply $\lambda G-M$ by 150. Its diagonal entries are 14 and 71, and both off-diagonal entries are $-43$. The determinant before scaling is $-855/150^2=-19/500$. The theorem `transfer_form_nonnegative_iff` also checks why $1/5$ is the least upper bound on the measured span. The vector $(2,1)$ violates every smaller bound.
 
 ## Outside reports
 
