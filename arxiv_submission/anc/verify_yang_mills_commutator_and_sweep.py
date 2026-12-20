@@ -12,7 +12,7 @@ Every positive assertion is paired with an explicit failing twin:
        and exact transverse Cartan-valley confining slopes:
        U(1): 0 modes, slope 0 (FAILING TWIN);
        SU(2): 4 modes, slope 2*sqrt(2);
-       SU(3): 12 modes, slope 4*sqrt(2).
+       SU(3) regular sample: 12 modes, slope 4*sqrt(2).
   YM3. Certified commutator-valley Hamiltonian H = p_x^2 + p_y^2 + x^2 y^2:
        operator-splitting lower bound E_0 >= |a'_1| > 1 and Hermite spectrum
        gap E_1 - E_0 > 1.25 vs. U(1) free spectrum [0, inf), gap = 0.
@@ -24,6 +24,10 @@ Every positive assertion is paired with an explicit failing twin:
        volume-dilution failing twin (one-block random scan gap = 1/V).
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise SystemExit("Refuse optimized Python: all checks must remain active.")
+
 
 from fractions import Fraction
 import math
@@ -99,10 +103,10 @@ def check_ym2_bch_commutator_valley():
     ]
     su3 = [-0.5j * L for L in su3_lam]
 
-    def zpe_slope(gens):
+    def zpe_slope(gens, ray=2):
         basis = [g / math.sqrt(float(np.real(np.trace(g.conj().T @ g)))) for g in gens]
         d = len(basis)
-        H = basis[2] if d >= 3 else basis[0]
+        H = basis[ray] if d >= 3 else basis[0]
         adH = np.zeros((d, d))
         for a in range(d):
             for b in range(d):
@@ -118,7 +122,10 @@ def check_ym2_bch_commutator_valley():
     assert n_su2 == 4 and abs(s_su2 - 2.0 * math.sqrt(2.0)) < 1e-12
     assert n_su3 == 12 and abs(s_su3 - 4.0 * math.sqrt(2.0)) < 1e-12
 
-    # Check exact g^4 Wilson plaquette commutator ratio at g = 0.05:
+    n_wall, s_wall = zpe_slope(su3, 7)
+    assert n_wall == 8 and abs(s_wall - 2 * math.sqrt(6)) < 1e-12
+
+    # Check leading g^4 Wilson plaquette commutator ratio at g = 0.05:
     g = 0.05
     for name, N, X, Y, exp_hs2 in [
         ("U(1)", 1, np.array([[1j]]), np.array([[1j]]), 0.0),
@@ -133,7 +140,7 @@ def check_ym2_bch_commutator_valley():
             pred = (g**4) * exp_hs2 / (2.0 * N)
             assert abs(wilson / pred - 1.0) < 1e-3
     return (f"YM2 PASS: BCH valley slopes U(1)={s_u1:.1f} (0 modes, failing twin), "
-            f"SU(2)={s_su2:.4f} (4 modes), SU(3)={s_su3:.4f} (12 modes)")
+            f"SU(2)={s_su2:.4f} (4 modes), SU(3) regular={s_su3:.4f} (12 modes), wall={s_wall:.4f} (8 modes)")
 
 
 def check_ym3_commutator_hamiltonian_gap():
