@@ -122,6 +122,9 @@ def main() -> int:
             assert not bad, f"LTX-4 FAIL: overfull hbox > 1.0pt detected: {bad}\n{combined}"
             pdf_out = Path(td) / (tex_path.stem + ".pdf")
             assert pdf_out.exists() and pdf_out.stat().st_size > 10_000, "LTX-4 FAIL: missing or tiny PDF"
+            site = ROOT / "_site"
+            site.mkdir(exist_ok=True)
+            shutil.copyfile(pdf_out, site / pdf_out.name)
             print(f"LTX-4 PASS: tectonic compiled {pdf_out.name} ({pdf_out.stat().st_size} bytes, 0 overfull > 1pt, 0 undef refs).")
     return 0
 

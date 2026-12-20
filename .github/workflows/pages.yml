@@ -22,20 +22,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run the standalone example before publication
-        run: python3 -B examples/worked_run.py
-      - name: Check the transfer bound in the manuscript's companion program
-        run: |
-          cmp explore/verification/verify_ten_interrogative_eversion.py arxiv_submission/anc/verify_ten_interrogative_eversion.py
-          python3 -B arxiv_submission/anc/verify_ten_interrogative_eversion.py
       - name: Install tectonic
         uses: wtfjoke/setup-tectonic@v3
-      - name: Compile manuscript PDF
+      - name: Install Lean toolchain manager
         run: |
-          mkdir -p _site
-          tectonic --outdir _site arxiv_submission/YangMills_Residual.tex
-      - name: Build static landing page and SVG theorem DAG
-        run: python3 -B tools/build_pages.py --outdir _site
+          sudo apt-get update
+          sudo apt-get install -y elan
+          (cd lean && elan toolchain install "$(cat lean-toolchain)")
+      - name: Install verifier dependencies
+        run: python3 -m pip install numpy scipy
+      - name: Verify and stage the checked PDF and graph
+        run: ./verify_all.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
