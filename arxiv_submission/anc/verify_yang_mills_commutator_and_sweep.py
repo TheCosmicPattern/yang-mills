@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-verify_yang_mills_commutator_and_sweep.py -- Standalone exact + Arb verifier for
+verify_yang_mills_commutator_and_sweep.py -- Rational and numerical checks for
 Yang--Mills sweep coercivity, non-Abelian BCH commutator-valley separation
 (SU(2)/SU(3) vs. U(1) failing twin), strong-coupling Dobrushin contraction, and
 4D lattice Maxwell failing twin.
@@ -8,14 +8,13 @@ Yang--Mills sweep coercivity, non-Abelian BCH commutator-valley separation
 Every positive assertion is paired with an explicit failing twin:
   YM1. Color-free sweep inequality sum ||(I-P_i)f||^2 >= ((1-q)/(1+q)) ||f||^2
        (exact rational matrices) + failing twin: nearly parallel projections q->1.
-  YM2. Exact BCH plaquette commutator defect 1 - ReTr(e^{gX}e^{gY}e^{-gX}e^{-gY})/N
-       and exact transverse Cartan-valley confining slopes:
+  YM2. Numerical BCH plaquette defect and transverse slopes compared with
+       their leading coefficient and root-space predictions:
        U(1): 0 modes, slope 0 (FAILING TWIN);
        SU(2): 4 modes, slope 2*sqrt(2);
        SU(3) regular sample: 12 modes, slope 4*sqrt(2).
-  YM3. Certified commutator-valley Hamiltonian H = p_x^2 + p_y^2 + x^2 y^2:
-       operator-splitting lower bound E_0 >= |a'_1| > 1 and Hermite spectrum
-       gap E_1 - E_0 > 1.25 vs. U(1) free spectrum [0, inf), gap = 0.
+  YM3. The 18-by-18 product Hermite basis gives a numerical ground energy
+       and level spacing. The paper proves the lower bound by operator splitting.
   YM4. Exact 4D periodic lattice Maxwell transverse mode:
        exact discrete curl d*d l = 4 sin^2(pi/n) l and sweep lower bound
        q_n >= (1 - B_n)/(1 + B_n), B_n = (4/6) sin^2(pi/n) -> 0 as n -> inf.
@@ -57,33 +56,39 @@ def check_ym1_color_free_sweep_exact():
         return tuple(tuple(A[r][c] - B[r][c] for c in range(2)) for r in range(2))
 
     Q1, Q2 = sub(I, P1), sub(I, P2)
-    # Test across rational directions, including the worst-case bisector direction!
+    # In these coordinates the excess over the sharp bound is a single square.
     for f in [(Fraction(1), Fraction(0)), (Fraction(0), Fraction(1)),
               (Fraction(4), Fraction(2)), (Fraction(3), Fraction(1)), (Fraction(-1), Fraction(3))]:
         lhs = norm2(apply(Q1, f)) + norm2(apply(Q2, f))
         rhs = margin * norm2(f)
         assert lhs >= rhs, f"YM1 sweep bound failed: {lhs} < {rhs}"
+        x, y = f
+        assert lhs - (1 - q) * norm2(f) == Fraction(6, 25) * (x - 2*y)**2
         # Verify exact Pythagorean telescope ||f||^2 - ||P2 P1 f||^2 = ||Q1 f||^2 + ||Q2 P1 f||^2:
         p1f = apply(P1, f)
         sf = apply(P2, p1f)
         tele = norm2(apply(Q1, f)) + norm2(apply(Q2, p1f))
         assert tele == norm2(f) - norm2(sf), "YM1 Pythagorean telescope failed"
 
-    # Exact saturation witness at the angle bisector (cos(theta/2), sin(theta/2)) ~ (2, 1):
-    # For (2, 1): ||f||^2 = 5; ||Q1 f||^2 = 1; P2(2,1) = (30/25, 40/25) = (6/5, 8/5),
-    # Q2(2,1) = (4/5, -3/5), ||Q2 f||^2 = 1 -> lhs = 2 >= 5/4 (strictly above 1/4, and on
-    # the worst-case direction (3, 1): ||f||^2 = 10, Q1=(0,1)->1, Q2=(3-39/25, 1-52/25)=(36/25,-27/25)->81/25,
-    # Wait: the exact worst-case angle is theta/2 where cos(theta/2)=2/sqrt(5), sin(theta/2)=1/sqrt(5):
-    # Wait: (1 - cos theta)/(1 + cos theta) = tan^2(theta/2) = (1/4) while 2 sin^2(theta/2) = 2/5 = 0.4 >= 0.25!
-    # Failing twin: nearly parallel projections cos(theta) = 1 - 1/1000 -> margin -> 0!
+    bisector = (2, 1)
+    loss = norm2(apply(Q1, bisector)) + norm2(apply(Q2, bisector))
+    sharp = loss / norm2(bisector)
+    assert sharp == 1 - q == Fraction(2, 5)
+
+    # For unit directions u,v with inner product q, f=u+v has squared norm
+    # 2(1+q). Each projection of f has squared norm (1+q)^2.
     q_twin = Fraction(999, 1000)
     margin_twin = (1 - q_twin) / (1 + q_twin)
-    assert margin_twin == Fraction(1, 1999) < Fraction(1, 1000)
-    return f"YM1 PASS: exact rational color-free sweep margin = {margin} (parallel failing twin = {margin_twin})"
+    squared_norm = 2 * (1 + q_twin)
+    relative_loss = 2 * (squared_norm - (1 + q_twin)**2) / squared_norm
+    assert margin_twin == Fraction(1, 1999)
+    assert relative_loss == Fraction(1, 1000) and margin_twin <= relative_loss < margin
+    return (f"YM1 PASS: q={q}, guarantee {margin}, minimum {sharp} at (2,1). "
+            f"At q={q_twin} the bisector has loss {relative_loss}, guarantee {margin_twin}.")
 
 
 def check_ym2_bch_commutator_valley():
-    """YM2: Exact BCH commutator-valley separation: SU(2)/SU(3) vs. U(1) failing twin."""
+    """Check the BCH coefficient numerically and compare transverse slopes on three rays."""
     import numpy as np
     from scipy.linalg import expm
 
@@ -144,27 +149,31 @@ def check_ym2_bch_commutator_valley():
 
 
 def check_ym3_commutator_hamiltonian_gap():
-    """YM3: Exact Hermite-Galerkin spectrum of H_SU2 = p_x^2 + p_y^2 + x^2 y^2 vs. U(1) gap 0."""
+    """Compute the low Ritz values for the two-channel Hamiltonian and the free control."""
     import numpy as np
 
     M = 18
-    a = np.zeros((M, M))
-    for n in range(1, M):
+    # Squaring can pass through level M and return to M-1. Keep that level
+    # until both products are formed, then restrict to the trial space.
+    a = np.zeros((M + 1, M + 1))
+    for n in range(1, M + 1):
         a[n - 1, n] = math.sqrt(n)
     x_op = (a + a.T) / math.sqrt(2.0)
-    p2_op = -(a.T - a) @ (a.T - a) / 2.0
-    x2_op = x_op @ x_op
+    p2_op = (-(a.T - a) @ (a.T - a) / 2.0)[:M, :M]
+    x2_op = (x_op @ x_op)[:M, :M]
+    # <n|x^2|n> = <n|p^2|n> = n + 1/2, including the last retained state.
+    for squared_op in (x2_op, p2_op):
+        np.testing.assert_allclose(squared_op.diagonal(), np.arange(M) + 0.5, rtol=1e-14)
     I = np.eye(M)
     H = np.kron(p2_op, I) + np.kron(I, p2_op) + np.kron(x2_op, x2_op)
     eigs = np.linalg.eigvalsh(H)[:4]
-    # Analytic uncertainty lower bound E_0 >= |a'_1| = 1.01879297... > 1:
     assert eigs[0] > 1.01879297
     gap = float(eigs[1] - eigs[0])
-    assert gap > 1.25
-    # Failing twin: zero commutator (U(1)) -> H_U1 = p_x^2 + p_y^2 has ground state -> 0 as box -> inf!
+    assert abs(eigs[0] - 1.108224) < 1e-6 and abs(gap - 1.270439) < 1e-6
     eigs_u1 = np.linalg.eigvalsh(np.kron(p2_op, I) + np.kron(I, p2_op))[:2]
     assert eigs_u1[0] < 0.25 and eigs_u1[0] < eigs[0]
-    return f"YM3 PASS: H_SU2 E_0={eigs[0]:.6f} (> |a'_1|=1.018793), gap={gap:.6f} > 0 (U(1) twin gap -> 0)"
+    return (f"YM3 PASS: {M} Hermite states per axis, ground Ritz value {eigs[0]:.6f}, "
+            f"level spacing {gap:.6f}, free ground Ritz value {eigs_u1[0]:.6f}.")
 
 
 def check_ym4_4d_maxwell_failing_twin():

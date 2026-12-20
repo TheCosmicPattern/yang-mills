@@ -5,9 +5,9 @@
 1. **Lean proofs.** From `lean/`, run `lake build`. The package uses Lean's core library and treats warnings as errors.
    - Inspect [`lean/YangMillsKernel/SweepAndCommutator.lean`](lean/YangMillsKernel/SweepAndCommutator.lean): verifies `sweep_telescope`, `color_free_sweep_margin`, `su2_antisymm`, `su2_jacobi`, `su2_cartan_valley_positive`, `commutator_valley_split`, and `lattice_4d_incidence_degree`.
 2. **Exact Rational + Spectral + Lattice Verifier (`explore/verification/verify_yang_mills_commutator_and_sweep.py`):**
-   - `YM1`: exact rational 2-projection color-free sweep margin (`1/4`) + parallel failing twin (`1/1999`).
+   - `YM1` compares two projections onto lines. At cosine `3/5` the theorem guarantees `1/4`, and the least relative loss is `2/5`, attained at `(2,1)`. Bring the lines closer, to cosine `999/1000`, and the bisector loses just `1/1000`. The first guarantee no longer holds for these lines.
    - `YM2`: numerical comparison to the leading $g^4$ Wilson plaquette BCH commutator defect & Cartan-valley confining slopes (`U(1) = 0`, `SU(2) = 2*sqrt(2)`, `SU(3) regular sample = 4*sqrt(2), wall = 2*sqrt(6)`).
-   - `YM3`: Hermite-Galerkin spectrum of $H_{\mathrm{YM},0} = p_x^2 + p_y^2 + x^2 y^2$ (`E_0 = 1.1082 > |a'_1| = 1.0188`, gap `1.2704 > 0`) vs. $U(1)$ free spectrum (`gap -> 0`).
+   - YM3 keeps 18 Hermite states on each axis. It checks the top retained matrix element of both squared operators, then prints the ground Ritz value (1.108224), the spacing to the next level (1.270439), and the free ground Ritz value (0.133404). Theorem 2(b) derives the continuum lower bound and strict gap separately.
    - `YM4` evaluates the periodic cosine mode at lattice sizes 4, 6, 8 and 12. At size 12 the lower bound is $(4+\sqrt3)/(8-\sqrt3)$, approximately $0.914502$. The limit follows from the paper's formula $B_n=4\sin^2(\pi/n)/6\to0$ and the bound $(1-B_n)/(1+B_n)$.
    - `YM5`: 4D Wilson Dobrushin contraction (`deg = 18`, `beta < 1/18`) + `1/V` volume-dilution failing twin.
 
