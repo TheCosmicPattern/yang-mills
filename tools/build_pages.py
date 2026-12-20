@@ -128,7 +128,8 @@ def main() -> int:
                        f"<ul>{''.join(links)}</ul></details>")
         rows.append(
             f'<tr id="{html.escape(k)}"><th scope="row"><code>{html.escape(k)}</code></th>'
-            f"<td>{html.escape(statement)}{details}</td>"
+            f'<td><a href="{html.escape(pdf_name)}#nameddest={html.escape(k)}">'
+            f'{html.escape(statement)}</a>{details}</td>'
             f"<td><strong>{html.escape(standing)}</strong></td></tr>"
         )
 

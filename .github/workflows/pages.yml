@@ -27,12 +27,30 @@ jobs:
       - name: Install Lean toolchain manager
         run: |
           sudo apt-get update
-          sudo apt-get install -y elan
+          sudo apt-get install -y elan poppler-utils
           (cd lean && elan toolchain install "$(cat lean-toolchain)")
       - name: Install verifier dependencies
         run: python3 -m pip install numpy scipy
       - name: Verify and stage the checked PDF and graph
         run: ./verify_all.sh
+      - name: Check each claim link against the compiled paper
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          dag = json.loads(Path("docs/governance/THEOREM_DAG.json").read_text())
+          labels = set(dag["nodes"]) | set(dag["open"])
+          pdf = Path("_site") / Path(dag["paper"]).with_suffix(".pdf").name
+          info = subprocess.check_output(["pdfinfo", "-dests", pdf], text=True)
+          destinations = set(re.findall(r'"([^"]+)"$', info, re.MULTILINE))
+          page = Path("_site/index.html").read_text()
+          for label in sorted(labels):
+              row, = re.findall(fr'<tr id="{re.escape(label)}">(.*?)</tr>', page, re.DOTALL)
+              links = re.findall(r'href="([^"]*#nameddest=[^"]+)"', row)
+              if label not in destinations or links != [f"{pdf.name}#nameddest={label}"]:
+                  raise SystemExit(f"Missing or misdirected paper link for {label}")
+          print(f"Verified {len(labels)} claim destinations")
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
