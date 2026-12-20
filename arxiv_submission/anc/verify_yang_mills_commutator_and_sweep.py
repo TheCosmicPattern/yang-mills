@@ -272,6 +272,8 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
 
 
 def main() -> int:
+    expected = {"YM1", "YM2", "YM3", "YM4", "YM5", "YM6"}
+    observed = set()
     for fn in (
         check_ym1_color_free_sweep_exact,
         check_ym2_bch_commutator_valley,
@@ -280,8 +282,17 @@ def main() -> int:
         check_ym5_strong_coupling_and_dilution_twin,
         check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle,
     ):
-        print(fn())
-    print("ALL YANG-MILLS COMMUTATOR & SWEEP CHECKS PASSED (6/6).")
+        report = fn()
+        if not isinstance(report, str):
+            raise ValueError("missing verification report")
+        case, marker, detail = report.partition(" PASS: ")
+        if not marker or not detail.strip() or case not in expected or case in observed:
+            raise ValueError(f"unexpected or duplicate report: {report!r}")
+        observed.add(case)
+        print(report)
+    if observed != expected:
+        raise ValueError(f"missing checks: {sorted(expected - observed)}")
+    print(f"ALL YANG-MILLS COMMUTATOR & SWEEP CHECKS PASSED ({len(observed)}/{len(expected)}).")
     return 0
 
 
