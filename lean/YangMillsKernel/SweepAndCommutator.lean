@@ -219,13 +219,20 @@ theorem schur_pencil_2x2_sharp_vs_twin :
     (14 * 142 - (-70) * (-70) : Int) < 0 := by
   decide
 
-/-- Exact algebraic cancellation law underlying conditional block-RG dimensional transmutation:
-if `36 * beta_eff = 1` (`18 * beta_eff = 1/2`), and `ln_L * c_N = beta_bare - beta_eff`,
-then `beta_bare - ln_L * c_N = beta_eff` cancels the bare weak coupling `beta_bare` identically
-regardless of how large `beta_bare` grows. -/
+/-- Rearrangement of the equality case of the flow estimate, in integer units. -/
 theorem rg_dimensional_transmutation_cancel (beta_bare beta_eff ln_L c_N : Int)
     (hFlow : ln_L * c_N = beta_bare - beta_eff) :
     beta_bare - ln_L * c_N = beta_eff := by
+  omega
+
+/-- Write the effective coupling as `eff / den` with a positive common denominator.
+If the flow bounds it above by `(bare - loss) / den`, and this upper estimate
+is at most 1/36, then the contraction factor `18 * eff / den` is at most 1/2.
+The physical flow estimate is a hypothesis of the paper. -/
+theorem rg_scaled_contraction_bound (den eff bare loss : Int)
+    (hpos : 0 < eff) (hFlow : eff ≤ bare - loss)
+    (hScale : 36 * (bare - loss) ≤ den) :
+    0 < 18 * eff ∧ 2 * (18 * eff) ≤ den := by
   omega
 
 end YangMillsKernel
