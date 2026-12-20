@@ -28,7 +28,7 @@
       "deps": ["thm:ym_bch_gap"]
     },
     "thm:ym_ten_interrogative_eversion": {
-      "name": "Weyl-Casimir packing identity (2 S_Weyl = N ||X||^2), 3-cube Bianchi minimal packing, and transfer Schur eversion",
+      "name": "Weyl-Casimir identity, six-face cube parity, and a transfer bound on the measured span",
       "standing": "unconditional",
       "deps": ["thm:ym_bch_gap", "thm:ym_weyl_sachs_rg"]
     },
@@ -40,7 +40,7 @@
   },
   "open": {
     "open:ym_endpoint": {
-      "statement": "Non-perturbative reflection-positive block-RG flow carrying 4D SU(N) from weak coupling down to beta_eff <= 1/36 with OS Schwinger limits and Mosco convergence.",
+      "statement": "Construct a reflection-positive block flow for 4D SU(N) from weak coupling to beta_eff <= 1/36. The physical mass bound must stay positive as spacing tends to zero and volume grows, with compatible refinements, tight nontrivial Schwinger limits and Mosco convergence of the Hamiltonian.",
       "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg", "thm:ym_ten_interrogative_eversion", "thm:ym_rg_dimensional_transmutation"]
     }
   }
