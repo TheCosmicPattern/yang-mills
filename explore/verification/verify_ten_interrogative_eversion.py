@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Exact examples for the Yang–Mills paper (YM7).
 
-For ranks two through eight, evaluate the Weyl identity on one traceless
-vector per rank. On a six-face cube, enumerate legal assignments and ask
+For SU(N) with N from two through eight, evaluate the Weyl identity on traceless
+diagonals. On a six-face cube, enumerate legal assignments and ask
 which observations recover a face or the complete assignment. The role
 vocabulary draws on Cysouw, Idiatov and Haspelmath. Minimal hitting sets
 follow Reiter. The paper gives the general identities and references.
@@ -120,9 +120,26 @@ def main() -> int:
                 s_weyl += sv_ij
         assert 2 * s_weyl == N * norm_sq
 
-    # U(1)^r failing twin: empty root system => S_Weyl == 0
-    u1_s_weyl = Fraction(0)
-    assert u1_s_weyl == 0
+    # [diag(X), E_ij] = (X_i-X_j) E_ij. The diagonal torus admits only
+    # diagonal generators. In complexified su(3) the off-diagonal ones
+    # also participate. Use the same X in both ambient algebras.
+    for X, active, slope_sq in [((1, 0, -1), 6, 32), ((1, 1, -2), 4, 24)]:
+        norm_sq = sum(x*x for x in X)
+        roots = [X[i] - X[j] for i in range(3) for j in range(3) if i != j]
+        assert sum(value != 0 for value in roots) == active
+        assert sum(value*value for value in roots) == 6 * norm_sq
+        assert sum(map(abs, roots))**2 == slope_sq * norm_sq
+        # Directly conjugate by representatives: phases alone for the torus,
+        # and a signed exchange for SU(3). Unit phases cancel in each slot.
+        for order in ((0, 1, 2), (1, 0, 2), (2, 1, 0)):
+            signs = (1, -1, -1) if order == (0, 1, 2) else (-1, 1, 1)
+            image = tuple(g * X[j] * g for g, j in zip(signs, order))
+            if order == (0, 1, 2):
+                assert image == X
+            elif order == (1, 0, 2):
+                assert (image == X) == (active == 4)
+            else:
+                assert image != X
 
     # 2. 3-Cube Bianchi 6-way omitted relation O_q
     bianchi = [m for m in range(64) if bin(m).count("1") % 2 == 0]
@@ -184,7 +201,9 @@ def main() -> int:
     packs5 = [tuple(raw5[k] for k in sorted(t)) for t in _minimal_transversals(disag5)]
     assert packs5 == [raw5]
 
-    # Faithful 10-role minimal packing: WHEN (5-face boundary parity) & WHERE (mod-2 count) compress to 1 role (L1c)!
+    # Exclude encodings of the complete cube and the target face itself.
+    # Among the remaining observations the five-face count and its parity
+    # each suffice. Equal total weight alone can hide a different sixth face.
     cand_roles = [q for q in INTERROGATIVES_10 if q not in ("WHO", "WAY", "WHETHER")]
     disag_r: Set[FrozenSet[int]] = set()
     for i in range(32):
@@ -192,7 +211,10 @@ def main() -> int:
             if reads["WHETHER"][i] != reads["WHETHER"][j]:
                 disag_r.add(frozenset(k for k, c in enumerate(cand_roles) if reads[c][i] != reads[c][j]))
     packs_r = sorted(tuple(cand_roles[k] for k in sorted(t)) for t in _minimal_transversals(disag_r))
-    assert ("WHEN",) in packs_r and ("WHERE",) in packs_r
+    assert packs_r == [("WHEN",), ("WHERE",)]
+    left, right = (bianchi.index(mask) for mask in (0b000011, 0b100001))
+    assert reads["WHETHER"][left] != reads["WHETHER"][right]
+    assert {c for c in cand_roles if reads[c][left] != reads[c][right]} == {"WHEN", "WHERE"}
 
     # 3. Law 4 (2.7d) Transfer-Matrix Rational Schur Mass-Gap Pencil
     G = [[Fraction(2), Fraction(-1)], [Fraction(-1), Fraction(5)]]
@@ -269,7 +291,8 @@ def main() -> int:
     assert [18 * coupling < 1 for coupling in allowed] == [False, True]
 
     print(
-        "YM7 PASS: seven Weyl ranks; 32 legal cubes recovered from four relative bits "
+        "YM7 PASS: SU(N) for N=2..8; SU(3) normalized squared slopes 32 and 24, "
+        "diagonal conjugation fixes both; 32 legal cubes recovered from four relative bits "
         "and any identified face; transfer bound 1/5 on the measured span; "
         "block-time rounding and both abelian upper-bound examples."
     )

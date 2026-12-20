@@ -162,7 +162,15 @@ Confinement along Cartan valleys is not an accident of one chosen matrix in $SU(
 \end{inwords}
 
 \section{Weyl-Casimir packing identity, Bianchi omitted relations, and Schur mass-gap eversion}
-Rather than bounding individual lattice subparts, we evert the gauge scene directly through its Weyl-reflection involutions, its elementary $3$-cube Bianchi omitted-relation locus, and its centered transfer-matrix Gram/Schur pencil.
+The two $SU(3)$ directions in Theorem~\ref{thm:ym_bch_gap} have different transverse slopes.
+Their normalized sums of squared root differences agree. Indeed, on a matrix unit
+$E_{ij}$ the commutator with $\operatorname{diag}(x)$ is $(x_i-x_j)E_{ij}$.
+On $(1,0,-1)$ all six off-diagonal directions contribute; on $(1,1,-2)$ only four do.
+After division by $\|x\|^2$, the sum of their squares is six in both cases,
+while the square of the sum of their absolute values gives 32 and 24 respectively.
+Inside the diagonal torus every generator commutes with the same $x$.
+Conjugation there cannot exchange unequal entries. The abelian Weyl sum is empty;
+an exchange of equal entries in $SU(3)$ is instead a reflection with zero displacement.
 
 % \uses{thm:ym_bch_gap,thm:ym_weyl_sachs_rg}
 \begin{theorem}[Weyl-Casimir packing, $3$-cube Bianchi minimal packing, and transfer Schur eversion; Unconditional]\label{thm:ym_ten_interrogative_eversion}
@@ -188,7 +196,11 @@ Thus the form is nonnegative on the measured span precisely when $\lambda\ge1/5$
 \end{proof}
 
 \begin{inwords}
-Summing the mirror-packing defect across all root reflections turns every $SU(N)$ Cartan direction into an exact multiple $N/2$ of its squared norm---identifying the dual Coxeter number $h^\vee=N$ directly with zero inequalities, while $U(1)$ stays identically zero. On the $3$-cube, Bianchi closure is a pure six-way relation invisible to any five faces until the scene's complement polarity or boundary parity offset is retained.
+Every five-face assignment occurs in exactly one legal cube. The number of marked
+faces among the five suffices to recover the sixth: an odd count requires a marked
+sixth face. Counting all six loses this information. Mark faces $1,2$ in one cube
+and $1,6$ in another. Both totals are two, but the sixth faces differ.
+Reconstructing the whole cube from any one named face requires the four-bit broadcast in (b).
 \end{inwords}
 
 \paragraph{What the two probes leave free.}
