@@ -153,7 +153,11 @@ so at the flat-loop threshold $r=\tfrac12$, dissolving curvature ($\theta=0$) co
  A_{m,\ell}\;=\;N^2\min(m,\ell)\bigl(N-\max(m,\ell)\bigr)\Bigl[\max(m,\ell)\bigl(N-\min(m,\ell)\bigr)-(N-1)\Bigr]\;\ge\;0
 \]
 entrywise for all $1\le m,\ell\le N-1$, because $\ell(N-m)-(N-1)=(\ell-1)(N-1-m)+(\ell-m)\ge0$ when $m\le\ell$, vanishing iff $m=\ell=1$ or $m=\ell=N-1$.
-(b) Expand the $4\times4$ Hermitian determinant by Sachs cycle covers: two disjoint edges contribute $-4r^2+2r^4$ and the two oriented 4-cycles contribute $-2r^4\cos\theta$.
+(b) In the $4\times4$ Hermitian determinant the identity contributes $1$.
+Each of the four single-edge transpositions contributes $-r^2$, and each
+of the two matchings of opposite edges contributes $r^4$. The two oriented
+4-cycles contribute $-r^4 e^{i\theta}$ and $-r^4 e^{-i\theta}$.
+Every other permutation uses a zero entry. Summing gives the stated formula.
 (c) Divide $N_{m+1}-\rho_m N_m=\delta_m$ by $\prod_{k=0}^m\rho_k$ and sum $m=0,\dots,M-1$.
 \end{proof}
 

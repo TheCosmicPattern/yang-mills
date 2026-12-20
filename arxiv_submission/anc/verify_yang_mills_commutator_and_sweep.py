@@ -21,6 +21,8 @@ Every positive assertion is paired with an explicit failing twin:
   YM5. Exact strong-coupling 4D Wilson Dobrushin threshold: 6 plaquettes * 3
        links = 18 -> contraction c = 18*beta < 1 for beta < 1/18 and exact
        volume-dilution failing twin (one-block random scan gap = 1/V).
+  YM6. Weyl-cone coefficients at N=2..6, signed four-link determinants
+       and a constant ratio with shrinking numerator and denominator.
 """
 from __future__ import annotations
 
@@ -29,6 +31,7 @@ if not __debug__:
 
 
 from fractions import Fraction
+from itertools import permutations, product
 import math
 import sys
 
@@ -231,11 +234,22 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
     # Failing twin N=1 (U(1)): N*(N-1) = 0 -> zero confinement slope!
     assert 1 * (1 - 1) == 0
 
-    # 2. 4-link plaquette Sachs--Harary determinant: flat (theta=0) vs curved (theta=pi) at r=1/2
-    r = Fraction(1, 2)
-    det_flat = 1 - 4 * r**2 + 2 * r**4 * (1 - 1)
-    det_curved = 1 - 4 * r**2 + 2 * r**4 * (1 - (-1))
-    assert det_flat == 0 and det_curved == Fraction(1, 4) > 0
+    # 2. Recover the determinant from the four signed links. Moving a minus
+    # sign around the loop can preserve its product while changing the matrix.
+    for r in (Fraction(1, 3), Fraction(1, 2)):
+        for signs in product((-1, 1), repeat=4):
+            gram = [[int(i == j) for j in range(4)] for i in range(4)]
+            for i, sign in enumerate(signs):
+                j = (i + 1) % 4
+                gram[i][j] = gram[j][i] = sign * r
+            det = 0
+            for cols in permutations(range(4)):
+                inversions = sum(cols[i] > cols[j] for i in range(4) for j in range(i + 1, 4))
+                det += (-1)**inversions * math.prod(gram[i][cols[i]] for i in range(4))
+            holonomy = math.prod(signs)
+            assert det == 1 - 4 * r**2 + 2 * r**4 * (1 - holonomy)
+            if r == Fraction(1, 2):
+                assert det == (0 if holonomy == 1 else Fraction(1, 4))
 
     # 3. Denominator-free RG balance cocycle (Face XI Law 1): Lambda_M N_M = N_0 + sum Lambda_{m+1} delta_m
     def audit_cocycle(rhos, N0, J0, deltas):
