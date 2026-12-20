@@ -14,6 +14,20 @@
 | Block-RG crossover scene | Flow $\beta_{\mathrm{eff}}(L) \le \beta - c_N \ln L$ into $\beta_{\mathrm{eff}} \le 1/36$ | Dimensional-transmutation continuum gap | Exact $\beta$-cancellation $m_{\mathrm{phys}} \ge (\log 2)e^{1/(36c_N)}\Lambda_{\mathrm{YM}} > 0$ (`Thm 7`, conditional) | Abelian $U(1)$ ($c_1=0$) never enters $\beta_{\mathrm{eff}} < 1/18$ (`YM7`) |
 | Weak-to-strong RG crossover | Non-perturbative block-RG trajectory | 4D continuum $SU(N)$ mass gap | Reflection-positive RG down to $\beta_{\mathrm{eff}} \le 1/36$ + OS/Mosco limit | Tracked `open` in `THEOREM_DAG.json` (`LTX-0`) |
 
+## What do local Wilson actions discern about closed words?
+
+The preceding sections concern entries of a Gram matrix. In the native periodic Wilson lattice, the participants are instead actual $SU(N)$ link matrices. For an oriented closed word $C$ based at a vertex, write $U_C$ for its product and $s_C=1-\operatorname{Re}\operatorname{tr}(U_C)/N=\|U_C-I\|_F^2/(2N)$.
+
+Suppose a word has an actual filling relation: it is the product of conjugates of oriented elementary plaquette words or their inverses, with $n_{Cp}$ occurrences of each plaquette. This is a certificate in the link-word algebra, not an area assigned by a planar projection. For a rectangular disk of elementary plaquettes it follows by successively adjoining cells, cancelling their common oriented edges and using paths from the base vertex for conjugation. Unitarity preserves the Frobenius discrepancy under conjugation, inversion and common multiplication. Telescoping the actual product therefore gives
+$$\sqrt{s_C}\le\sum_p n_{Cp}\sqrt{s_p}.$$
+With positive weights $w_p$ and any nonnegative coefficients $\alpha_C$ whose denominator below is positive, the same simultaneous relation gives
+$$\sum_p w_p s_p\ \ge\
+\frac{(\sum_C\alpha_C\sqrt{s_C})^2}
+{\sum_p(\sum_C\alpha_C n_{Cp})^2/w_p}.$$
+Indeed sum the word inequalities and apply Cauchy–Schwarz. Overlapping fillings charge each actual plaquette only through its accumulated occurrences. The bound is independent of commutativity, of the common gauge frame, and of whether one word contains another. It is the Wilson-action counterpart of the [joint rotation correction certificate](https://github.com/TheCosmicPattern/notes/blob/main/notes/E3_SLAM_HOLONOMY_BRIEF.md#when-a-loop-constrains-a-residue).
+
+**The topology participates.** On a periodic lattice of side length $L\ge2$, put $R=\operatorname{diag}(-1,-1,1,\ldots,1)\in SU(N)$ on precisely the positive first-axis links crossing from $x_1=L-1$ to $x_1=0$, with every other positive link the identity. All elementary plaquettes have identity product: those crossing this seam in the first-axis direction encounter $R$ and $R^{-1}$, and the other plaquettes contain only identities. Yet a word winding once around the first periodic axis has product $R$ and $s_C=4/N$. Consequently no identity formed from conjugated elementary plaquettes can fill that word in this scene. Local action zero does not identify the global holonomy. This is a configuration-wise theorem, and the distinction survives arbitrary lattice side lengths. No relation between the probability of these configurations and the physical-clock spectral gap is asserted by this calculation.
+
 ## The nonuniform plaquette: exact admissible holonomy region
 
 The manuscript's uniform overlap bound r≤1/2 is a sufficient scene, not the full positive-semidefinite region. Retain the four magnitudes r₁,r₂,r₃,r₄≥0 in cyclic edge order and the actual loop phase θ (when an edge vanishes its phase is irrelevant). The four unit-diagonal Hermitian Gram slots, with nonedges zero, can be reordered by the bipartition of C₄ to give
