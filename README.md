@@ -40,7 +40,7 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + U(1) failing twin
 | `prop:ym_maxwell` | 4D noncompact $U(1)$ Maxwell transverse-mode failing twin ($q_n \to 1$) | **unconditional** | `YM4` |
 | `thm:ym_weyl_sachs_rg` | Universal all-$SU(N)$ Cartan-sphere confinement ($\sqrt{N(N-1)}$), $C_4$ Sachs lift, & RG cocycle | **unconditional** | Lean 4 (`weyl_cone_entry_nonneg`, `sachs_c4_curvature_lift`) + `YM6` |
 | `thm:ym_ten_interrogative_eversion` | Weyl-Casimir packing $2\mathcal{S}_{\mathrm{Weyl}}(X) = N\|X\|^2$, $3$-cube Bianchi $O_{\mathbf{q}}$ minimal packing (Cysouw/Idiatov/Haspelmath/Reiter), & transfer Schur pencil | **unconditional** | Lean 4 (`suN_weyl_casimir_packing_identity`, `bianchi_6cube_parity_uniqueness`) + `YM7` |
-| `thm:ym_rg_dimensional_transmutation` | Conditional block-RG dimensional-transmutation mass-gap closure ($m_{\mathrm{phys}} \ge (\log 2)e^{1/(36c_N)}\Lambda_{\mathrm{YM}}$, vs. $U(1)$ $c_1=0$) | **conditional** | Lean proves the scaled contraction bound (`rg_scaled_contraction_bound`). YM7 checks cancellation at the chosen scale. The flow estimate remains a hypothesis. |
+| `thm:ym_rg_dimensional_transmutation` | Blocked-time gap assuming the Wilson estimate and dense centered transfer convergence ($m_{\mathrm{phys}} \ge (\log 2)e^{1/(36c_N)}\Lambda_{\mathrm{YM}}$, with the stated spacing law) | **conditional** | Lean proves the scaled contraction bound (`rg_scaled_contraction_bound`). YM7 checks cancellation at the chosen scale. The flow estimate remains a hypothesis. |
 | `open:ym_endpoint` | Non-perturbative block-RG flow carrying $4$D $SU(N)$ to $\beta_{\mathrm{eff}} \le 1/36$ with OS Schwinger limits & Mosco convergence | **open** | Explicitly isolated (`LTX-0` enforced) |
 
 ---

@@ -190,26 +190,38 @@ Their mixed matrix entry decides this case.
 
 % \uses{thm:ym_sweep,thm:ym_strong,thm:ym_ten_interrogative_eversion}
 \begin{theorem}[Conditional block-RG dimensional-transmutation closure; Conditional]\label{thm:ym_rg_dimensional_transmutation}
-Suppose a gauge-invariant block renormalization-group map on $4$D $SU(N)$ Wilson lattices ($N\ge2$) with asymptotic-freedom lattice spacing $a(\beta)=\Lambda_{\mathrm{YM}}^{-1}\exp(-\beta/c_N)$ ($c_N>0$) preserves reflection positivity and drives the effective single-link Dobrushin coupling at block scale $L$ into the bound $\beta_{\mathrm{eff}}(L)\le\beta-c_N\ln L$ down to the strong-coupling threshold $\beta_{\mathrm{eff}}\le\tfrac{1}{36}<\tfrac{1}{18}$. Then choosing $L(\beta)=\exp\bigl((\beta-\tfrac{1}{36})/c_N\bigr)$ enters Theorem~\ref{thm:ym_strong} with uniform contraction $\|S_L-P_0\|_2\le\tfrac12$ and yields the bare-coupling-independent continuum mass gap
+For $SU(N)$, $N\ge2$, assume $c_N>0$ and $a(\beta)=\Lambda_{\mathrm{YM}}^{-1}e^{-\beta/c_N}$. Write $L_*=\exp((\beta-1/36)/c_N)$ and $L=\lceil L_*\rceil$. Assume for all sufficiently large $\beta$ a gauge-compatible blocking at $L$ satisfies the hypotheses of Theorem~\ref{thm:ym_strong}, including Wilson locality, reflection positivity and $0<\beta_{\mathrm{eff}}(L)\le 1/36$. One sufficient upper estimate at that scale is $\beta_{\mathrm{eff}}(L)\le\beta-c_N\log L$. Then
 \[
- m_{\mathrm{phys}}(\beta)\;\ge\;\frac{\log 2}{a(\beta)\,L(\beta)}\;=\;(\log 2)\,e^{1/(36c_N)}\,\Lambda_{\mathrm{YM}}\;>\;0,
+ \liminf_{\beta\to\infty}m_{\mathrm{block}}(\beta)\ \ge\ (\log 2)/\tau,\qquad
+ \tau=\Lambda_{\mathrm{YM}}^{-1}e^{-1/(36c_N)}.
 \]
-whereas for abelian $U(1)$ ($c_1=0$, $\mathcal S_{\mathrm{Weyl}}\equiv0$) no finite block scale $L$ decreases $\beta_{\mathrm{eff}}$ into the strong-coupling regime.
+Assume further a reconstructed continuum theory with nonnegative self-adjoint Hamiltonian $H$ and vacuum. For every $u$ in a dense linear subspace of its vacuum complement require centered blocked representatives $u_\beta$ with
+\[
+ \|u_\beta\|^2\to\|u\|^2,\qquad
+ \langle u_\beta,T_\beta u_\beta\rangle\to\langle u,e^{-\tau H}u\rangle,
+\]
+where $T_\beta$ is the vacuum-normalized physical transfer for one blocked step. Then the continuum gap is at least $(\log 2)/\tau$.
 \end{theorem}
 \begin{proof}
-At $L(\beta)=\exp((\beta-\tfrac{1}{36})/c_N)$, $\beta_{\mathrm{eff}}(L)\le\tfrac{1}{36}$ satisfies Theorem~\ref{thm:ym_strong} with contraction $18\beta_{\mathrm{eff}}\le\tfrac12$ and blocked lattice spacing $a_{\mathrm{eff}}=a(\beta)L(\beta)$. Substituting $a(\beta)=\Lambda_{\mathrm{YM}}^{-1}e^{-\beta/c_N}$ cancels $e^{-\beta/c_N}\cdot e^{+\beta/c_N}=1$ identically, leaving $m_{\mathrm{phys}}\ge\log 2/(a(\beta)L(\beta))=(\log 2)e^{1/(36c_N)}\Lambda_{\mathrm{YM}}>0$ uniformly as $\beta\to\infty$. At $c_1=0$, $\beta_{\mathrm{eff}}(L)\equiv\beta$ remains permanently outside $(0,\tfrac{1}{18})$ at weak coupling.
+The unrounded product $aL_*=\tau$ is exact. Since $1\le L/L_*<1+1/L_*$, actual blocked time $aL\to\tau>0$. The transfer estimate of Theorem~\ref{thm:ym_strong} gives $m_{\mathrm{block}}\ge(\log 2)/(aL)$ and $\langle u_\beta,T_\beta u_\beta\rangle\le\|u_\beta\|^2/2$. Pass to the two stipulated limits and use density as in the preceding pencil argument. Spectral calculus then excludes energies below $(\log 2)/\tau$ on the complement. For $c_1=0$ the upper estimate alone permits both constant and decreasing effective couplings. A separately assumed constant flow at large $\beta$ misses the threshold.
 \end{proof}
 
 \begin{inwords}
-Once a rigorous non-perturbative block-RG flow carries asymptotic freedom from weak coupling down to $\beta_{\mathrm{eff}}=1/36$, our strong-coupling contraction closes the continuum mass gap in one line with the bare coupling cancelling identically---and automatically fails for abelian $U(1)$ because $c_1=0$.
+The cancellation selects a fixed positive physical time. To use it one must construct the continuum theory and recover its centered states at that time. A mode invisible to every tested observable could otherwise have arbitrarily small energy.
 \end{inwords}
 
 \section{Open continuum crossover frontier}\label{sec:open}
-Theorems~\ref{thm:ym_bch_gap}, \ref{thm:ym_strong}, \ref{thm:ym_weyl_sachs_rg}, \ref{thm:ym_ten_interrogative_eversion}, and \ref{thm:ym_rg_dimensional_transmutation} close both asymptotic regimes unconditionally and reduce the continuum gap to one rigorous non-perturbative RG step (extending Balaban's ultraviolet stability \cite{Balaban} across the intermediate crossover):
+Theorems~\ref{thm:ym_bch_gap}, \ref{thm:ym_strong}, \ref{thm:ym_weyl_sachs_rg}, \ref{thm:ym_ten_interrogative_eversion}, and \ref{thm:ym_rg_dimensional_transmutation} leave the blocking, reconstruction and identification of physical time open (extending Balaban's ultraviolet stability \cite{Balaban} across the intermediate crossover):
 
 % \uses{thm:ym_sweep,thm:ym_bch_gap,thm:ym_strong,prop:ym_maxwell,thm:ym_weyl_sachs_rg,thm:ym_ten_interrogative_eversion,thm:ym_rg_dimensional_transmutation}
 \begin{remark}[Exact Open Frontier; Open]\label{open:ym_endpoint}
-Establish the reflection-positive non-perturbative block-RG hypothesis of Theorem~\ref{thm:ym_rg_dimensional_transmutation} (carrying $4$D $SU(N)$ effective couplings from weak coupling $\beta\gg1$ down to $\beta_{\mathrm{eff}}\le\tfrac{1}{36}$ with tight Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed Hamiltonian).
+Construct a cofinal asymptotically free four-dimensional Wilson family with reflection-positive block transformations and a uniform positive mass bound in physical time.
+
+For $SU(N)$ carry weak coupling $\beta\gg1$ to $\beta_{\mathrm{eff}}\le1/36$ with gauge-compatible refinements and prove
+\[\liminf_{a\downarrow0,\,L\uparrow\infty}\frac{\omega(a,L)}a\frac{1-q(a,L)}{1+q(a,L)}>0.\]
+Require tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed physical Hamiltonian.
+
+The gap must survive both limits together. Fixed-volume weak coupling and the strong-coupling estimate below one eighteenth still need a uniform bridge across scales.
 \end{remark}
 
 \section*{Verification}

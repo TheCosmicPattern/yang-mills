@@ -1,42 +1,22 @@
 #!/usr/bin/env python3
-"""Exact Minimal-Packing & Eversion Auto-Solver for 4D Yang-Mills (YM7).
+"""Exact examples for the Yang–Mills paper (YM7).
 
-Typological & mathematical provenance:
-  - Minimal-packing inquiry via dualities, syncretism, and relational offsets:
-    M. Cysouw (2003; Minimal Systems of Interrogative Words), D. Idiatov (2007),
-    and M. Haspelmath (1997); algebraic formalization via Reiter (1987) minimal
-    hitting sets, Schur (1917) complements, Bianchi (1902) identities, Weyl (1925)
-    reflections, and Osterwalder-Schrader (1978) reflection positivity. Every slot
-    is bound faithfully to its gauge-theoretic role; guarantees come strictly from
-    the maps, conservation relations, and dualities — never from headings.
+For ranks two through eight, evaluate the Weyl identity on one traceless
+vector per rank. On a six-face cube, enumerate legal assignments and ask
+which observations recover a face or the complete assignment. The role
+vocabulary draws on Cysouw, Idiatov and Haspelmath. Minimal hitting sets
+follow Reiter. The paper gives the general identities and references.
 
-Zero floats, zero third-party dependencies.
-Verifies:
-  1. Universal all-SU(N) Weyl-Casimir Harmonic Packing Identity (Cor. 2G.1, N = 2..8):
-       S_Weyl(X) := sum_{1<=i<j<=N} S_{V_{ij}}(X) = (N/2) ||X||^2
-     so 2*S_Weyl(X)/||X||^2 == N == h^v(SU(N)) uniformly across every traceless X != 0,
-     vs exact failing twin 0 for abelian U(1)^r.
-  2. Elementary 3-Cube Bianchi 6-Way Omitted Relation O_q (32 legal cubes out of 64):
-     - Unique F_2 parity conservation law f1^f2^f3^f4^f5^f6 = 0 (mask 63);
-     - Complement-polarized Horn closure recovers 32/32 (0 hallucinations) vs unpolarized
-       Horn closure hallucinating 26 = 2^5 - 6 forbidden odd-parity cubes;
-     - Reiter minimal hitting sets on explicit faces (f1..f5) prove all 5 faces indispensable,
-       while faithful 10-role gauge binding compresses f6 to the 1-bit boundary parity slot
-       WHEN with 16:1 L1c fiber compression.
-  3. Law 4 (2.7d) Rational Transfer-Matrix Schur Mass-Gap Pencil:
-     On rotated non-diagonal centered basis, lam*G - M >= 0 attains exact zero Schur complement
-     at the sharp bound 1/5 on the measured span. A third mode can violate the
-     whole-space bound even when its own diagonal value is only 1/10.
-  4. Conditional Block-RG Dimensional-Transmutation Cancellation:
-     Exact arithmetic check that beta_eff(L) = beta - c_N * ln(L) <= 1/36 < 1/18 paired with
-     a(beta) = Lambda^{-1} * exp(-beta / c_N) cancels bare beta identically to give a
-     beta-independent continuum gap floor, whereas U(1) (c_1 = 0) never enters beta_eff < 1/18.
+The rational transfer example distinguishes a bound on the observed span
+from a bound on every mode. The block-scale examples check the arithmetic
+under a stipulated flow estimate. Continuum transfer convergence is a
+separate hypothesis. All computations use integers or exact fractions.
 """
 from __future__ import annotations
 
 from collections import defaultdict
 from fractions import Fraction
-import sys
+from math import ceil
 from typing import Any, Dict, FrozenSet, Iterable, List, Sequence, Set, Tuple
 
 if not __debug__:
@@ -150,7 +130,21 @@ def main() -> int:
     assert _f2_parity_equations(6, bianchi) == [(0b111111, 0)]
     h_pos = _positive_horn(6, bianchi)
     h_pol = _polarized_horn(6, bianchi)
-    assert len(h_pol) == 32 and len(h_pos) == 58 and len(h_pos) - 32 == 26
+    assert h_pol == set(bianchi)
+    assert h_pos == {m for m in range(64) if bin(m).count("1") != 5}
+
+    messages = {}
+    for state in bianchi:
+        # Four faces relative to face zero identify a complementary pair.
+        message = ((state ^ ((state & 1) * 63)) >> 1) & 15
+        messages.setdefault(message, set()).add(state)
+        delta = (message << 1) | ((bin(message).count("1") % 2) << 5)
+        for i in range(6):
+            bit = (state >> i) & 1
+            first = bit ^ ((delta >> i) & 1)
+            assert (delta ^ (63 * first)) == state
+    assert len(messages) == 16
+    assert all(len(pair) == 2 and min(pair) ^ max(pair) == 63 for pair in messages.values())
 
     # Faithful 10-role gauge scene on the 32 Bianchi-legal 3-cubes (every slot bound to its true role!)
     reads: Dict[str, List[Any]] = {q: [] for q in INTERROGATIVES_10}
@@ -213,6 +207,21 @@ def main() -> int:
     P_twin = [[lam_twin * G[i][j] - M[i][j] for j in range(2)] for i in range(2)]
     assert _det2(P_twin) == Fraction(-19, 500) and _det2(P_twin) < 0
 
+    # Same compression, two different completions on the centered space.
+    for t in (Fraction(0), Fraction(1, 2)):
+        G3 = [r + [0] for r in G] + [[0, 0, 1]]
+        M3 = [r + [0] for r in M] + [[0, 0, t]]
+        P3 = [[lam_sharp * a - b for a, b in zip(g, m)] for g, m in zip(G3, M3)]
+        assert [r[:2] for r in P3[:2]] == P_sharp
+        assert (P3[2][2] >= 0) == (t == 0)
+    # In the paper's scale example the retained fraction is one half at
+    # every step. The surviving mass still tends to zero.
+    for k in range(8):
+        mass = Fraction(1, 2**k)
+        next_mass = Fraction(1, 2**(k + 1))
+        assert next_mass / mass == Fraction(1, 2)
+        assert next_mass - mass == -mass / 2 < 0
+
     # Extend the measured span by an orthogonal unit vector. The same
     # first two probes allow either outcome of the whole-space bound.
     def extended_pencil(t, cross):
@@ -228,25 +237,34 @@ def main() -> int:
         assert sum(z[i] * entry * z[j] for i, row in enumerate(pencil)
                    for j, entry in enumerate(row)) == expected
 
-    # 4. Exact algebraic log-exponent cancellation for Block-RG Dimensional Transmutation:
-    #    For any bare beta and non-Abelian c_N > 0, setting ln(L) = (beta - 1/36)/c_N yields
-    #    beta_eff = beta - c_N*ln(L) = 1/36 < 1/18 (c = 18*beta_eff = 1/2), and
-    #    -ln(a(beta) * L(beta)) = ln(Lambda) + beta/c_N - (beta - 1/36)/c_N = ln(Lambda) + 1/(36*c_N)
-    #    (strictly independent of bare beta!). Failing twin U(1): c_1 = 0 => beta_eff == beta forever.
+    # At the unrounded scale the exponent cancels exactly. The flow
+    # hypothesis only bounds the effective coupling by that value.
     beta_star = Fraction(1, 36)
-    assert 18 * beta_star == Fraction(1, 2)
     for beta_bare in (Fraction(2), Fraction(10), Fraction(100)):
-        c_N = Fraction(11, 12)  # exact rational proxy for positive non-Abelian 1-loop coefficient
-        ln_L = (beta_bare - beta_star) / c_N
-        beta_eff = beta_bare - c_N * ln_L
-        assert beta_eff == beta_star and 18 * beta_eff == Fraction(1, 2)
-        exponent_shift = (beta_bare / c_N) - ln_L
-        assert exponent_shift == beta_star / c_N  # exact beta cancellation!
+        c_N = Fraction(11, 12)
+        log_scale = (beta_bare - beta_star) / c_N
+        upper = beta_bare - c_N * log_scale
+        assert upper == beta_star
+        assert beta_bare / c_N - log_scale == beta_star / c_N
+        for effective, contraction in [(upper, Fraction(1, 2)), (upper / 2, Fraction(1, 4))]:
+            assert 0 < effective <= upper and 18 * effective == contraction
+
+    # In units of the limiting time, a blocked step lasts ceil(L*) / L*.
+    for ideal, expected in [(Fraction(3), 1), (Fraction(5, 2), Fraction(6, 5)),
+                            (Fraction(201, 2), Fraction(202, 201))]:
+        duration = ceil(ideal) / ideal
+        assert duration == expected and 1 <= duration < 1 + 1 / ideal
+
+    # At c_1 = 0 the upper estimate is just beta_eff <= beta_bare.
+    # One admissible effective coupling misses the threshold and another meets it.
+    bare = Fraction(2)
+    allowed = [coupling for coupling in (bare, beta_star) if 0 < coupling <= bare]
+    assert [18 * coupling < 1 for coupling in allowed] == [False, True]
 
     print(
-        "YM7 PASS: all-SU(N) (N=2..8) Weyl-Casimir packing 2*S_Weyl/||X||^2 = N (vs 0 for U(1)), "
-        "3-cube Bianchi 6-way O_q (0 vs 26 Horn hallucinations, 5-face raw vs faithful WHEN L1c packing), "
-        "rational Schur pencil sharp at lam=1/5 (twin lam=1/6 det=-19/500), and RG dimensional-transmutation cancellation."
+        "YM7 PASS: seven Weyl ranks; 32 legal cubes recovered from four relative bits "
+        "and any identified face; transfer bound 1/5 on the measured span; "
+        "block-time rounding and both abelian upper-bound examples."
     )
     return 0
 

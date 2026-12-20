@@ -11,13 +11,17 @@
    - `YM4` evaluates the periodic cosine mode at lattice sizes 4, 6, 8 and 12. At size 12 the lower bound is $(4+\sqrt3)/(8-\sqrt3)$, approximately $0.914502$. The limit follows from the paper's formula $B_n=4\sin^2(\pi/n)/6\to0$ and the bound $(1-B_n)/(1+B_n)$.
    - `YM5`: 4D Wilson Dobrushin contraction (`deg = 18`, `beta < 1/18`) + `1/V` volume-dilution failing twin.
 
-## Ward 2 — Three Hard Referee Questions
+**YM7 checks two different implications.** Four relative face bits leave two complementary cube assignments. The value of any one identified face selects the full assignment. With that face fixed, 16 assignments are still possible before the four bits arrive, so a shorter fixed binary message cannot always suffice. In the transfer calculation, the measured span admits the bound $1/5$. A mixed entry of $1/100$ can violate it on the enlarged span even when all three individual probe values stay fixed.
+
+For the blocking argument, distinguish the physical duration of a lattice step from the ideal scale in the cancellation formula. YM7 gives $L_*=5/2$, $L=3$ and $L/L_*=6/5$. The paper specifies which continuum transfer elements must converge before the limiting duration can be used for a mass bound.
+
+## Questions about the scope of the results
 1. **Does this claim to solve the Clay Yang–Mills Millennium problem?**
    **No.** `open:ym_endpoint` is explicitly typed `open` and enforced by `LTX-0`.
 2. **What actually separates $SU(3)$ from $U(1)$ here?**
    Run the worked example with the two SU(3) diagonals. When two entries coincide, four transverse modes lose their frequency. Eight remain and the slope is still positive. In U(1) there are no nonzero roots. YM2 checks this comparison with commutator matrices. The compact-resolvent proof concerns the two-channel Hamiltonian.
-3. **Why do Theorems 2 and 3 together not yet close the continuum infinite-volume limit?**
-   `Theorem 2` holds at weak coupling in fixed finite volume (small-box zero-mode sector), while `Theorem 3` holds in infinite volume at strong coupling ($\beta < 1/18$). Uniformly controlling the renormalization-group flow from weak coupling at small scales to strong effective coupling at confinement scales while retaining Osterwalder–Schrader reflection positivity is the exact open Clay frontier.
+3. **What would carry the lattice bound into the continuum?**
+   The weak-coupling calculation concerns a fixed-volume sector. The strong-coupling estimate applies below $1/18$. A physical argument must connect those regimes and recover the continuum norm and one-step transfer form on a dense set of centered states. Agreement on two probes alone leaves the mixed-entry example above possible.
 
 ## Errata
 

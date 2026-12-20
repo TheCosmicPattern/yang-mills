@@ -33,7 +33,7 @@
       "deps": ["thm:ym_bch_gap", "thm:ym_weyl_sachs_rg"]
     },
     "thm:ym_rg_dimensional_transmutation": {
-      "name": "Conditional block-RG dimensional-transmutation continuum mass-gap closure (vs. U(1) c_1 = 0)",
+      "name": "Gap assuming Wilson blocking and dense centered transfer convergence",
       "standing": "conditional",
       "deps": ["thm:ym_sweep", "thm:ym_strong", "thm:ym_ten_interrogative_eversion"]
     }
