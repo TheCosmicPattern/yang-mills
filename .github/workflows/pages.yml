@@ -65,8 +65,12 @@ jobs:
           info = subprocess.check_output(["pdfinfo", "-dests", pdf], text=True)
           destinations = set(re.findall(r'"([^"]+)"$', info, re.MULTILINE))
           page = Path("_site/index.html").read_text()
+          claims = {**dag["nodes"], **dag["open"]}
           for label in sorted(labels):
               row, = re.findall(fr'<tr id="{re.escape(label)}">(.*?)</tr>', page, re.DOTALL)
+              prerequisites = re.findall(r'href="#([^"]+)"', row)
+              if sorted(prerequisites) != sorted(claims[label]["deps"]):
+                  raise SystemExit(f"Incorrect prerequisite links for {label}")
               links = re.findall(r'href="([^"]*#nameddest=[^"]+)"', row)
               if label not in destinations or links != [f"{pdf.name}#nameddest={label}"]:
                   raise SystemExit(f"Missing or misdirected paper link for {label}")
