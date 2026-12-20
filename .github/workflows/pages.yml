@@ -24,6 +24,10 @@ jobs:
           python-version: "3.12"
       - name: Run the standalone example before publication
         run: python3 -B examples/worked_run.py
+      - name: Check the transfer bound in the manuscript's companion program
+        run: |
+          cmp explore/verification/verify_ten_interrogative_eversion.py arxiv_submission/anc/verify_ten_interrogative_eversion.py
+          python3 -B arxiv_submission/anc/verify_ten_interrogative_eversion.py
       - name: Install tectonic
         uses: wtfjoke/setup-tectonic@v3
       - name: Compile manuscript PDF
