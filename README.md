@@ -4,7 +4,7 @@
 
 This investigation studies projection-sweep coercivity, reduced commutator models, and volume-uniform strong-coupling lattice estimates. Their assumptions and the abelian comparison are explicit. In the finite Gram scene, [the exact nonuniform phase region](SCENE.md#the-nonuniform-plaquette-exact-admissible-holonomy-region) applies to zero opposite contacts, while [unread opposite contacts](SCENE.md#exact-completion-and-least-rank-of-a-four-contact-loop) admit an exact disk-intersection criterion and least realization dimension. A positive continuum mass gap in physical units remains open; neither a reduced gap nor strong-coupling bound alone establishes it.
 
-[Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/YangMills_Residual.tex) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
+[Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/YangMills_Residual.tex) · [Review, corrections and reports](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
 Verify: `./verify_all.sh` (Lean 4, exact matrix and spectral checks, manifest, PDF and theorem ledger).
 

@@ -1,4 +1,4 @@
-# Guide for Reviewers (10-Minute Audit)
+# Review: results, questions and evidence
 
 ## Ward 1 — Unconditional Results
 1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `< 3s`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
@@ -17,3 +17,11 @@
    Run the worked example with the two SU(3) diagonals. When two entries coincide, four transverse modes lose their frequency. Eight remain and the slope is still positive. In U(1) there are no nonzero roots. YM2 checks this comparison with commutator matrices. The compact-resolvent proof concerns the two-channel Hamiltonian.
 3. **Why do Theorems 2 and 3 together not yet close the continuum infinite-volume limit?**
    `Theorem 2` holds at weak coupling in fixed finite volume (small-box zero-mode sector), while `Theorem 3` holds in infinite volume at strong coupling ($\beta < 1/18$). Uniformly controlling the renormalization-group flow from weak coupling at small scales to strong effective coupling at confinement scales while retaining Osterwalder–Schrader reflection positivity is the exact open Clay frontier.
+
+## Errata
+
+None logged on initial release (2026-12-14).
+
+## Outside reports
+
+External counterexamples and audit notes are tracked here and via [the issue templates](https://github.com/TheCosmicPattern/yang-mills/issues/new/choose). None logged yet.
