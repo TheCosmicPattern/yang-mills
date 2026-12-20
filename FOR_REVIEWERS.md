@@ -27,6 +27,6 @@ For the blocking argument, distinguish the physical duration of a lattice step f
 
 The earlier Lean check at $\lambda=1/6$ used different matrix entries that also had a negative determinant. YM7's rational calculation already used the measured matrices. To check the correction, multiply $\lambda G-M$ by 150. Its diagonal entries are 14 and 71, and both off-diagonal entries are $-43$. The determinant before scaling is $-855/150^2=-19/500$. The theorem `transfer_form_nonnegative_iff` also checks why $1/5$ is the least upper bound on the measured span. The vector $(2,1)$ violates every smaller bound.
 
-## Outside reports
+## Questions and verification reports
 
-External counterexamples and audit notes are tracked here and via [the issue templates](https://github.com/TheCosmicPattern/yang-mills/issues/new/choose). None logged yet.
+The project opened [the physical-gap question](https://github.com/TheCosmicPattern/yang-mills/issues/1) and [the joint-realization question](https://github.com/TheCosmicPattern/yang-mills/issues/2). Reports about the finite checks should identify the revision, the input and the expected value. In YM7, supplying the measured entries and the mixed entry allows someone else to reproduce a disagreement even if the individual probe values agree. [Report a verification discrepancy or a proof objection.](https://github.com/TheCosmicPattern/yang-mills/issues/new/choose)
