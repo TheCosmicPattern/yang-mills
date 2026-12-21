@@ -1,7 +1,8 @@
 # Scene-as-Carrier Audit — 4D Yang–Mills
 
 - **Native Scene:** Compact simple gauge group $G \in \{SU(2), SU(3)\}$ on the four-dimensional periodic Wilson lattice $n^4$, equipped with gauge-invariant cylinder observables $L^2(\mu_\beta)$, Osterwalder–Schrader reflection positivity, plaquette-disjoint colored conditional expectations $E_c$, and the non-Abelian BCH commutator defect $\mathcal{K}_{\mathrm{BCH}}(X,Y) = [X,Y]+O(3)$.
-- **Retired Carriers:** Finite groups ($E_q$ of order 32, $GL(3,2)$ of order 168 $\neq SU(3)$), indefinite complement inner products $\langle f, Jf\rangle = \|f_+\|^2 - \|f_-\|^2$, profinite inverse limits ($\neq \mathbb{R}^4$), and normalized one-block random scans ($O(1/V)$ dilution).
+- Earlier comparisons used the finite groups $E_q$ of order 32 and $GL(3,2)$ of order 168, an indefinite form $\langle f,Jf\rangle=\|f_+\|^2-\|f_-\|^2$, and profinite inverse limits. These constructions change the group, the norm or the underlying space of the Wilson problem.
+- The update rule also matters. For three independent fair signs, refreshing exactly one per step with equal probabilities gives spectral gap $1/3$. Leave one sign untouched and that sign is a nonconstant observable with eigenvalue one. [YM5 compares both updates with an unequal scan that still visits every sign.](FOR_REVIEWERS.md#where-to-check-the-results)
 
 | Admissible Scene | Reading / Operator | Target | Preserved Offset / Law | Explicit Failing Twin |
 | :--- | :--- | :--- | :--- | :--- |
