@@ -213,7 +213,31 @@ def check_ym5_strong_coupling_and_dilution_twin():
     # Failing twin: one-block random scan over V blocks dilutes gap to 1/V -> 0:
     for V in (10, 100, 10000):
         assert Fraction(1, V) < Fraction(1, 2)
-    return f"YM5 PASS: 4D Wilson Dobrushin deg={deg}, beta={beta} => c={c} < 1 (random-scan twin 1/V -> 0)"
+    # The coefficients at charges 1 and 2 of 1+(cos(theta)-cos(2 theta))/100.
+    # With beta=1/20, |log(W)|/beta <= 20*(1/50)/(1-1/50).
+    assert Fraction(20, 49) < 1 and 18 * Fraction(1, 20) < 1
+    def weight(cos_theta):
+        return 1 + Fraction(cos_theta - (2*cos_theta**2 - 1), 100)
+
+    # For this cosine polynomial of degree two, these samples recover its
+    # signed Fourier coefficients exactly (including the factor of two).
+    w0, wpi, whalf = weight(1), weight(-1), weight(0)
+    coefficients = {1: (w0-wpi)/4, 2: (w0+wpi-2*whalf)/8}
+    for side in range(3, 13):
+        start, end = (0, 0), (1, 0)
+        links = [(start, end, -2)]
+        for y in (1, side-1):
+            path = (start, (0, y), (1, y), end)
+            links.extend((u, v, 1) for u, v in zip(path, path[1:]))
+        assert len({frozenset((u, v)) for u, v, charge in links}) == 7
+        divergence = {}
+        for u, v, charge in links:
+            divergence[u] = divergence.get(u, 0) + charge
+            divergence[v] = divergence.get(v, 0) - charge
+        assert not any(divergence.values())
+        multiplier = math.prod(coefficients[abs(charge)] for u, v, charge in links)
+        assert multiplier == -Fraction(1, 200)**7
+    return f"YM5 PASS: sweep bound {c}, random-scan gap 1/V; bounded non-Wilson weight has a negative transfer form"
 
 
 def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
@@ -231,8 +255,11 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
                 assert a_ml == fact and a_ml >= 0
         # Exact saturation at fundamental coweight m=1:
         assert (N * 1 * (N - 1)) ** 2 == N * (N - 1) * (N * 1 * (N - 1))
-    # Failing twin N=1 (U(1)): N*(N-1) = 0 -> zero confinement slope!
-    assert 1 * (1 - 1) == 0
+    # SU(1) has no nonzero traceless diagonal. U(1) has a nonzero
+    # Cartan direction but no pair of indices defining a nonzero root.
+    circle = (1,)
+    assert sum(circle) != 0
+    assert sum(abs(x-y) for i, x in enumerate(circle) for y in circle[i+1:]) == 0
 
     # 2. Recover the determinant from the four signed links. Moving a minus
     # sign around the loop can preserve its product while changing the matrix.
@@ -267,7 +294,7 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
     # Failing twin: constant normalized ratio T_6 = 1 hides scale escape N_6 = 1/64 -> 0!
     assert t_esc == 1 and n_esc == Fraction(1, 64)
     assert j_per > Fraction(1, 2) and n_per > Fraction(1, 2)
-    return ("YM6 PASS: all-SU(N) Weyl-cone confinement (N=2..6, N(N-1)>=2 vs U(1)=0), "
+    return ("YM6 PASS: Weyl bounds for SU(2) through SU(6); the separate U(1) root sum is zero. "
             "C4 Sachs lift (0 -> 1/4), and RG cocycle vs scale-escape twin (T=1, N=1/64)")
 
 

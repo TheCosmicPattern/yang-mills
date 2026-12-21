@@ -20,7 +20,7 @@ Verify: `./verify_all.sh` (Lean 4, exact matrix and spectral checks, manifest, P
    - **$SU(2)$:** $4$ transverse modes, slope $= 2\sqrt{2}$;
    - **$SU(3)$:** on the normalized diagonal $(1,0,-1)$ there are $12$ modes with slope $4\sqrt2$. On $(1,1,-2)$ there are $8$ with slope $2\sqrt6$. Each ray gives twice the positive-root sum of Theorem 5.
    On the two-channel slice $H=p_x^2+p_y^2+x^2y^2$, operator splitting gives $E_0\ge |a_1'|>1$. Compact resolvent and ground-state uniqueness give a positive gap. With 18 Hermite states on each axis, YM3 estimates the spacing at 1.270439.
-3. **Strong-coupling 4D interacting Wilson contraction & reflection-positive gap (`Theorem 3`):** For $0 < \beta < 1/18$ (incidence degree $6 \cdot 3 = 18$, at most 19 colors), Dobrushin maximal coupling yields volume-uniform $\|S - P_0\|_2 \le 18\beta$, exponential clustering, and infinite-volume reflection-positive transfer gap $\ge -\log(18\beta)/a > 0$.
+3. **Strong coupling on the lattice (Theorem 3).** For $0<\beta<1/18$, the bound on the plaquette action gives sweep contraction $\|S-P_0\|_2\le18\beta$ and exponential correlation decay. For the Wilson action, time-reflection positivity turns this decay into a transfer gap of at least $-\log(18\beta)/a$. The YM5 example has a bounded action and a negative transfer quadratic form, showing where the Wilson hypothesis enters.
 4. **Exact 4D noncompact $U(1)$ Maxwell failing twin (`Proposition 4`):** Transverse mode $\ell_b = \cos(2\pi x_1/n)$ forces $q_n \ge (1 - B_n)/(1 + B_n) \to 1$ ($B_n = \frac{4}{6}\sin^2(\pi/n)$).
 
 ```bash

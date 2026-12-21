@@ -102,19 +102,31 @@ The slope depends on the Cartan direction. The two-channel model has a discrete 
 
 % \uses{thm:ym_sweep}
 \begin{theorem}[4D strong-coupling Wilson contraction and reflection-positive gap; Unconditional]\label{thm:ym_strong}
-On the periodic $n^4$ lattice ($n\ge3$) with compact group $G$, Haar reference, and Wilson density $\propto\exp(\beta\sum_p h(U_p))$ ($|h|\le1$), greedy coloring uses at most $19$ plaquette-disjoint link colors (incidence degree $6\cdot3=18$). For every $0<\beta<1/18$:
+On the periodic $n^4$ lattice ($n\ge3$) take Haar reference on a compact group and plaquette weight $\exp(\beta h(U_p))$, with $|h|\le1$. Greedy coloring uses at most $19$ plaquette-disjoint link colors (incidence degree $6\cdot3=18$). For every $0<\beta<1/18$:
 \begin{enumerate}
 \item[(a)] the colored heat-bath sweep obeys $\|S-P_0\|_2\le 18\beta<1$ uniformly in $n$;
 \item[(b)] disjoint link observables $F,H$ supported on $A,B$ satisfy
 \[
  |\Cov(F,H)|\;\le\;2|A|\,\|F\|_\infty\|H\|_\infty(18\beta)^{\dist(A,B)};
 \]
-\item[(c)] the unique infinite-volume limit is Osterwalder--Schrader reflection positive \cite{OS} with transfer-matrix mass gap at least $-\log(18\beta)/a>0$.
+\item[(c)] for the standard Wilson weight, the unique infinite-volume limit is reflection positive and its transfer-matrix mass gap is at least $-\log(18\beta)/a>0$. Here the additional input is time-reflection positivity of the Wilson measures on reflection-compatible finite lattices \cite{OS,JJ}. The nonnegative quadratic forms on cylinder functions remain nonnegative in the limit.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 Changing one neighboring link $j$ alters the log-density of link $i$ by oscillation at most $4\beta m_{ij}$, yielding total-variation Dobrushin influence at most $\beta m_{ij}$ and row sum $\sum_{j\ne i}\beta m_{ij}=18\beta<1$. Maximal coupling along one full sweep contracts the maximum link disagreement probability by $c=18\beta$; iterating $S^*S$ ($k$ opposing sweeps), bounding $L^\infty$ and $L^1$ by duality, interpolating to $L^2$, and taking $k$-th roots removes the volume factor $4n^4$ and yields $\|S-P_0\|_2\le 18\beta$. Initializing two conditional Gibbs samplers identically outside $B$ preserves $p_i\le c^{\dist(i,B)}$ at every update, proving (b). Reflection positivity gives $\|T^t[F]\|^2=\Cov(F,\Theta_t F)\le C_F c^{2t}$, bounding the nonvacuum transfer spectrum by $c=18\beta$ and yielding gap $\ge-\log(18\beta)/a$.
 \end{proof}
+
+To see why the transfer step requires a separate hypothesis, set
+$W(\theta)=1+(\cos\theta-\cos2\theta)/100$ on $U(1)$ at $\beta=1/20$.
+Then $|\log(W)|/\beta\le20/49<1$. Convolution by $W$ has multipliers
+$1/200$ and $-1/200$ at charges one and two. Put charge $-2$ on one spatial
+link and send charge one along each of two three-link detours with the same
+endpoints. The seven distinct links have zero net charge at every vertex,
+so their character $f$ is gauge invariant. Its kinetic transfer eigenvalue
+is $-(1/200)^7$. The spatial half-slice weight $M$ is positive and invertible
+in finite volume: testing $MKM$ on $M^{-1}f$ retains the negative form
+of the kinetic operator $K$. This bounded weight meets the sweep hypothesis
+and fails transfer positivity.
 
 % \uses{thm:ym_sweep}
 \begin{proposition}[4D noncompact $U(1)$ Maxwell failing twin; Unconditional]\label{prop:ym_maxwell}
@@ -138,7 +150,7 @@ Varying the gauge group $G=SU(N)$ across all ranks $N\ge1$, varying $X$ across t
 \[
  S(X)\;\ge\;\sqrt{N(N-1)}\,\|X\|_{\mathrm{HS}}\;\ge\;\sqrt{2}\,\|X\|_{\mathrm{HS}},
 \]
-attained uniquely on the fundamental coweight rays $w_1,w_{N-1}$, whereas $N=1$ ($U(1)$) gives $N(N-1)=0$.
+with equality in the first bound for nonzero $X$ exactly on the Weyl images of the rays $w_1,w_{N-1}$. The group $SU(1)$ is trivial and has no unit Cartan direction. The circle $U(1)$ has a one-dimensional Lie algebra and no nonzero roots, so its transverse root sum vanishes.
 \item[(b)] \emph{Gauge-invariant $C_4$ plaquette Sachs lift:} For any 4-link plaquette Gram matrix $G_{C_4}$ with uniform link overlap $r\in[0,\tfrac12]$ and loop holonomy $\theta$,
 \[
  \det G_{C_4}(r,\theta)\;=\;1-4r^2+2r^4(1-\cos\theta),
@@ -262,6 +274,7 @@ The Lean library proves sweep telescoping and the color-free margin, the integer
 \bibitem{Bianchi} L.~Bianchi, \emph{Sui simboli a quattro indici e sulla curvatura di Riemann}, Rend.\ Accad.\ Naz.\ Lincei \textbf{11} (1902), 3--7.
 \bibitem{Schur} I.~Schur, \emph{\"Uber Potenzreihen, die im Innern des Einheitskreises beschr\"ankt sind}, J.\ Reine Angew.\ Math.\ \textbf{147} (1917), 205--232.
 \bibitem{OS} K.~Osterwalder and E.~Seiler, \emph{Gauge field theories on a lattice}, Ann.\ Physics \textbf{110} (1978), 440--471.
+\bibitem{JJ} A.~Jaffe and B.~Janssens, \emph{Reflection Positive Doubles}, Corollary IX.2, \href{https://arxiv.org/abs/1607.07126}{arXiv:1607.07126}.
 \bibitem{Simon} B.~Simon, \emph{Some quantum operators with discrete spectrum but classically continuous spectrum}, Ann.\ Physics \textbf{146} (1983), 209--220.
 \bibitem{Balaban} T.~Balaban, \emph{Averaging operations for lattice gauge theories}, Comm.\ Math.\ Phys.\ \textbf{98} (1985), 17--51.
 \bibitem{Reiter} R.~Reiter, \emph{A theory of diagnosis from first principles}, Artificial Intelligence \textbf{32} (1987), 57--95.
