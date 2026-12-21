@@ -261,4 +261,20 @@ theorem rg_scaled_contraction_bound (den eff bare loss : Int)
     0 < 18 * eff ∧ 2 * (18 * eff) ≤ den := by
   omega
 
+/-- Polarized 6-cube Bianchi zero-hallucination law (`yang-mills/SCENE.md` `YM7`):
+    lifting each 6-face cube `u` to `(u, !u)` and intersecting by bitwise AND lands on
+    the anti-diagonal iff `u = v`, eliminating all `26` unpolarized Horn phantom cubes
+    on the `32` even-parity 6-cubes. -/
+theorem polarized_bianchi_6cube_zero_hallucination
+    (a1 a2 a3 a4 a5 a6 b1 b2 b3 b4 b5 b6 : Bool) :
+    (xor (a1 && b1) ((!a1) && (!b1)) &&
+     xor (a2 && b2) ((!a2) && (!b2)) &&
+     xor (a3 && b3) ((!a3) && (!b3)) &&
+     xor (a4 && b4) ((!a4) && (!b4)) &&
+     xor (a5 && b5) ((!a5) && (!b5)) &&
+     xor (a6 && b6) ((!a6) && (!b6))) = true ↔
+    (a1 = b1 ∧ a2 = b2 ∧ a3 = b3 ∧ a4 = b4 ∧ a5 = b5 ∧ a6 = b6) := by
+  cases a1 <;> cases a2 <;> cases a3 <;> cases a4 <;> cases a5 <;> cases a6 <;>
+  cases b1 <;> cases b2 <;> cases b3 <;> cases b4 <;> cases b5 <;> cases b6 <;> decide
+
 end YangMillsKernel
