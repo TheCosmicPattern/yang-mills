@@ -20,7 +20,7 @@ Every positive assertion is paired with an explicit failing twin:
        q_n >= (1 - B_n)/(1 + B_n), B_n = (4/6) sin^2(pi/n) -> 0 as n -> inf.
   YM5. Exact strong-coupling 4D Wilson Dobrushin threshold: 6 plaquettes * 3
        links = 18 -> contraction c = 18*beta < 1 for beta < 1/18 and exact
-       volume-dilution failing twin (one-block random scan gap = 1/V).
+       comparison with a uniform refresh of one of V independent fair signs (gap 1/V).
   YM6. Weyl-cone coefficients at N=2..6, signed four-link determinants
        and a constant ratio with shrinking numerator and denominator.
 """
@@ -210,9 +210,27 @@ def check_ym5_strong_coupling_and_dilution_twin():
     beta = Fraction(1, 24)
     c = deg * beta
     assert c == Fraction(3, 4) < 1
-    # Failing twin: one-block random scan over V blocks dilutes gap to 1/V -> 0:
-    for V in (10, 100, 10000):
-        assert Fraction(1, V) < Fraction(1, 2)
+    # Uniform, unequal and missing refreshes on the same three independent signs.
+    # A state's bits encode its minus signs. A subset product is negative when
+    # an odd number of its signs are negative. These eight products form a basis.
+    for weights, expected_gap in (((1, 1, 1), Fraction(1, 3)),
+                                  ((3, 2, 1), Fraction(1, 6)),
+                                  ((3, 3, 0), Fraction(0))):
+        size = 1 << len(weights)
+        total = sum(weights)
+        nonconstant = []
+        for subset in range(size):
+            values = [(-1)**bin(state & subset).count("1") for state in range(size)]
+            # Refreshing one fair sign leaves it alone or flips it with equal probability.
+            after = [Fraction(sum(weight * (values[state] + values[state ^ (1 << i)])
+                                  for i, weight in enumerate(weights)), 2 * total)
+                     for state in range(size)]
+            touched = sum(weight for i, weight in enumerate(weights) if subset & (1 << i))
+            eigenvalue = 1 - Fraction(touched, total)
+            assert after == [eigenvalue * value for value in values]
+            if subset:
+                nonconstant.append(after[0])  # Every product equals 1 at the all-plus state.
+        assert 1 - max(nonconstant) == expected_gap
     # The coefficients at charges 1 and 2 of 1+(cos(theta)-cos(2 theta))/100.
     # With beta=1/20, |log(W)|/beta <= 20*(1/50)/(1-1/50).
     assert Fraction(20, 49) < 1 and 18 * Fraction(1, 20) < 1
@@ -237,7 +255,8 @@ def check_ym5_strong_coupling_and_dilution_twin():
         assert not any(divergence.values())
         multiplier = math.prod(coefficients[abs(charge)] for u, v, charge in links)
         assert multiplier == -Fraction(1, 200)**7
-    return f"YM5 PASS: sweep bound {c}, random-scan gap 1/V; bounded non-Wilson weight has a negative transfer form"
+    return (f"YM5 PASS: sweep bound {c}; independent-sign refresh gaps 1/3, 1/6 and 0; "
+            "bounded non-Wilson weight has a negative transfer form")
 
 
 def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
