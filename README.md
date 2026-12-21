@@ -1,12 +1,12 @@
 # Yang–Mills — Color-Free Sweep Coercivity, Commutator Confinement & Lattice Gap
 
-> **Location:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › Scale IV (Infinite Frontiers) › **`yang-mills`** · **Resolution:** Lean 4 Kernel, Exact Matrix/Spectral Suite & `amsart` Manuscript · **Mode:** Attack Open Frontiers · **Peers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (Law 2 BCH cocycle & unread Gram contacts) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) / [`notes`](https://github.com/TheCosmicPattern/notes) (`E3` $\mathrm{SO}(3,\mathbb{Q})$ holonomy) · [`navier-stokes`](https://github.com/TheCosmicPattern/navier-stokes)
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Crossing scales](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) › **`yang-mills`** · [`SCENE.md`](SCENE.md) · [Worked Example](examples/worked_run.py) · [Open Statements](OPEN_STATEMENTS.md) · Peers: [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) · [`dossiers`](https://github.com/TheCosmicPattern/dossiers) · [`notes`](https://github.com/TheCosmicPattern/notes) · [`navier-stokes`](https://github.com/TheCosmicPattern/navier-stokes)
 
-**A classically flat direction can still confine transversely when field directions fail to commute — confinement lives in the relation among directions, not the count of fields.** Inside [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern)'s 16-repository loop, this Scale IV frontier removes exponential color penalties from projection sweeps and separates $SU(N)$ commutator confinement cleanly from 4D $U(1)$ Maxwell collapse — pairing a pure-`Init` Lean 4 kernel, exact spectral checks, and an `amsart` manuscript while keeping the non-perturbative continuum mass gap explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
+**A classically flat direction can have a confining transverse quantum interaction when field directions fail to commute — the difference lives in the relation among directions, not the count of fields.** This investigation studies color-count-free projection-sweep coercivity, reduced $SU(N)$ commutator models contrasted directly against 4D $U(1)$ Maxwell collapse, and volume-uniform strong-coupling lattice estimates — pairing a pure-`Init` Lean 4 kernel, exact matrix/spectral checks, and an `amsart` manuscript while keeping the physical continuum mass gap explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
 
 ---
 
-## Headline Findings
+## Outstanding Findings
 
 Every theorem below is verified by Lean 4 and exact matrix/spectral checks (`./verify_all.sh`); the non-perturbative continuum block-RG mass gap remains explicitly open:
 
@@ -56,10 +56,10 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour + U(1) failing twin
 
 ---
 
-## 3. Navigation & Workshop Synergy
+## 3. Navigation & Peer Repositories
 
 - **Manuscript & Review:** [`arxiv_submission/YangMills_Residual.tex`](arxiv_submission/YangMills_Residual.tex) · [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md) · [`SCENE.md`](SCENE.md) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)
 - **Lean 4 & Verifier:** [`lean/YangMillsKernel/SweepAndCommutator.lean`](lean/YangMillsKernel/SweepAndCommutator.lean) · [`verify_yang_mills_commutator_and_sweep.py`](explore/verification/verify_yang_mills_commutator_and_sweep.py)
-- **Workshop Loop:** Extends Law 2's commutator cocycle and unread Gram contacts from [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and connects non-abelian holonomy directly to [`dossiers`](https://github.com/TheCosmicPattern/dossiers) & [`notes`](https://github.com/TheCosmicPattern/notes) (`E3` $\mathrm{SO}(3,\mathbb{Q})$ loops).
+- **Peers across [`TheCosmicPattern`](https://github.com/TheCosmicPattern):** Shares the Law-2 commutator cocycle and unread Gram-contact geometry with [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) and connects non-abelian holonomy to [`dossiers`](https://github.com/TheCosmicPattern/dossiers) & [`notes`](https://github.com/TheCosmicPattern/notes) (`E3` $\mathrm{SO}(3,\mathbb{Q})$ loops).
 
 [Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) · [Workshop Root (`TheCosmicPattern`)](https://github.com/TheCosmicPattern/TheCosmicPattern)
