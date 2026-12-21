@@ -40,6 +40,14 @@ jobs:
           grep -F 'duplicate DAG key' error.log
           test ! -e duplicate/index.html
           mv original-graph.json "$graph"
+          cp OPEN_STATEMENTS.md original-open.md
+          sed -i 's/Current standing\*\* — Open\./Current standing** — Established./' OPEN_STATEMENTS.md
+          if python3 -B tools/sop_gate.py 2>error.log; then exit 1; fi
+          grep -F 'OPEN_STATEMENTS.md differs' error.log
+          if python3 -B tools/build_pages.py --outdir wrong-standing 2>error.log; then exit 1; fi
+          grep -F 'OPEN_STATEMENTS.md differs' error.log
+          test ! -e wrong-standing/OPEN_STATEMENTS.txt
+          mv original-open.md OPEN_STATEMENTS.md
           python3 -B - <<'PY'
           import json
           from xml.etree import ElementTree as ET

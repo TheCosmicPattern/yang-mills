@@ -214,7 +214,8 @@ def main() -> int:
     args = parser.parse_args()
     dag = json.loads(DAG_PATH.read_text(encoding="utf-8"), object_pairs_hook=sop_gate.unique_keys)
     paper = (ROOT / dag["paper"]).read_text(encoding="utf-8")
-    sop_gate.validate_claims(dag, paper)
+    open_statements = (ROOT / "OPEN_STATEMENTS.md").read_text(encoding="utf-8")
+    sop_gate.validate_claims(dag, paper, open_statements)
     pdf_name = Path(dag["paper"]).stem + ".pdf"
     rows = []
     claims = {**dag["nodes"], **dag["open"]}
@@ -233,6 +234,9 @@ def main() -> int:
             label = "Results used to formulate this question" if is_open else "Prerequisites"
             details = (f"<details><summary>{label} ({len(links)})</summary>"
                        f"<ul>{''.join(links)}</ul></details>")
+        if is_open:
+            details = (' <a href="OPEN_STATEMENTS.txt">Exact estimate and convergence requirements</a>'
+                       + details)
         rows.append(
             f'<tr id="{html.escape(k)}"><th scope="row"><code>{html.escape(k)}</code></th>'
             f'<td><a href="{html.escape(pdf_name)}#nameddest={html.escape(k)}">'
@@ -268,7 +272,7 @@ a.btn{{display:inline-block;padding:0.5rem 0.9rem;background:#0f172a;color:#fff;
 """
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "OPEN_STATEMENTS.txt").write_bytes((ROOT / "OPEN_STATEMENTS.md").read_bytes())
+    (out / "OPEN_STATEMENTS.txt").write_text(open_statements, encoding="utf-8")
     (out / "index.html").write_text(page, encoding="utf-8")
     print(f"PAGES PASS: wrote {out / 'index.html'}")
     return 0

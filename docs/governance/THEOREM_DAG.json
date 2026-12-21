@@ -40,7 +40,9 @@
   },
   "open": {
     "open:ym_endpoint": {
-      "statement": "Construct a reflection-positive block flow for 4D SU(N) from weak coupling to beta_eff <= 1/36. The physical mass bound must stay positive as spacing tends to zero and volume grows, with compatible refinements, tight nontrivial Schwinger limits and Mosco convergence of the Hamiltonian.",
+      "statement": "Construct a cofinal asymptotically free four-dimensional Wilson family with reflection-positive block transformations and a uniform positive mass bound in physical time.",
+      "target": "For $SU(N)$ carry weak coupling $\\beta\\gg1$ to $\\beta_{\\mathrm{eff}}\\le1/36$ with gauge-compatible refinements and prove\n$$\\liminf_{a\\downarrow0,\\,L\\uparrow\\infty}\\frac{\\omega(a,L)}a\\frac{1-q(a,L)}{1+q(a,L)}>0.$$\nRequire tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed physical Hamiltonian.",
+      "consequence": "The gap must survive both limits together. Fixed-volume weak coupling and the strong-coupling estimate below one eighteenth still need a uniform bridge across scales.",
       "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg", "thm:ym_ten_interrogative_eversion", "thm:ym_rg_dimensional_transmutation"]
     }
   }

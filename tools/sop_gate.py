@@ -50,7 +50,7 @@ def check_acyclic(all_deps: dict[str, list[str]]) -> None:
         dfs(k)
 
 
-def validate_claims(dag, text):
+def validate_claims(dag, text, open_statements):
     # Dependency declarations use TeX comments as metadata.
     text = re.sub(r"(^%[ \t]*\\uses\{[^{}\n]*\}[ \t]*$|\\[^\n])|%[^\n]*", r"\1", text, flags=re.M)
     nodes = dag.get("nodes", {})
@@ -70,6 +70,7 @@ def validate_claims(dag, text):
     labels = [match["key"] for match in declarations]
     if nodes.keys() & opn.keys() or sorted(labels) != sorted(all_deps):
         raise ValueError("The declared labels must match the graph exactly once")
+    sections = ["# Open Statements"]
     for match in declarations:
         key = match["key"]
         expected = "open" if key in opn else nodes[key]["standing"].lower()
@@ -81,6 +82,15 @@ def validate_claims(dag, text):
         deps = [d.strip() for d in match["deps"].split(",") if d.strip()]
         if sorted(deps) != sorted(all_deps[key]) or len(set(deps)) != len(deps):
             raise ValueError(f"Dependency mismatch or repeated dependency at {key}")
+        if key in opn:
+            claim = opn[key]
+            body = "\n\n".join(claim[field] for field in ("statement", "target", "consequence"))
+            tex_body = re.sub(r"\$\$(.*?)\$\$", lambda m: r"\[" + m[1] + r"\]", body, flags=re.S)
+            if not text.startswith("\n" + tex_body + "\n" + r"\end{remark}", match.end()):
+                raise ValueError(f"The paper and graph differ on the open question {key}")
+            sections.extend((f"## Open Target (`{key}`)", body, "**Current standing** — Open."))
+    if open_statements != "\n\n".join(sections) + "\n":
+        raise ValueError("OPEN_STATEMENTS.md differs from the paper's open questions")
 
 
 def main() -> int:
@@ -91,13 +101,14 @@ def main() -> int:
     dag = json.loads(DAG_PATH.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
     tex_path = ROOT / dag["paper"]
     text = tex_path.read_text(encoding="utf-8")
-    validate_claims(dag, text)
+    open_statements = (ROOT / "OPEN_STATEMENTS.md").read_text(encoding="utf-8")
+    validate_claims(dag, text, open_statements)
 
     # This spelling used to pass when the gate searched the title by substring.
     changed = text.replace("; Unconditional]" + r"\label{", "; Conditional]" + r"\label{", 1)
     if changed != text:
         try:
-            validate_claims(dag, changed)
+            validate_claims(dag, changed, open_statements)
         except ValueError as error:
             if not str(error).startswith("Wrong standing for "):
                 raise
