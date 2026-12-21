@@ -1,4 +1,8 @@
-# Scene-as-Carrier Audit — 4D Yang–Mills
+# Gauge Fields, Plaquette Holonomy & Unread Contact Geometry
+
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [`yang-mills`](README.md) › **`SCENE.md`** · [Worked Example](examples/worked_run.py) · [Reviewer Guide](FOR_REVIEWERS.md) · [Open Statements](OPEN_STATEMENTS.md)
+
+This page traces what finite measurements establish in 4D Yang–Mills: from colored sweeps and commutator valleys (`YM1–YM7`), to [local Wilson plaquettes vs. flat global seams](#what-do-local-wilson-actions-discern-about-closed-words), to [exact nonuniform plaquette Schur regions](#the-nonuniform-plaquette-exact-admissible-holonomy-region), and finally to [arbitrary unread common-neighbor contact disks](#exact-completion-and-least-rank-of-a-four-contact-loop) (3-disk Helly feasibility and minimal realization rank `1/2/3`).
 
 - **Native Scene:** Compact simple gauge group $G \in \{SU(2), SU(3)\}$ on the four-dimensional periodic Wilson lattice $n^4$, equipped with gauge-invariant cylinder observables $L^2(\mu_\beta)$, Osterwalder–Schrader reflection positivity, plaquette-disjoint colored conditional expectations $E_c$, and the non-Abelian BCH commutator defect $\mathcal{K}_{\mathrm{BCH}}(X,Y) = [X,Y]+O(3)$.
 - Earlier comparisons used the finite groups $E_q$ of order 32 and $GL(3,2)$ of order 168, an indefinite form $\langle f,Jf\rangle=\|f_+\|^2-\|f_-\|^2$, and profinite inverse limits. These constructions change the group, the norm or the underlying space of the Wilson problem.
@@ -11,7 +15,7 @@
 | Periodic four-dimensional lattice at $0<\beta<1/18$ | Heat-bath updates on disjoint links | Bounded plaquette action gives sweep contraction and correlation decay. The Wilson weight also gives a positive transfer operator. | $\|S-P_0\|_2\le18\beta$. With Wilson time-reflection positivity the gap is at least $-\log(18\beta)/a$. | A bounded circle-group action can have a negative transfer quadratic form (YM5). |
 | 4D noncompact lattice Maxwell | Transverse 1-cochain $\ell_b$ | Massless Coulomb phase | $q_n \ge (1 - B_n)/(1 + B_n) \to 1$ (`Prop. 4`) | Non-Abelian commutator coupling (`YM4`) |
 | All-$SU(N)$ Cartan sphere & RG tower | Weyl-cone $S(X)$, $C_4$ Sachs, $(\rho_m, \delta_m, \Lambda_m)$ | Universal non-Abelian confinement & scale guard | $S(X) \ge \sqrt{N(N-1)}\|X\|$, $\det G_{C_4} = 1 - 4r^2 + 2r^4(1-\cos\theta)$, $\Lambda_M N_M$ telescope | $SU(1)$ is trivial. The separate group $U(1)$ has no nonzero roots; $T_m=1$ hides $N_m=2^{-m} \to 0$ (`YM6`) |
-| Faithful 10-role Weyl + Bianchi + Schur scene | Weyl-Casimir $\mathcal{S}_{\mathrm{Weyl}}$, $6$-cube Bianchi $O_{\mathbf{q}}$, $\lambda G - M$ | Exact $h^\vee=N$ packing & spectral Schur eversion | $2\mathcal{S}_{\mathrm{Weyl}}(X)=N\|X\|^2$; $0$ vs $26$ Horn hallucinations; $5$-face raw vs `WHEN` `L1c` packing (Cysouw/Idiatov/Haspelmath/Reiter); sharp $\lambda=1/5$ | $U(1)^r$ gives $0$; unpolarized Horn adds $26$ cubes; $\lambda=1/6$ gives $\det=-19/500<0$ (`YM7`) |
+| Faithful 10-role Weyl + Bianchi + Schur scene | Weyl-Casimir $\mathcal{S}_{\mathrm{Weyl}}$, $6$-cube Bianchi $O_{\mathbf{q}}$, $\lambda G - M$ | Exact $h^\vee=N$ packing & spectral Schur eversion | $2\mathcal{S}_{\mathrm{Weyl}}(X)=N\|X\|^2$; $0$ vs $26$ Horn hallucinations; $5$-face raw vs $1$-face minimal packing; sharp $\lambda=1/5$ | $U(1)^r$ gives $0$; unpolarized Horn adds $26$ cubes; $\lambda=1/6$ gives $\det=-19/500<0$ (`YM7`) |
 | One blocked step | Ideal scale $L_*$, lattice scale $L=\lceil L_*\rceil$, step duration $aL$ | With the assumed Wilson estimate the centered transfer contracts by at most $1/2$. The continuum gap also requires convergence on a dense set of centered states. | In units of the limiting time, a step lasts $L/L_*$. At $L_*=5/2$ this is $6/5$. | For $c_1=0$ the upper estimate permits both a constant high coupling and one below $1/18$. YM7 checks both. |
 | Weak-to-strong RG crossover | Non-perturbative block-RG trajectory | 4D continuum $SU(N)$ mass gap | Reflection-positive RG down to $\beta_{\mathrm{eff}} \le 1/36$ + OS/Mosco limit | Tracked `open` in `THEOREM_DAG.json` (`LTX-0`) |
 
@@ -31,14 +35,13 @@ Indeed sum the word inequalities and apply Cauchy–Schwarz. Overlapping filling
 
 ## The nonuniform plaquette: exact admissible holonomy region
 
-The manuscript's uniform overlap bound r≤1/2 is a sufficient scene, not the full positive-semidefinite region. Retain the four magnitudes r₁,r₂,r₃,r₄≥0 in cyclic edge order and the actual loop phase θ (when an edge vanishes its phase is irrelevant). The four unit-diagonal Hermitian Gram slots, with nonedges zero, can be reordered by the bipartition of C₄ to give
+The manuscript's uniform overlap bound $r \le 1/2$ is a sufficient scene, not the full positive-semidefinite region. Retain the four magnitudes $r_1, r_2, r_3, r_4 \ge 0$ in cyclic edge order and the actual loop phase $\theta$ (when an edge vanishes its phase is irrelevant). The four unit-diagonal Hermitian Gram slots, with nonedges zero, can be reordered by the bipartition of $C_4$ to give
 
-    G = [[I₂, A], [A*, I₂]],
+$$G = \begin{pmatrix} I_2 & A \\ A^* & I_2 \end{pmatrix},$$
 
-where A has entries of the four magnitudes, with |det A|²=r₁²r₃²+r₂²r₄²−2r₁r₂r₃r₄ cosθ. Completing the square in the first block proves G≥0 iff I₂−A*A≥0. The latter is a Hermitian 2×2 matrix; its two real eigenvalues are nonnegative iff their sum and product are nonnegative. Therefore the exact region is
+where $A$ has entries of the four magnitudes, with $|\det A|^2 = r_1^2 r_3^2 + r_2^2 r_4^2 - 2 r_1 r_2 r_3 r_4 \cos\theta$. Completing the square in the first block proves $G \succeq 0$ iff $I_2 - A^* A \succeq 0$. The latter is a Hermitian $2 \times 2$ matrix; its two real eigenvalues are nonnegative iff their sum and product are nonnegative. Therefore the exact region is
 
-    Σ_i r_i² ≤ 2,
-    1−Σ_i r_i²+r₁²r₃²+r₂²r₄²−2r₁r₂r₃r₄ cosθ ≥ 0.
+$$\sum_{i=1}^4 r_i^2 \le 2, \qquad 1 - \sum_{i=1}^4 r_i^2 + r_1^2 r_3^2 + r_2^2 r_4^2 - 2 r_1 r_2 r_3 r_4 \cos\theta \ge 0.$$
 
 Strict inequalities characterize positive definiteness (the identity block is strictly positive). This is a necessary and sufficient Schur return for **every nonuniform** plaquette, not only a determinant sign test. For example all magnitudes 4/5, θ=π gives determinant 49/625>0 but trace of the Schur complement −14/25: the determinant alone accepts an indefinite Gram even though every individual magnitude is below one.
 
