@@ -212,7 +212,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--outdir", default="_site")
     args = parser.parse_args()
-    dag = json.loads(DAG_PATH.read_text(encoding="utf-8"))
+    dag = json.loads(DAG_PATH.read_text(encoding="utf-8"), object_pairs_hook=sop_gate.unique_keys)
     paper = (ROOT / dag["paper"]).read_text(encoding="utf-8")
     sop_gate.validate_claims(dag, paper)
     pdf_name = Path(dag["paper"]).stem + ".pdf"

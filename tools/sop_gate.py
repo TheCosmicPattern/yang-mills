@@ -23,6 +23,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DAG_PATH = ROOT / "docs" / "governance" / "THEOREM_DAG.json"
 
 
+def unique_keys(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate DAG key")
+    return fields
+
+
 def check_acyclic(all_deps: dict[str, list[str]]) -> None:
     visiting: set[str] = set()
     visited: set[str] = set()
@@ -81,7 +88,7 @@ def main() -> int:
     parser.add_argument("--latex", action="store_true")
     args = parser.parse_args()
 
-    dag = json.loads(DAG_PATH.read_text(encoding="utf-8"))
+    dag = json.loads(DAG_PATH.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
     tex_path = ROOT / dag["paper"]
     text = tex_path.read_text(encoding="utf-8")
     validate_claims(dag, text)
