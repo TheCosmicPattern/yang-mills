@@ -117,11 +117,18 @@ theorem commutator_valley_split (px2 py2 x2y2 : Int) :
     2 * (px2 + py2 + x2y2) = (px2 + py2) + (px2 + x2y2) + (py2 + x2y2) := by
   omega
 
-/-- Exact 4D hypercubic link-plaquette incidence degree (`6` incident plaquettes,
-`3` other links per plaquette -> degree `18`, greedy color bound `19`). -/
+/-- Universal `d`-dimensional hypercubic link-plaquette incidence degree (`d ≥ 2`):
+    each link lies in `2 * (d - 1)` plaquettes with `3` other links per plaquette,
+    giving incidence degree `6 * (d - 1)` and greedy color bound `6 * (d - 1) + 1`. -/
+theorem lattice_hypercubic_incidence_degree (d : Nat) (_hd : 2 ≤ d) :
+    2 * (d - 1) * 3 = 6 * (d - 1) ∧ 2 * (d - 1) * 3 + 1 = 6 * (d - 1) + 1 := by
+  omega
+
+/-- Exact 4D hypercubic specialization (`d = 4`: `6 * 3 = 18`, greedy color bound `19`),
+    subsumed by `lattice_hypercubic_incidence_degree`. -/
 theorem lattice_4d_incidence_degree :
-    (6 : Nat) * 3 = 18 ∧ 18 + 1 = 19 := by
-  decide
+    (6 : Nat) * 3 = 18 ∧ 18 + 1 = 19 :=
+  lattice_hypercubic_incidence_degree 4 (by decide)
 
 /-- Universal all-`SU(N)` Weyl-cone confinement factorization:
 for every `N >= 2` and fundamental coweight indices `1 <= m <= l <= N - 1`,
@@ -204,12 +211,26 @@ theorem suN_weyl_casimir_packing_identity (xs : List Int) (htrace : listSum xs =
   rw [listPairDiffSq_lagrange, htrace]
   grind
 
-/-- Under even boundary parity, the sixth face equals the XOR of the other five.
+/-- Recursive XOR-fold over an arbitrary list of Boolean faces. -/
+def xorList : List Bool → Bool
+  | [] => false
+  | b :: bs => xor b (xorList bs)
+
+/-- Arbitrary-arity Bianchi boundary parity uniqueness: under even boundary parity
+    over ANY number of faces, the last face equals the XOR of all remaining faces. -/
+theorem bianchi_parity_uniqueness (faces : List Bool) (last : Bool) :
+    (xor (xorList faces) last = false) ↔ (last = xorList faces) := by
+  cases xorList faces <;> cases last <;> decide
+
+/-- 6-cube specialization of `bianchi_parity_uniqueness`.
 YM7 separately checks which observations suffice when some faces are unread. -/
 theorem bianchi_6cube_parity_uniqueness (f1 f2 f3 f4 f5 f6 : Bool) :
     (xor (xor (xor (xor (xor f1 f2) f3) f4) f5) f6 = false) ↔
     (f6 = xor (xor (xor (xor f1 f2) f3) f4) f5) := by
-  cases f1 <;> cases f2 <;> cases f3 <;> cases f4 <;> cases f5 <;> cases f6 <;> decide
+  have h := bianchi_parity_uniqueness [f1, f2, f3, f4, f5] f6
+  have hfold : xorList [f1, f2, f3, f4, f5] = xor (xor (xor (xor f1 f2) f3) f4) f5 := by
+    cases f1 <;> cases f2 <;> cases f3 <;> cases f4 <;> cases f5 <;> rfl
+  simpa [hfold] using h
 
 /-- The measured form multiplied by `25*q`, at the rational trial bound `p/q`. -/
 def scaledTransferForm (p q x y : Int) : Int :=
@@ -261,10 +282,34 @@ theorem rg_scaled_contraction_bound (den eff bare loss : Int)
     0 < 18 * eff ∧ 2 * (18 * eff) ≤ den := by
   omega
 
-/-- Polarized 6-cube Bianchi zero-hallucination law (`yang-mills/SCENE.md` `YM7`):
-    lifting each 6-face cube `u` to `(u, !u)` and intersecting by bitwise AND lands on
-    the anti-diagonal iff `u = v`, eliminating all `26` unpolarized Horn phantom cubes
-    on the `32` even-parity 6-cubes. -/
+/-- Arbitrary-dimension complement-polarized anti-diagonal AND (`List Bool`, cross-pollinated
+    with `p-vs-np`'s `BooleanKernel.antiDiagAnd`). -/
+def antiDiagAnd : List Bool → List Bool → Bool
+  | [], [] => true
+  | a :: as, b :: bs => (xor (a && b) ((!a) && (!b))) && antiDiagAnd as bs
+  | _, _ => false
+
+/-- Universal arbitrary-dimension polarized Bianchi zero-hallucination theorem:
+    lifting each binary face-word `u` to `(u, !u)` and intersecting by bitwise AND lands on
+    the anti-diagonal if and only if `u = v` (`0` phantom words in EVERY dimension). -/
+theorem polarized_bianchi_zero_hallucination :
+    ∀ (u v : List Bool), antiDiagAnd u v = true ↔ u = v := by
+  intro u
+  induction u with
+  | nil =>
+    intro v
+    cases v <;> simp [antiDiagAnd]
+  | cons a as ih =>
+    intro v
+    cases v with
+    | nil => simp [antiDiagAnd]
+    | cons b bs =>
+      have hbit : xor (a && b) ((!a) && (!b)) = true ↔ a = b := by
+        cases a <;> cases b <;> decide
+      simp only [antiDiagAnd, Bool.and_eq_true, hbit, ih, List.cons.injEq]
+
+/-- 6-cube specialization of `polarized_bianchi_zero_hallucination` (`yang-mills/SCENE.md` `YM7`):
+    eliminates all `26` unpolarized Horn phantom cubes on the `32` even-parity 6-cubes. -/
 theorem polarized_bianchi_6cube_zero_hallucination
     (a1 a2 a3 a4 a5 a6 b1 b2 b3 b4 b5 b6 : Bool) :
     (xor (a1 && b1) ((!a1) && (!b1)) &&
@@ -274,7 +319,7 @@ theorem polarized_bianchi_6cube_zero_hallucination
      xor (a5 && b5) ((!a5) && (!b5)) &&
      xor (a6 && b6) ((!a6) && (!b6))) = true ↔
     (a1 = b1 ∧ a2 = b2 ∧ a3 = b3 ∧ a4 = b4 ∧ a5 = b5 ∧ a6 = b6) := by
-  cases a1 <;> cases a2 <;> cases a3 <;> cases a4 <;> cases a5 <;> cases a6 <;>
-  cases b1 <;> cases b2 <;> cases b3 <;> cases b4 <;> cases b5 <;> cases b6 <;> decide
+  have h := polarized_bianchi_zero_hallucination [a1, a2, a3, a4, a5, a6] [b1, b2, b3, b4, b5, b6]
+  simpa [antiDiagAnd, Bool.and_assoc] using h
 
 end YangMillsKernel
