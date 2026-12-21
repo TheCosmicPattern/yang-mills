@@ -1,4 +1,17 @@
-# Yang–Mills — noncommuting interactions and the mass gap
+# Yang–Mills — Color-Free Sweep Coercivity, Commutator Confinement & Lattice Gap
+
+**Color-count-free projection-sweep coercivity `(1 − q)/(1 + q)` eliminates the exponential `3/(4^r − 1)` color penalty completely, while Baker–Campbell–Hausdorff commutators turn classically flat Cartan directions into confining transverse oscillators across every $SU(N)$ — collapsing to `0` transverse modes and gap `0` in 4D $U(1)$ Maxwell.** This repository pairs a pure-`Init` Lean 4 kernel, exact matrix/spectral checks, and an `amsart` manuscript covering sweep coercivity, commutator confinement, and 4D strong-coupling Wilson gaps — while keeping the continuum block-RG mass gap explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
+
+## Headline Findings
+
+Every theorem below is verified by Lean 4 and exact matrix/spectral checks (`./verify_all.sh`); the non-perturbative continuum mass gap remains explicitly open.
+
+| Finding | Bottom-Line Result | Verification | Source |
+|---|---|---|---|
+| **Color-Count-Free Sweep Coercivity (`Thm 1`)** | Any $r$-color orthogonal projection sweep $S = P_r \cdots P_1$ with $\lVert S\rVert \le q < 1$ on $P_0^\perp$ satisfies $\sum_{c=1}^r \lVert(I - P_c)f\rVert^2 \ge \frac{1-q}{1+q}\lVert f\rVert^2$ — **removing the exponential `3/(4^r − 1)` penalty entirely**. | Lean 4 (`color_free_sweep_margin`) + `YM1` | [`arxiv_submission/YangMills_Residual.tex`](arxiv_submission/YangMills_Residual.tex) · [`lean/YangMillsKernel/SweepAndCommutator.lean`](lean/YangMillsKernel/SweepAndCommutator.lean) |
+| **Non-Abelian Confinement vs. $U(1)$ Collapse (`Thm 2, 5, Prop 4`)** | BCH commutator valleys confine every $SU(N)$ uniformly (slope $\sqrt{N(N-1)}$: **`4` modes / `2√2`** in $SU(2)$; **`12` modes / `4√2`** and `8` / `2√6` in $SU(3)$; two-channel gap $E_0 \ge \lvert a_1'\rvert > 1$, Hermite spacing `1.270439`), while 4D $U(1)$ Maxwell gives **`0` modes, slope `0`, $q_n \to 1$**. | Lean 4 (`su2_cartan_valley_positive`, `weyl_cone_entry_nonneg`) + `YM2–YM4, YM6` | [`examples/worked_run.py`](examples/worked_run.py) |
+| **4D Strong-Coupling Wilson Gap (`Thm 3`)** | For $0 < \beta < 1/18$, plaquette action bounds give sweep contraction $\lVert S - P_0\rVert_2 \le 18\beta$ and reflection-positive transfer gap $\ge -\log(18\beta)/a$ (with explicit failing twin `YM5` isolating where Wilson reflection positivity enters). | Lean 4 (`lattice_4d_incidence_degree`) + `YM5` | [`explore/verification/verify_yang_mills_commutator_and_sweep.py`](explore/verification/verify_yang_mills_commutator_and_sweep.py) |
+| **Weyl–Casimir Packing & Holonomy Disks (`Thm 6–7`)** | Proves exact Weyl–Casimir packing $2\mathcal{S}_{\mathrm{Weyl}}(X) = N\lVert X\rVert^2$, 3-cube Bianchi minimal packing, an exact disk-intersection criterion for unread 4-contact loops, and conditional RG transmutation $m_{\mathrm{phys}} \ge (\log 2)e^{1/(36c_N)}\Lambda_{\mathrm{YM}}$. | Lean 4 (`suN_weyl_casimir_packing_identity`, `rg_scaled_contraction_bound`) + `YM7` | [`SCENE.md`](SCENE.md#exact-completion-and-least-rank-of-a-four-contact-loop) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) |
 
 **A classically flat direction can have a confining transverse quantum interaction.** In a reduced nonabelian model, commutators create transverse oscillators; the corresponding abelian model has no such confinement. The difference is a relation among field directions, not a count of the fields.
 
