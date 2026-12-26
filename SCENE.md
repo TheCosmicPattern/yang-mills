@@ -19,6 +19,22 @@ This page traces what finite measurements establish in 4D Yang–Mills: from col
 | One blocked step | Ideal scale $L_*$, lattice scale $L=\lceil L_*\rceil$, step duration $aL$ | With the assumed Wilson estimate the centered transfer contracts by at most $1/2$. The continuum gap also requires convergence on a dense set of centered states. | In units of the limiting time, a step lasts $L/L_*$. At $L_*=5/2$ this is $6/5$. | For $c_1=0$ the upper estimate permits both a constant high coupling and one below $1/18$. YM7 checks both. |
 | Weak-to-strong RG crossover | Non-perturbative block-RG trajectory | 4D continuum $SU(N)$ mass gap | Reflection-positive RG down to $\beta_{\mathrm{eff}} \le 1/36$ + OS/Mosco limit | Tracked `open` in `THEOREM_DAG.json` (`LTX-0`) |
 
+## Which update law produced the same equilibrium?
+
+In the fair-sign example, let a random subset $S$ of the $n$ positions be refreshed independently with fresh fair signs. The subset has an arbitrary law independent of the current signs. Each update law preserves the uniform distribution. For $A$ a set of positions, the product of their signs is an eigenfunction with eigenvalue
+
+$$
+\lambda_A=\Pr(S\cap A=\varnothing).
+$$
+
+One refreshed factor gives conditional mean zero. Otherwise the product is unchanged. These products are an orthogonal basis under uniform measure, so the gap on the mean-zero space is exactly $\min_i\Pr(i\in S)$ for $n>0$. The full spectrum **with position labels** recovers the whole joint refresh law. Write $F(B)=\lambda_{B^c}=\Pr(S\subseteq B)$. Then
+
+$$
+\Pr(S=B)=\sum_{A\subseteq B}(-1)^{|B|-|A|}F(A).
+$$
+
+Each atom contributes only to its own sum by binomial cancellation. For two signs, refreshing one uniformly or refreshing both or neither with equal probabilities gives gap $1/2$ in either case. The product eigenvalues are respectively zero and $1/2$. An equilibrium and its gap together still miss the interaction. [Change the response law at fixed completed records](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-coordinates-were-computed). Here independence of fresh signs supplies the eigenbasis. Interacting gauge updates require a separate derivation.
+
 ## What do local Wilson actions discern about closed words?
 
 The preceding sections concern entries of a Gram matrix. In the native periodic Wilson lattice, the participants are instead actual $SU(N)$ link matrices. For an oriented closed word $C$ based at a vertex, write $U_C$ for its product and $s_C=1-\mathrm{Re}\mathrm{tr}(U_C)/N=\|U_C-I\|_F^2/(2N)$.
@@ -84,3 +100,7 @@ The failure of two-at-a-time checks occurs with rational complex contacts. Take 
 The least possible rank is one if all read magnitudes are one and their centers coincide. Otherwise it is two exactly when **every disk boundary has a common point**, and three when the disks intersect but their boundaries do not all share a point. The clique rank theorem establishes this because each triangle's rank is one plus its Schur rank, and rank at most two is precisely a vanishing Schur determinant. To decide the boundary condition, if any radius is zero test its center throughout; if every boundary is the same nonzero circle it automatically holds; otherwise the intersection candidates of two distinct circle boundaries (at most two) must be tested against every remaining boundary. In the flat four-contact $3/5$ example, $c=1$ lies on both boundaries; setting the remaining unread contact to one realizes rank two, not the rank-four completion with all off-diagonals $3/5$.
 
 This closes the feasibility and least dimension of the entire common-contact family, not arbitrary Gram graphs or continuum gauge measures. Specified zero contacts change the scene. The [moment-tower inertia calculation](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#theorem-iii12--two-blind-moment-towers-neighbor-gap-equipoise-e--2gr-one-way-continuous-seam--cauchybinet-hankel-law) likewise requires the full positive form, not a determinant sign. For how distinguishing unread contacts from prescribed zeros—and non-Abelian loop seams from flat local plaquettes—connects across the workshop, see the [Atlas primordial-cleave compass](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#navigating-across-charts-chains-and-primordial-cleaves).
+
+### Measuring an update through retained events
+
+For the fair-sign model above, observe a nonempty product of signs indexed by $A$ and mark when it equals one. Under the stationary uniform law the probability of two successive marks is $(1+\lambda_A)/4$ by expanding the product of the two indicators. Thus the joint event counts alone recover the labelled eigenvalues and hence the entire subset law. This assumes access to each labelled event. Aggregating by the number of signs can hide which positions moved. The [affine witness calculation](https://github.com/TheCosmicPattern/p-vs-np/blob/main/SCENE.md#return-the-update-law-to-the-witness-count) computes the event probability in the other direction for arbitrary disjoint affine cells.
