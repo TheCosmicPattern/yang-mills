@@ -35,6 +35,12 @@ $$
 
 Each atom contributes only to its own sum by binomial cancellation. For two signs, refreshing one uniformly or refreshing both or neither with equal probabilities gives gap $1/2$ in either case. The product eigenvalues are respectively zero and $1/2$. An equilibrium and its gap together still miss the interaction. [Change the response law at fixed completed records](https://github.com/TheCosmicPattern/dossiers/blob/main/RESIDUAL_TRANSPORT_AND_FIELD_OF_FIELDS_BRIDGE.md#which-coordinates-were-computed). Here independence of fresh signs supplies the eigenbasis. Interacting gauge updates require a separate derivation.
 
+### Can the choice of a later reading save an experiment?
+
+An experiment here supplies one exact equilibrium joint probability for a chosen binary predicate before and after **one** update. For arbitrary refresh laws the least worst-case number is $2^n-1$, even choosing later predicates from earlier answers. The [parity witnesses](https://github.com/TheCosmicPattern/p-vs-np/blob/main/SCENE.md#which-witnesses-read-the-law) attain it.
+
+Run a proposed shorter deterministic procedure at the uniform distribution on subsets. Every answer along that history is a linear functional of the law by conditioning on the refreshed set. Fewer than $2^n-1$ such equations leave a nonzero direction of total mass zero in their common kernel. Both sufficiently small signs of that change are probabilities since the starting law has full support. They reproduce each answer, hence the very choices of later questions, by induction. This is why [adaptive savings for finitely many correction rules](https://github.com/TheCosmicPattern/Rubicon#what-does-a-previous-answer-buy) need not persist for a whole simplex of laws. This calculation concerns the finite refresh model.
+
 ## What do local Wilson actions discern about closed words?
 
 The preceding sections concern entries of a Gram matrix. In the native periodic Wilson lattice, the participants are instead actual $SU(N)$ link matrices. For an oriented closed word $C$ based at a vertex, write $U_C$ for its product and $s_C=1-\mathrm{Re}\mathrm{tr}(U_C)/N=\|U_C-I\|_F^2/(2N)$.
