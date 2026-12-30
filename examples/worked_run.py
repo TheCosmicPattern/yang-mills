@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute finite examples from the sweep, Cartan-ray and Maxwell bounds."""
+"""Sweep, Cartan, Maxwell, winding and Gram examples, using exact arithmetic."""
 
 from fractions import Fraction
 from itertools import combinations, product
@@ -46,6 +46,78 @@ def winding_witness(L, N, seam=None):
     return action
 
 
+def phase_failures(period, allowance, *, endpoints=False):
+    """Positive integer period, exact half-width in [0, period/2], continuous phase."""
+    if type(period) is not int or period <= 0 or type(allowance) not in (int, Fraction):
+        raise ValueError("Expected a positive integer grid and a rational half-width")
+    if not 0 <= 2*allowance <= period:
+        raise ValueError("A circular distance cannot exceed half a turn")
+    # Any nonempty intersection contains an arc endpoint. No intermediate
+    # phases need sampling. Closing a window exactly at its edge matters.
+    phase = range(period)
+    limits = {(i + side*allowance) % period for i in phase for side in (-1, 1)}
+    def permitted(i, pin):
+        distance = min((i-pin) % period, (pin-i) % period)
+        return distance == allowance if endpoints else distance <= allowance
+
+    allowed = [{pin for pin in limits if permitted(i, pin)} for i in phase]
+    failed = []
+    for size in range(2, period+1):
+        for group in combinations(phase, size):
+            if set.intersection(*(allowed[i] for i in group)):
+                continue
+            if all(not f.issubset(group) for f in failed):
+                failed.append(frozenset(group))
+    return set(failed)
+
+
+def check_overlaps():
+    grid = range(10)
+    # Compare actual subsets against the independent circular gap criterion.
+    predicted = set()
+    for size in range(2, len(grid)+1):
+        for group in combinations(grid, size):
+            gaps = [(x-group[i-1]) % len(grid) for i, x in enumerate(group)]
+            if max(gaps) < 4 and all(x+gaps[i-1] >= 4 for i, x in enumerate(gaps)):
+                predicted.add(frozenset(group))
+    closed = phase_failures(10, 3)
+    assert closed == predicted
+    quartets = sum(len(g) == 4 for g in closed)
+    quintuples = {g for g in closed if len(g) != 4}
+    assert quartets == 25
+    assert quintuples == {frozenset(grid[::2]), frozenset(grid[1::2])}
+    ends = phase_failures(10, 3, endpoints=True)
+    assert ends == {frozenset((i, j)) for i, j in combinations(grid, 2) if j-i not in (4, 6)}
+
+    # Increasing the half-width enlarges a closed window but moves
+    # both endpoints. All exact coincidences here disappear either way.
+    tiny = Fraction(1, 10**120)
+    for offset in (-tiny, tiny):
+        assert phase_failures(10, 3+offset, endpoints=True) == {
+            frozenset(pair) for pair in combinations(grid, 2)
+        }
+    # At four all ten are needed. Test the change just below the boundary.
+    all_ten = {frozenset(grid)}
+    assert phase_failures(10, 4-tiny) != all_ten
+    assert phase_failures(10, 4) == phase_failures(10, 4+tiny) == all_ten
+    assert not phase_failures(10, Fraction(9,2))
+    triangles = phase_failures(6, 1, endpoints=True)
+    assert {g for g in triangles if len(g)==3} == {frozenset((0,2,4)), frozenset((1,3,5))}
+    for n in range(3, 11):
+        assert phase_failures(n, Fraction(n-2,2)) == {frozenset(range(n))}
+
+    # Units of 1/8. The three indicated points on each circle force all
+    # pairwise intersections. Every point misses the remaining circle.
+    points = [(0,0), (2,0), (0,2), (2,4)]
+    for omitted, (x, y), square in [(3,(1,1),2), (2,(1,2),5), (1,(3,1),10), (0,(2,2),4)]:
+        assert 2*(x*x+y*y+square) < 8**2  # |center| + radius < 1
+        own = [(u-x)**2+(v-y)**2 == square for u,v in points]
+        assert own == [i != omitted for i in range(len(points))]
+    print(f"Ten phases. Minimal failures with closed windows: "
+          f"{quartets} quartets and {len(quintuples)} quintuples.")
+    print(f"With only the ends: {len(ends)} pairs. Four circles: every triple meets, all four fail.")
+
+
 def main() -> None:
     q = Fraction(3, 5)
     margin = (1 - q) / (1 + q)
@@ -81,6 +153,7 @@ def main() -> None:
         action = winding_witness(3, 4, seam)
         assert action == expected
         print(f"  SU(4) on the same periodic grid, seam {seam}: winding action {action}.")
+    check_overlaps()
     print("WORKED RUN PASSED.")
 
 

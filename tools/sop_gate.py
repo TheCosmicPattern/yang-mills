@@ -47,6 +47,20 @@ def validate(dag, text, md):
     # A full-line \uses declaration is dependency metadata. Ordinary comments
     # may quote the paper's labels or theorem environments as examples.
     text = re.sub(r"(^% \\uses\{[^{}\n]*\}$|\\[^\n])|%[^\n]*", r"\1", text, flags=re.M)
+    # The theorem label and item count survive replacing part (a) by
+    # another (b). The same letter in the next list has its own meaning.
+    lists = []
+    for token in re.finditer(r"\\(begin|end)\{(enumerate|itemize|description)\}|\\item\s*\[\(([^)]+)\)\]", text):
+        action, kind, part = token.groups()
+        if action == "begin":
+            lists.append((kind, set()))
+        elif action == "end":
+            require(lists and lists.pop()[0] == kind, f"unmatched {kind}")
+        elif lists and lists[-1][0] == "enumerate":
+            labels = lists[-1][1]
+            require(part not in labels, f"repeated part ({part}) in one enumeration")
+            labels.add(part)
+    require(not lists, "unterminated list")
     nodes, frontier = dag["nodes"], dag["open"]
     require(nodes and len(frontier) == 1 and not nodes.keys() & frontier.keys(), "invalid partitions")
     graph = {**nodes, **frontier}
@@ -108,12 +122,32 @@ def mutations(dag, text, md):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--latex", action="store_true")
+    parser.add_argument("--sync-open", action="store_true",
+                        help="rebuild OPEN_STATEMENTS.md after checking the paper and claim map")
     args = parser.parse_args()
     dag = json.loads(DAG_PATH.read_text(), object_pairs_hook=unique_keys)
     paper = ROOT / dag["paper"]
-    text = paper.read_text()
-    md = (ROOT / "OPEN_STATEMENTS.md").read_text()
+    text = paper.read_text(encoding="utf-8")
+    destination = ROOT / "OPEN_STATEMENTS.md"
+    if args.sync_open:
+        key, = dag["open"]
+        md = markdown(key, dag["open"][key])
+        validate(dag, text, md)
+        if destination.is_symlink():
+            raise ValueError("redirected open statement")
+        destination.write_text(md, encoding="utf-8")
+    md = destination.read_text(encoding="utf-8")
     validate(dag, text, md)
+    # Reuse across independent lists is valid. Keep the count, move
+    # the same label inside one list, and require that precise failure.
+    trial = r"\begin{enumerate}\item[(a)] A\item[(b)] B\end{enumerate}"
+    validate(dag, trial + trial + text, md)
+    try:
+        validate(dag, trial.replace("[(a)]", "[(b)]") + trial + text, md)
+    except ValueError as error:
+        require("repeated part (b)" in str(error), str(error))
+    else:
+        raise ValueError("accepted the same part twice")
     for header in HEADER.finditer(text):
         # "Conditional" also occurs inside "Unconditional". Check the
         # declaration itself and require a failure on this very claim.

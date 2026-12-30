@@ -26,6 +26,8 @@ For the blocking argument, distinguish the physical duration of a lattice step f
 
 ## Questions about the scope of the results
 
+**Can more information require a larger counterexample?** In the [common overlap problem](SCENE.md#can-one-more-measurement-make-a-contradiction-harder-to-find) first let its magnitude vary, then fix it. The test changes from disks to arcs. Requiring rank at most two changes an arc to its endpoints. Run `python3 -B examples/worked_run.py`. The code compares the actual sets selected by arc endpoints and gap sums before reporting counts.
+
 **Can all elementary squares agree while a longer loop distinguishes the fields?**
 Run `python3 examples/worked_run.py`. On the same periodic grid, every elementary square has identity product in each of three SU(4) fields. A loop that winds once through the seam has normalized trace loss 0, 1 or 2 according to which diagonal matrix occupies that seam. Winding along a transverse axis gives identity in all three. These are exact products in finite configurations.
 
