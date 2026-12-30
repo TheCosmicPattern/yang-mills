@@ -46,8 +46,8 @@ def winding_witness(L, N, seam=None):
     return action
 
 
-def phase_failures(period, allowance, *, endpoints=False):
-    """Positive integer period, exact half-width in [0, period/2], continuous phase."""
+def phase_windows(period, allowance, *, endpoints=False):
+    """Allowable arc endpoints, including endpoints supplied by other positions."""
     if type(period) is not int or period <= 0 or type(allowance) not in (int, Fraction):
         raise ValueError("Expected a positive integer grid and a rational half-width")
     if not 0 <= 2*allowance <= period:
@@ -56,11 +56,15 @@ def phase_failures(period, allowance, *, endpoints=False):
     # phases need sampling. Closing a window exactly at its edge matters.
     phase = range(period)
     limits = {(i + side*allowance) % period for i in phase for side in (-1, 1)}
-    def permitted(i, pin):
-        distance = min((i-pin) % period, (pin-i) % period)
-        return distance == allowance if endpoints else distance <= allowance
+    return [{pin for pin in limits
+             if (d := min((i-pin) % period, (pin-i) % period)) == allowance
+             or (not endpoints and d < allowance)} for i in phase]
 
-    allowed = [{pin for pin in limits if permitted(i, pin)} for i in phase]
+
+def phase_failures(period, allowance, *, endpoints=False):
+    """Minimal failing sets for a continuous phase and an exact half-width."""
+    allowed = phase_windows(period, allowance, endpoints=endpoints)
+    phase = range(period)
     failed = []
     for size in range(2, period+1):
         for group in combinations(phase, size):
@@ -69,6 +73,45 @@ def phase_failures(period, allowance, *, endpoints=False):
             if all(not f.issubset(group) for f in failed):
                 failed.append(frozenset(group))
     return set(failed)
+
+
+def check_neighbors():
+    neighbors = (0, 1, 2, 3, 4, 6)
+    windows = phase_windows(10, 3)
+    boundaries = phase_windows(10, 3, endpoints=True)
+    # The gap from 6 to 0 leaves no slack. A boundary contact has zero
+    # residual length, so it cannot transmit an alignment or a reversal.
+    pin, = set.intersection(*(windows[j] for j in neighbors))
+    interior = tuple(j for j in neighbors if pin not in boundaries[j])
+    assert pin == 3 and interior == (1, 2, 3, 4)
+
+    def records(loop, agree=None):
+        edges = tuple(zip(loop, loop[1:] + loop[:1]))
+        for signs in product((1, -1), repeat=len(interior)):
+            direction = dict.fromkeys(neighbors, 0)
+            direction.update(zip(interior, signs))
+            if agree and math.prod(direction[j] for j in agree) < 0:
+                continue
+            yield tuple(direction[i]*direction[j] for i, j in edges)
+
+    # Construct actual directions first. Compare the resulting edge
+    # assignments with the cycle test, including every single withdrawal.
+    feasible = set(records(interior))
+    all_words = set(product((1, -1), repeat=len(interior)))
+    assert feasible == {w for w in all_words if math.prod(w) == 1}
+    for j in range(len(interior)):
+        assert {w[:j]+w[j+1:] for w in feasible} == set(product((1, -1), repeat=3))
+    for chord, positions in [((1, 3), (0, 1)), ((2, 4), (1, 2))]:
+        i, j = positions
+        kept = set(records(interior, chord))
+        assert kept == {w for w in feasible if w[i] == w[j]}
+        choices = ((1, 1, -1, -1), (1, -1, -1, 1))
+        word, = kept.intersection(choices)
+        print(f"Agreement at {chord} admits " + "".join("+" if s == 1 else "-" for s in word)
+              + " of the two proposed cycles.")
+    assert set(records((0, 1, 2, 3))) == {(0, i, j, 0) for i, j in product((1, -1), repeat=2)}
+    print(f"Phase {pin}. All paths possible after one cut. "
+          f"{len(feasible)} of {len(all_words)} cycles close.")
 
 
 def check_overlaps():
@@ -154,6 +197,7 @@ def main() -> None:
         assert action == expected
         print(f"  SU(4) on the same periodic grid, seam {seam}: winding action {action}.")
     check_overlaps()
+    check_neighbors()
     print("WORKED RUN PASSED.")
 
 
