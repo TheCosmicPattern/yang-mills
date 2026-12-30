@@ -52,7 +52,7 @@ def main() -> None:
     assert margin == Fraction(1, 4)
     print(f"Sweep norm bound {q}: coercivity margin {margin}.")
 
-    print("Unit Cartan directions: nonzero transverse modes and zero-point slope")
+    print("Unit Cartan directions: nonzero transverse modes and squared zero-point slope")
     for group, diagonal, expected in [
         ("U(1)", (1,), (0, 0)),
         ("SU(2)", (1, -1), (4, 8)),
@@ -61,17 +61,18 @@ def main() -> None:
     ]:
         modes, slope_squared = transverse_modes(diagonal)
         assert (modes, slope_squared) == expected, (group, diagonal, modes, slope_squared)
-        print(f"  {group} {diagonal}: {modes} modes, slope {math.sqrt(slope_squared):.4f}")
+        print(f"  {group} {diagonal}: {modes} modes, slope squared {slope_squared}")
 
     beta = Fraction(1, 24)
     contraction = 6 * 3 * beta
     assert contraction == Fraction(3, 4) < 1
     print(f"Wilson lattice at beta={beta}: sweep contraction bound {contraction}.")
 
-    n = 12
-    b_n = 4 * math.sin(math.pi / n) ** 2 / 6
-    assert math.isclose(b_n, (2 - math.sqrt(3)) / 6)
-    print(f"Periodic Maxwell lattice at n={n}: sweep norm at least {(1-b_n)/(1+b_n):.4f}.")
+    # At n=12 the normalized eigenvalue is (2−√3)/6. Keep both
+    # coefficients of the bound. Multiplying by 8−√3 must give 4+√3.
+    a, b = Fraction(35, 61), Fraction(12, 61)
+    assert (8*a-3*b, 8*b-a) == (4, 1)
+    print(f"Periodic Maxwell lattice at n=12: sweep norm at least {a} + {b} sqrt(3).")
     for L, N in product(range(2, 6), (2, 3)):
         winding = winding_witness(L, N)
         assert winding == Fraction(4, N)

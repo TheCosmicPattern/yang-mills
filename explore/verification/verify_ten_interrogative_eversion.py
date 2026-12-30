@@ -236,13 +236,13 @@ def main() -> int:
             assert sum(m * z for m, z in zip(m_row, vector)) == (
                 eigenvalue * sum(g * z for g, z in zip(g_row, vector)))
 
-    # Same compression, two different completions on the centered space.
-    for t in (Fraction(0), Fraction(1, 2)):
-        G3 = [r + [0] for r in G] + [[0, 0, 1]]
-        M3 = [r + [0] for r in M] + [[0, 0, t]]
-        P3 = [[lam_sharp * a - b for a, b in zip(g, m)] for g, m in zip(G3, M3)]
-        assert [r[:2] for r in P3[:2]] == P_sharp
-        assert (P3[2][2] >= 0) == (t == 0)
+    # Extend the measured block by one orthogonal unit probe. Compare
+    # the transfer itself and the bound using the same mixed entries.
+    G3 = [row + [0] for row in G] + [[0, 0, 1]]
+
+    def transfer(t, r, s):
+        return [M[0] + [r], M[1] + [s], [r, s, t]]
+
     # In the paper's scale example the retained fraction is one half at
     # every step. The surviving mass still tends to zero.
     for k in range(8):
@@ -251,20 +251,52 @@ def main() -> int:
         assert next_mass / mass == Fraction(1, 2)
         assert next_mass - mass == -mass / 2 < 0
 
-    # Extend the measured span by an orthogonal unit vector. The same
-    # first two probes allow either outcome of the whole-space bound.
-    def extended_pencil(t, cross):
-        return [P_sharp[0] + [-cross], P_sharp[1] + [0],
-                [-cross, 0, lam_sharp - t]]
+    def pencil(matrix, upper):
+        return [[upper*a - b for a, b in zip(g, m)] for g, m in zip(G3, matrix)]
 
-    assert extended_pencil(Fraction(1, 2), 0)[2][2] < 0
+    def form(matrix, z):
+        return sum(z[i]*a*z[j] for i, row in enumerate(matrix) for j, a in enumerate(row))
+
+    def positive(matrix):
+        # Independent of completing the square. Test all principal minors.
+        a, b, c = matrix
+        assert matrix == [list(col) for col in zip(*matrix)]
+        det = a[0]*_det2([b[1:], c[1:]]) - a[1]*_det2([b[::2], c[::2]]) + a[2]*_det2([b[:2], c[:2]])
+        return (det >= 0 and all(matrix[i][i] >= 0 for i in range(3))
+                and all(matrix[i][i]*matrix[j][j] >= matrix[i][j]**2
+                        for i, j in ((0, 1), (0, 2), (1, 2))))
+
+    def bounded(t, r=0, s=0):
+        matrix = transfer(t, r, s)
+        assert positive(matrix) and positive(pencil(matrix, 1))
+        test = pencil(matrix, lam_sharp)
+        assert [row[:2] for row in test[:2]] == P_sharp
+        return positive(test)
+
+    assert bounded(0) and not bounded(Fraction(1, 2))
     z = [2, 1, Fraction(1, 10)]
     for cross, expected in [(0, Fraction(1, 1000)), (Fraction(1, 100), Fraction(-3, 1000))]:
-        pencil = extended_pencil(Fraction(1, 10), cross)
-        assert [row[:2] for row in pencil[:2]] == P_sharp
-        assert pencil[2][2] == Fraction(1, 10)
-        assert sum(z[i] * entry * z[j] for i, row in enumerate(pencil)
-                   for j, entry in enumerate(row)) == expected
+        test = pencil(transfer(Fraction(1, 10), cross, 0), lam_sharp)
+        assert test[2][2] == Fraction(1, 10) and form(test, z) == expected
+        assert bounded(Fraction(1, 10), cross) == (cross == 0)
+
+    # The null direction (2,1) couples to the third coordinate by 2r+s.
+    # Losing the sign preserves every magnitude and changes the bound.
+    r, t = Fraction(2, 25), Fraction(4, 25)
+    for s in (-2*r, 2*r):
+        assert bounded(t, r, s) == (s < 0)
+        test = pencil(transfer(t, r, s), lam_sharp)
+        assert form(test, (2, 1, 1)) == (Fraction(1, 25) if s < 0 else Fraction(-3, 5))
+
+    # At maximal coupling, decreasing t would break positivity. Move
+    # inside that constraint to test the upper edge in both directions.
+    tiny = Fraction(1, 10**120)
+    assert not positive(transfer(t-tiny, r, -2*r))
+    assert not bounded(t+tiny, r, -2*r)
+    r = Fraction(1, 25)
+    for change in (-tiny, 0, tiny):
+        assert bounded(Fraction(1, 10), r, -2*r+change) == (change == 0)
+        assert bounded(Fraction(19, 100)+change, r, -2*r) == (change <= 0)
 
     # At the unrounded scale the exponent cancels exactly. The flow
     # hypothesis only bounds the effective coupling by that value.
@@ -293,8 +325,8 @@ def main() -> int:
     print(
         "YM7 PASS: SU(N) for N=2..8; SU(3) normalized squared slopes 32 and 24, "
         "diagonal conjugation fixes both; 32 legal cubes recovered from four relative bits "
-        "and any identified face; transfer bound 1/5 on the measured span; "
-        "block-time rounding and both abelian upper-bound examples."
+        "and any identified face; opposite outcomes at identical entry magnitudes; "
+        "transfer bound 1/5 on the measured span, integer block times and both flow examples."
     )
     return 0
 

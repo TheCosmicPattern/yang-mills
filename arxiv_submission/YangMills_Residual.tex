@@ -21,14 +21,17 @@
 \date{2026-12-14}
 \begin{document}
 \begin{abstract}
-We establish three unconditional structural results separating four-dimensional non-Abelian Yang--Mills gauge theory from its abelian $U(1)$ Maxwell failing twin. First, on any Hilbert space, a colored product of orthogonal conditional projections $S=P_r\cdots P_1$ with $\|S\|\le q<1$ on the nonvacuum complement satisfies the color-count-free coercivity bound $\sum_{c=1}^r\|(I-P_c)f\|^2\ge\frac{1-q}{1+q}\|f\|^2$ together with the Neumann decoder $f=\sum_{n\ge0}S^n(I-S)f$, eliminating exponential color penalties. Second, at weak coupling ($\beta\to\infty$), the Baker--Campbell--Hausdorff additivity defect $\mathcal K_{\mathrm{BCH}}(X,Y)=[X,Y]+O(3)$ of plaquette holonomy vanishes identically for $U(1)$ while turning every classical Cartan flat valley $A_1=rH$ of $SU(N)$ into a family of transverse harmonic oscillators of confining slope $\sum_\alpha|\alpha(H)|\,|r|$ ($2\sqrt2\,|r|$ for $SU(2)$ and $4\sqrt2\,|r|$ on one regular $SU(3)$ ray); on the two-channel slice $H=p_x^2+p_y^2+x^2y^2$, operator splitting proves $E_0\ge|a'_1|>1$ with compact resolvent and strictly positive mass gap, whereas the $U(1)$ twin has continuous spectrum $[0,\infty)$. Third, on the interacting periodic $n^4$ Wilson lattice at $0<\beta<1/18$, maximal coupling proves volume-uniform contraction $\|S-P_0\|_2\le 18\beta$, exponential clustering, and an infinite-volume reflection-positive transfer gap $\ge -\log(18\beta)/a$, contrasted against the exact 4D noncompact Maxwell transverse mode $q_n\ge(1-B_n)/(1+B_n)\to1$. Bridging the weak-coupling non-Abelian commutator gap across the intermediate renormalization crossover to the infinite-volume strong-coupling regime remains explicitly open.
+Consider a sweep of conditional projections with norm at most $q<1$ off the vacuum. Its simultaneous squared defects dominate the norm squared with coefficient $(1-q)/(1+q)$, independent of the number of colors. We compare the transverse oscillator bound on a Cartan ray, the strict gap for the two-channel Hamiltonian $p_x^2+p_y^2+x^2y^2$ and the strong-coupling estimate on a periodic Wilson lattice. For $0<\beta<1/18$ the sweep contracts by at most $18\beta$ uniformly in volume. Reflection positivity is a separate input to the transfer estimate. On a measured span we determine exactly which couplings to an extra mode preserve a sharp bound. For two positive contractions the measured pairings agree in magnitude yet give opposite answers. The weak-to-strong crossover and the continuum construction remain open.
 \end{abstract}
 \maketitle
 
 \section*{What this note proves, and what remains open}
-Any candidate proof of the four-dimensional Yang--Mills mass gap must pass one decisive separation test: it must succeed for compact simple non-Abelian groups ($SU(2),SU(3)$) at weak coupling ($\beta\to\infty$) while \emph{failing} for four-dimensional $U(1)$ Maxwell theory, which enters a massless deconfined Coulomb phase at weak coupling. Pure strong-coupling cluster expansions ($\beta<1/18$) pass for $U(1)$ and $SU(3)$ alike, while isolated two-loop models share $1/\beta$ weak-coupling scaling across both groups.
-
-This note proves three unconditional theorems: a color-count-free sweep coercivity bound, a weak-coupling Baker--Campbell--Hausdorff (BCH) commutator-valley spectral gap that genuinely separates $SU(2)$ and $SU(3)$ from $U(1)$, and a volume-uniform four-dimensional strong-coupling Wilson contraction with reflection-positive transfer gap, paired with the exact four-dimensional $U(1)$ Maxwell failing twin. It does \emph{not} construct the continuum infinite-volume four-dimensional $SU(3)$ theory across the intermediate renormalization-group crossover (Section~\ref{sec:open}).
+A bound on one lattice sweep does not by itself discriminate between
+weak-coupling continuum limits. The strong-coupling estimate below
+applies to $U(1)$ and $SU(3)$ alike. The Cartan calculation distinguishes
+their transverse frequencies. The two-channel gap concerns a specific
+Schr\"odinger operator. Section~\ref{sec:open} states which limits are
+needed for the continuum claim.
 
 \section{Color-count-free projection sweep and Neumann decoder}
 
@@ -66,7 +69,7 @@ When gauge blocks are updated in $r$ non-interacting color sweeps, the simultane
 
 \section{Weak-coupling BCH commutator-valley separation ($SU(N)$ vs.\ $U(1)$)}
 
-In the residual calculus \cite{RD}, the flat additivity defect of Lie-group multiplication is the Baker--Campbell--Hausdorff commutator $\mathcal K_{\mathrm{BCH}}(X,Y):=\log(e^Xe^Ye^{-X}e^{-Y})=[X,Y]+O(3)$. For constant or low-momentum transverse link fields $U_1=e^{gX}$, $U_2=e^{gY}$ ($X,Y\in\mathfrak g$, $g^2=1/\beta$), the Wilson plaquette action is
+In the residual calculus \cite{RD}, the flat additivity defect of Lie-group multiplication is the Baker--Campbell--Hausdorff commutator $\mathcal K_{\mathrm{BCH}}(X,Y):=\log(e^Xe^Ye^{-X}e^{-Y})=[X,Y]+O(3)$. For constant transverse link fields $U_1=e^{gX}$, $U_2=e^{gY}$ ($X,Y\in\mathfrak g$, $g^2=1/\beta$), the Wilson plaquette action is
 \[
  1-\frac1N\re\tr(e^{gX}e^{gY}e^{-gX}e^{-gY}) \;=\; \frac{g^4}{2N}\|[X,Y]\|_{\mathrm{HS}}^2 + O(g^6).
 \]
@@ -85,17 +88,63 @@ Equip the Lie algebra $\mathfrak g$ with the Hilbert--Schmidt inner product $\la
 \[
  H_{\mathrm{YM},0}\;\ge\;\tfrac12(p_x^2+|x|)+\tfrac12(p_y^2+|y|),
 \]
-so $H_{\mathrm{YM},0}$ has compact resolvent, ground-state energy $E_0\ge|a'_1|\approx1.01879>1$ ($a'_1$ the first zero of $\operatorname{Ai}'$), and strictly positive mass gap $E_1-E_0>0$ (cf.\ \cite{Simon}). On the $U(1)$ failing twin ($\mathcal K_{\mathrm{BCH}}\equiv0$), $H_{U(1),0}=p_x^2+p_y^2$ has continuous spectrum $[0,\infty)$ and mass gap~$0$.
+so $H_{\mathrm{YM},0}$ has compact resolvent (cf.\ \cite{Simon}). Its first
+two eigenvalues, counted with multiplicity, satisfy
+\[
+ 1<|a'_1|\le E_0\le \tfrac54,\qquad E_1>\tfrac32,\qquad E_1-E_0>\tfrac14 ,
+\]
+where $a'_1$ is the first negative zero of $\operatorname{Ai}'$.
+With the commutator removed the free operator $p_x^2+p_y^2$ has continuous
+spectrum $[0,\infty)$ and gap zero.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
 (a) Expanding $V(rH,A_2,A_3)=\tfrac12 r^2(\|[H,A_2]\|^2+\|[H,A_3]\|^2)+\tfrac12\|[A_2,A_3]\|^2$ diagonalizes $\operatorname{ad}_H^*\operatorname{ad}_H$ on the root spaces of $\mathfrak g$; each nonzero root $\alpha$ contributes two transverse oscillators of frequency $|r||\alpha(H)|$ and zero-point energy $\tfrac12\cdot2|r||\alpha(H)|$. For $SU(2)$ ($H=T_3/\sqrt{\tfrac12}$), the two roots have $|\alpha(H)|=\sqrt2$, summing to $2\sqrt2$; for $SU(3)$ with $H=i\,\mathrm{diag}(1,0,-1)/\sqrt2$, four roots have $1/\sqrt2$ and two have $\sqrt2$, summing to $4\sqrt2$. On $i\,\mathrm{diag}(1,1,-2)/\sqrt6$ only four roots remain nonzero, each of size $3/\sqrt6$, giving eight oscillators and slope $2\sqrt6$. The general slope is twice the positive-root sum below. For $U(1)$, $\operatorname{ad}_H\equiv0$.
 
-(b) For every fixed $y\in\R$, the 1D harmonic oscillator obeys $p_x^2+y^2x^2\ge|y|$ (and symmetrically $p_y^2+x^2y^2\ge|x|$). Substituting into $2H_{\mathrm{YM},0}=(p_x^2+p_y^2)+(p_x^2+x^2y^2)+(p_y^2+x^2y^2)$ gives $H_{\mathrm{YM},0}\ge\tfrac12(p_x^2+|x|)+\tfrac12(p_y^2+|y|)$. Because $|x|+|y|\to\infty$, the resolvent is compact, the spectrum is purely discrete, and each 1D Airy operator $p^2+|x|$ has lowest eigenvalue $|a'_1|>1$, giving $E_0\ge|a'_1|$ and a strict gap $E_1>E_0$ by Perron--Frobenius uniqueness of the ground state.
+(b) For fixed $y$, $p_x^2+y^2x^2\ge|y|$. Interchange the coordinates
+and use both estimates in the displayed splitting. We obtain the
+half-sum of two copies of $A=p^2+|x|$. Its form controls both the
+gradient and the tails, giving compactness by restriction to bounded
+sets. Write $\lambda_0,\lambda_1$ for the first two eigenvalues of $A$.
+On the positive half-line the decaying eigenfunction is proportional to
+$\operatorname{Ai}(x-\lambda)$. The even ground state gives
+$\lambda_0=|a'_1|$ by the Neumann condition.
+
+Here are strict estimates without evaluating any Airy zero.
+On each half-line take $x$ to be distance from zero. Completing a square
+replaces $|u'|^2+x|u|^2$ under the integral by
+$|u'+wu|^2+(x+w'-w^2)|u|^2$ when the boundary term vanishes.
+Choose $w=x/(1+cx)$ with $1-2c=c^2$, so $c=\sqrt2-1$ and
+\[
+ (1+cx)^2(x+w'-w^2-1)=c^2x(x-1)^2 .
+\]
+The remainder is strictly positive almost everywhere, hence
+$\lambda_0>1$. For functions vanishing at zero replace $w$ by
+$w-1/x$. This adds $2/(1+cx)$ to the potential. After subtracting
+two instead of one the numerator becomes
+\[
+ 1+c^2(x^3-3x^2+x)
+ =1-4c^2+c^2\big((x-2)^2(x+1)+x\big)>0 .
+\]
+The identities follow first on smooth functions of bounded support.
+In the second calculation the zero trace removes the boundary term
+and the inequalities extend by form density. Some nonzero combination
+of the first two eigenfunctions vanishes at zero. Its quotient is
+at most $\lambda_1$ and strictly above two.
+
+By the min--max principle $E_0\ge\lambda_0$ and
+$E_1\ge(\lambda_0+\lambda_1)/2>3/2$.
+The trial function $\exp(-(x^2+y^2)/2)$ gives kinetic energy one
+and potential energy $1/4$ after normalization. This bounds $E_0$
+from above, which is the direction needed for the gap.
 \end{proof}
 
 \begin{inwords}
-The slope depends on the Cartan direction. The two-channel model has a discrete spectrum even though its potential vanishes on both axes. The continuum field theory still needs a construction and a transfer estimate.
+The potential vanishes on both axes. Moving out along either axis still
+costs energy in the transverse direction. The gap estimate uses a trial
+state for the ground level and a lower bound for the next level.
+Subtracting two upper bounds from a finite basis cannot justify it.
+Passing to the field theory requires the additional steps below.
 \end{inwords}
 
 \section{Strong-coupling 4D Wilson contraction and the 4D Maxwell failing twin}
@@ -113,7 +162,44 @@ On the periodic $n^4$ lattice ($n\ge3$) take Haar reference on a compact group a
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Changing one neighboring link $j$ alters the log-density of link $i$ by oscillation at most $4\beta m_{ij}$, yielding total-variation Dobrushin influence at most $\beta m_{ij}$ and row sum $\sum_{j\ne i}\beta m_{ij}=18\beta<1$. Maximal coupling along one full sweep contracts the maximum link disagreement probability by $c=18\beta$; iterating $S^*S$ ($k$ opposing sweeps), bounding $L^\infty$ and $L^1$ by duality, interpolating to $L^2$, and taking $k$-th roots removes the volume factor $4n^4$ and yields $\|S-P_0\|_2\le 18\beta$. Initializing two conditional Gibbs samplers identically outside $B$ preserves $p_i\le c^{\dist(i,B)}$ at every update, proving (b). Reflection positivity gives $\|T^t[F]\|^2=\Cov(F,\Theta_t F)\le C_F c^{2t}$, bounding the nonvacuum transfer spectrum by $c=18\beta$ and yielding gap $\ge-\log(18\beta)/a$.
+Let $m_{ij}$ count plaquettes containing both links, and use graph
+distance with $i\sim j$ when $i\ne j$ and $m_{ij}>0$.
+Changing link $j$ changes the conditional log density at $i$ by a
+function of oscillation at most $4\beta m_{ij}$. For two densities with
+likelihood ratio in $[l,u]$, the chord bound for $(x-1)_+$ and mean
+ratio one give total variation at most $(u-1)(1-l)/(u-l)$ when $u>l$.
+At fixed $u/l$ this is largest at $ul=1$. Thus the influence is at most
+$\tanh(\beta m_{ij})\le\beta m_{ij}$, also for identical densities.
+
+Maximally couple the updates on each color. The conditional law factors
+on that color. Changing the other links one at a time bounds the new
+disagreement probability at $i$ by $\sum_{j\ne i}\beta m_{ij}p_j$,
+where $p_j$ are the current disagreement probabilities. The row sums
+are $c=18\beta<1$. A sweep in either order therefore gives
+$p_{\max}'\le c p_{\max}$, since every link is updated.
+After $k$ pairs of opposing sweeps, the chance of any disagreement
+is at most $4n^4 c^{2k}$. Couple to equilibrium. The operator
+$(S^*S)^k-P_0$ has infinity norm at most $8n^4c^{2k}$, the same
+one-norm bound by duality and hence the same two-norm bound by
+interpolation. Its two-norm equals $\|S-P_0\|_2^{2k}$.
+Taking $2k$-th roots proves (a).
+
+Freeze the links of $B$ at any two values, starting the other links
+identically. Since every neighbor is at most one step closer to $B$,
+the update preserves $p_i\le c^{\dist(i,B)}$. Each frozen chain
+converges by the same contraction. In the limit the two conditional
+means of $F$ differ by at most $2\|F\|_\infty |A|c^{\dist(A,B)}$.
+Average against $H$ after centering the conditional mean to get (b).
+Taking the frozen boundary to infinity gives uniqueness and convergence
+of local expectations, since the bound is uniform over boundary values.
+
+For the Wilson weight use time-reflection positivity as in (c).
+Translating a centered half-space cylinder function $F$ by $t$ steps
+separates it from its reflection by at least $2t-O_F(1)$ graph steps,
+since a plaquette step changes the time coordinate by at most one.
+Thus (b) gives $\|T^t[F]\|^2\le C_F c^{2t}$ in the reconstructed space.
+The spectral measure of each such vector vanishes above $c$.
+Density and nonnegativity of the transfer operator give (c).
 \end{proof}
 
 To see why the transfer step requires a separate hypothesis, set
@@ -140,7 +226,12 @@ Let $\ell_b=\cos(2\pi x_1/n)$ on direction-$2$ links and $0$ elsewhere. Then $d^
 \end{proof}
 
 \section{Universal all-$SU(N)$ Cartan-sphere confinement, Sachs holonomy, and denominator-free RG cocycles}
-Varying the gauge group $G=SU(N)$ across all ranks $N\ge1$, varying $X$ across the entire Cartan sphere $S(\mathfrak t)$, and retaining the denominator-free refinement cocycle dissolves both single-ray choice and $a\downarrow0$ scale-escape ambiguity.
+On the two unit $SU(3)$ rays of Theorem~\ref{thm:ym_bch_gap},
+the sum over all roots of the squared frequencies at $r=1$ is six.
+The sums of absolute frequencies are different. What lower bound
+holds for every ray? In (b) we fix the edge magnitudes and ask
+how a phase changes the determinant. In (c) a ratio stays fixed
+while its numerator vanishes in the limit.
 
 % \uses{thm:ym_bch_gap}
 \begin{theorem}[Universal all-$SU(N)$ Cartan-sphere confinement, $C_4$ Sachs lift, and RG cocycle; Unconditional]\label{thm:ym_weyl_sachs_rg}
@@ -151,12 +242,12 @@ Varying the gauge group $G=SU(N)$ across all ranks $N\ge1$, varying $X$ across t
  S(X)\;\ge\;\sqrt{N(N-1)}\,\|X\|_{\mathrm{HS}}\;\ge\;\sqrt{2}\,\|X\|_{\mathrm{HS}},
 \]
 with equality in the first bound for nonzero $X$ exactly on the Weyl images of the rays $w_1,w_{N-1}$. The group $SU(1)$ is trivial and has no unit Cartan direction. The circle $U(1)$ has a one-dimensional Lie algebra and no nonzero roots, so its transverse root sum vanishes.
-\item[(b)] \emph{Gauge-invariant $C_4$ plaquette Sachs lift:} For any 4-link plaquette Gram matrix $G_{C_4}$ with uniform link overlap $r\in[0,\tfrac12]$ and loop holonomy $\theta$,
+\item[(b)] \emph{Gauge-invariant $C_4$ plaquette Sachs lift:} For any 4-link plaquette Gram matrix $G_{C_4}$ with unit diagonal, opposite entries zero, uniform adjacent magnitude $r\in[0,\tfrac12]$ and loop holonomy $\theta$,
 \[
  \det G_{C_4}(r,\theta)\;=\;1-4r^2+2r^4(1-\cos\theta),
 \]
 so at the flat-loop threshold $r=\tfrac12$, dissolving curvature ($\theta=0$) collapses $\det G_{C_4}=0$ while frustrated holonomy ($\theta=\pi$) lifts $\det G_{C_4}=+\tfrac14>0$.
-\item[(c)] \emph{Denominator-free RG balance cocycle:} Across blocking scales $(N_m,J_m)$ with $\rho_m=J_{m+1}/J_m$, $\delta_m=N_{m+1}-\rho_m N_m$, and $\Lambda_m=J_0/J_m$, exact telescoping $\Lambda_M N_M=N_0+\sum_{m=0}^{M-1}\Lambda_{m+1}\delta_m$ separates persistent nonvanishing gaps ($\rho_k\ge1-\alpha_k$, $\sum\alpha_k<1$) from scale-escape twins ($N_m=J_m=2^{-m}$ with $T_m=N_m/J_m\equiv1$ yet $N_m\to0$).
+\item[(c)] \emph{Denominator-free RG balance cocycle:} Across blocking scales $(N_m,J_m)$ with $\rho_m=J_{m+1}/J_m$, $\delta_m=N_{m+1}-\rho_m N_m$, and $\Lambda_m=J_0/J_m$, exact telescoping $\Lambda_M N_M=N_0+\sum_{m=0}^{M-1}\Lambda_{m+1}\delta_m$ for $J_m>0$ separates persistent lower bounds ($N_0>0$, $\delta_k\ge0$, $\rho_k\ge1-\alpha_k$, $\alpha_k\ge0$, $\sum\alpha_k<1$) from scale-escape twins ($N_m=J_m=2^{-m}$ with $T_m=N_m/J_m\equiv1$ yet $N_m\to0$).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -170,11 +261,15 @@ Each of the four single-edge transpositions contributes $-r^2$, and each
 of the two matchings of opposite edges contributes $r^4$. The two oriented
 4-cycles contribute $-r^4 e^{i\theta}$ and $-r^4 e^{-i\theta}$.
 Every other permutation uses a zero entry. Summing gives the stated formula.
-(c) Divide $N_{m+1}-\rho_m N_m=\delta_m$ by $\prod_{k=0}^m\rho_k$ and sum $m=0,\dots,M-1$.
+(c) Divide $N_{m+1}-\rho_m N_m=\delta_m$ by $\prod_{k=0}^m\rho_k$ and sum $m=0,\dots,M-1$. Under the stated signs induction gives $N_M\ge N_0\prod_{k<M}(1-\alpha_k)\ge N_0(1-\sum_k\alpha_k)>0$. Without control of $\delta$, even $J_m=1$ allows $N_m=2^{-m}$.
 \end{proof}
 
 \begin{inwords}
-Confinement along Cartan valleys is not an accident of one chosen matrix in $SU(2)$ or $SU(3)$: across every direction of the Cartan sphere of every $SU(N)$ ($N\ge2$), the root-sum wall sits uniformly above $\sqrt{N(N-1)}\|X\|$, collapsing to zero strictly for abelian $U(1)$. Tracking the denominator-free RG cocycle prevents vanishing-scale ratios ($T_m\equiv1$) from masquerading as a continuum mass gap.
+At each nonzero traceless $SU(N)$ direction, $N\ge2$, the positive-root
+sum is at least $\sqrt{N(N-1)}\,\|X\|$. The unit circle group has no
+nonzero roots. In the scale example, numerator and denominator halve
+together. The constant ratio alone cannot certify a positive lower bound
+for the numerator.
 \end{inwords}
 
 \section{Weyl-Casimir packing identity, Bianchi omitted relations, and Schur mass-gap eversion}
@@ -199,16 +294,16 @@ an exchange of equal entries in $SU(3)$ is instead a reflection with zero displa
 so $2\mathcal S_{\mathrm{Weyl}}(X)/\|X\|_{\mathrm{HS}}^2=N=h^\vee(SU(N))$ uniformly on $\mathfrak t_{\mathfrak{su}(N)}\setminus\{0\}$, whereas abelian $U(1)^r$ has $\mathcal S_{\mathrm{Weyl}}\equiv0$.
 \item[(b)] \emph{Elementary $3$-cube Bianchi relation and minimal packing:} On the $64$-state $\Z/2\Z$ $3$-cube plaquette scene \cite{Bianchi}, the constraint $f_1\oplus\dots\oplus f_6=0$ defines an exact $6$-way omitted-relation locus leaving $32$ legal cubes. Unpolarized positive Horn closure fabricates $26=2^5-6$ forbidden odd-parity cubes, whereas complement-polarized Horn closure recovers all $32$ cubes with zero hallucinations. Grounded in typological minimal-packing inquiry \cite{Cysouw,Idiatov,Haspelmath} and formalized algebraically via Reiter minimal hitting sets \cite{Reiter}, all $5$ explicit faces $(f_1,\dots,f_5)$ are indispensable on the raw face scene, while the faithful boundary-parity offset role compresses determination of $f_6$ to $1$ bit with $16{:}1$ fiber compression (with the guarantee coming strictly from the algebraic maps, never from headings).
 A different return on these same $32$ states has exact cost four bits. One encoder sees the legal cube and broadcasts a common message. Each decoder knows one named face and must reconstruct all six. Fixing that face leaves $16$ legal possibilities. Conversely send $d_j=f_j\oplus f_1$ for $j=2,3,4,5$. Take $d_1=0$ and $d_6=d_2\oplus d_3\oplus d_4\oplus d_5$ by even parity. From any named $f_i$, return $f_1=f_i\oplus d_i$, then every face. Only complements can share a message, since any equal face would give identical decoder inputs. The complement stays legal because six is even.
-\item[(c)] \emph{Transfer bound on a measured span:} For a bounded self-adjoint transfer operator $T$ on the centered space, put $G_{ij}=\langle h_i,h_j\rangle$ and $M_{ij}=\langle h_i,Th_j\rangle$. The bound on $E=\operatorname{span}\{h_i\}$ is equivalent to $\lambda G-M\succeq0$: its quadratic form is exactly $\lambda\|u\|^2-\langle u,Tu\rangle$ for $u=\sum_i z_i h_i$. With a positive definite leading block this is the Schur complement test \cite{Schur}. The two probes below give a sharp upper bound $1/5$ on $E$. A common bound on spans with dense union extends to the entire space by continuity.
+\item[(c)] \emph{Transfer bound on a measured span.} Let $T$ be bounded and self-adjoint on the centered space. For $E=\operatorname{span}\{h_i\}$ put $G_{ij}=\langle h_i,h_j\rangle$ and $M_{ij}=\langle h_i,Th_j\rangle$. The inequality $\langle u,Tu\rangle\le\lambda\|u\|^2$ on $E$ is equivalent to $\lambda G-M\succeq0$. With a positive definite leading block this is the Schur complement test \cite{Schur}. The two probes below give a sharp upper bound $1/5$ on $E$. A common bound on spans with dense union extends to the entire space by continuity.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(a) Expanding $\sum_{1\le i<j\le N}(x_i-x_j)^2=N\sum_{i=1}^N x_i^2-(\sum_{i=1}^N x_i)^2$ and imposing $\sum x_i=0$ yields $\mathcal S_{\mathrm{Weyl}}(X)=\tfrac12 N\|X\|^2$. (b) Any two distinct even-weight $6$-bit words whose bitwise conjunction has weight $5$ would both need weight $\ge5$ and even parity, forcing both to equal $111111$, so unpolarized conjunction produces (by intersecting two one-bit extensions of each odd word of weight one or three) all $64-6=58$ words ($26$ spurious), whereas lifting $x\mapsto(x,\mathbf 1\oplus x)$ intersects the anti-diagonal only at original rows; parity uniqueness fixes $f_6=\bigoplus_{j=1}^5 f_j$. (c) For $G=\bigl(\begin{smallmatrix}2&-1\\-1&5\end{smallmatrix}\bigr)$ and $M=\tfrac1{25}\bigl(\begin{smallmatrix}6&3\\3&9\end{smallmatrix}\bigr)$, expansion gives
+(a) Expanding $\sum_{1\le i<j\le N}(x_i-x_j)^2=N\sum_{i=1}^N x_i^2-(\sum_{i=1}^N x_i)^2$ and imposing $\sum x_i=0$ yields $\mathcal S_{\mathrm{Weyl}}(X)=\tfrac12 N\|X\|^2$. (b) Any two distinct even-weight $6$-bit words whose bitwise conjunction has weight $5$ would both need weight $\ge5$ and even parity, forcing both to equal $111111$, so unpolarized conjunction produces (by intersecting two one-bit extensions of each odd word of weight one or three) all $64-6=58$ words ($26$ spurious), whereas lifting $x\mapsto(x,\mathbf 1\oplus x)$ intersects the anti-diagonal only at original rows; parity uniqueness fixes $f_6=\bigoplus_{j=1}^5 f_j$. (c) Substitute $u=\sum_i z_i h_i$ to obtain the form $z^*(\lambda G-M)z$. Completing the square eliminates the positive block. Bounds on increasing spans with dense union extend by continuity. For $G=\bigl(\begin{smallmatrix}2&-1\\-1&5\end{smallmatrix}\bigr)$ and $M=\tfrac1{25}\bigl(\begin{smallmatrix}6&3\\3&9\end{smallmatrix}\bigr)$, expansion gives
 \[
  z^*(\lambda G-M)z
  =(\lambda-1/5)|x+y|^2+(\lambda-1/25)|x-2y|^2,\qquad z=(x,y)^\top .
 \]
-Thus the form is nonnegative on the measured span precisely when $\lambda\ge1/5$. Below that threshold $(2,1)$ gives a negative value. Both $1/25$ and $1/5$ give determinant zero. At the first root the form still has a negative direction; at the second it is nonnegative with first pivot $4/25$. At $\lambda=1/6$ the upper triangle of $150(\lambda G-M)$ has entries $14,-43,71$. The original determinant is $-855/150^2=-19/500$.
+Thus the form is nonnegative on the measured span precisely when $\lambda\ge1/5$. Below that threshold $(2,1)$ gives a negative value. Both $1/25$ and $1/5$ give determinant zero. At the first root the form still has a negative direction; at the second it is nonnegative with first pivot $4/25$. At $\lambda=1/6$ the upper triangle of $150(\lambda G-M)$ has entries $14,-43,71$. The original determinant is $-855/150^2=-19/500$. Keep the same two probes but extend $G$ by an orthogonal unit block and $M$ by a scalar $t\in[0,1]$. Every measured entry stays fixed. The full upper edge becomes $\max(1/5,t)$, so $t=1/2$ defeats the inference at $1/5$.
 \end{proof}
 
 \begin{inwords}
@@ -219,17 +314,45 @@ and $1,6$ in another. Both totals are two, but the sixth faces differ.
 Reconstructing the whole cube from any one named face requires the four-bit broadcast in (b).
 \end{inwords}
 
-\paragraph{What the two probes leave free.}
-Extend $G$ by an orthogonal unit vector and $M$ by a scalar $t$ on that
-vector. The two measured rows and columns on $E$ remain unchanged.
-The full upper edge is $\max(1/5,t)$, so $t=1/2$ violates the bound.
-Even a third diagonal reading below $1/5$ need not settle it.
-Fix $t=1/10$. With zero cross terms the bound holds. Instead set
-$M_{13}=M_{31}=1/100$ and keep every other entry fixed.
-The measured block has null vector $(2,1)$ in $(1/5)G-M$;
-on $(2,1,1/10)$ the extended form has value $-3/1000$.
-All three individual probe values agree across the two extensions.
-Their mixed matrix entry decides this case.
+\paragraph{Which couplings to a third mode preserve the sharp bound?}
+Let the third vector be a unit vector orthogonal to the first two.
+Keep the measured block, with $M_{33}=t$ and new column $(r,s)^\top$
+above it. Then the bound $1/5$ holds on the enlarged span exactly when
+\[
+  2r+s=0,\qquad t+\tfrac{25}{4}|r|^2\le\tfrac15 .
+\]
+Indeed the old form is $\tfrac4{25}|x-2y|^2$. Its null vector $(2,1)$
+can have no coupling to the last coordinate in a nonnegative form:
+vary its scalar multiple with the last coordinate fixed at one.
+Once $2r+s=0$, the entire form on $(x,y,z)$ is
+\[
+ \tfrac4{25}\big|x-2y-\tfrac{25}4 r z\big|^2+
+ \big(\tfrac15-t-\tfrac{25}4|r|^2\big)|z|^2 .
+\]
+The first square can vanish for any $z$. For $t=1/10$ and $s=0$,
+changing $r$ from zero to $1/100$ changes the value at $(2,1,1/10)$
+from $1/1000$ to $-3/1000$ without changing a diagonal entry.
+
+How large can $|r|$ be if the transfer is also positive?
+The leading block of $M$ is positive definite. Eliminating it gives
+\[
+ t\ \ge\ 5|r|^2-\tfrac{10}3\re(\bar r s)+\tfrac{10}3|s|^2 .
+\]
+With $s=-2r$ the two tests together become
+\[
+ 25|r|^2\le t\le \tfrac15-\tfrac{25}4|r|^2.
+\]
+Every such choice works, so $|r|\le 2/25$ is sharp.
+At equality the entire interval reduces to $t=4/25$.
+
+Keep that $t$ and set $r=2/25$. Reversing $s$ from $-4/25$ to
+$4/25$ preserves the magnitude of every measured pairing.
+Both transfers are positive contractions. The lower bounds for $t$
+are $4/25$ and $28/375$, respectively, and in the enlarged metric
+both operators have trace $1/5+1/25+4/25=2/5$.
+Yet at $(2,1,1)$ the test for the upper bound changes from
+$1/25$ to $-3/5$. This is a finite example. Realization by a Wilson
+action would require further evidence.
 
 % \uses{thm:ym_sweep,thm:ym_strong,thm:ym_ten_interrogative_eversion}
 \begin{theorem}[Conditional block-RG dimensional-transmutation closure; Conditional]\label{thm:ym_rg_dimensional_transmutation}
@@ -246,7 +369,17 @@ Assume further a reconstructed continuum theory with nonnegative self-adjoint Ha
 where $T_\beta$ is the vacuum-normalized physical transfer for one blocked step. Then the continuum gap is at least $(\log 2)/\tau$.
 \end{theorem}
 \begin{proof}
-The unrounded product $aL_*=\tau$ is exact. Since $1\le L/L_*<1+1/L_*$, actual blocked time $aL\to\tau>0$. The transfer estimate of Theorem~\ref{thm:ym_strong} gives $m_{\mathrm{block}}\ge(\log 2)/(aL)$ and $\langle u_\beta,T_\beta u_\beta\rangle\le\|u_\beta\|^2/2$. Pass to the two stipulated limits and use density as in the preceding pencil argument. Spectral calculus then excludes energies below $(\log 2)/\tau$ on the complement. For $c_1=0$ the upper estimate alone permits both constant and decreasing effective couplings. A separately assumed constant flow at large $\beta$ misses the threshold.
+The ideal product $aL_*=\tau$ is exact. The extra time $a(L-L_*)$
+is nonnegative and strictly less than $a$, so $aL\to\tau>0$.
+The transfer estimate of Theorem~\ref{thm:ym_strong} gives
+$m_{\mathrm{block}}\ge(\log 2)/(aL)$ and
+$\langle u_\beta,T_\beta u_\beta\rangle\le\|u_\beta\|^2/2$.
+Pass to the two stipulated limits and use density as in the preceding
+pencil argument. Spectral calculus excludes energies below $(\log 2)/\tau$
+on the complement. For comparison, setting the flow coefficient to zero
+in the upper estimate alone gives $\beta_{\mathrm{eff}}\le\beta$.
+Both $\beta_{\mathrm{eff}}=\beta$ and $\beta_{\mathrm{eff}}=1/36$
+are then allowed at large $\beta$. Only the second meets the threshold.
 \end{proof}
 
 \begin{inwords}
@@ -268,7 +401,16 @@ The gap must survive both limits together. Fixed-volume weak coupling and the st
 \end{remark}
 
 \section*{Verification}
-The Lean library proves sweep telescoping and the color-free margin, the integer $\mathfrak{su}(2)$ identities, the valley splitting identity, Weyl-cone nonnegativity and the arbitrary-rank Weyl sum. For the cube it proves the sixth-face parity equivalence. For the four-dimensional incidence and the curvature term it checks the incidence arithmetic and the sign of the factored lift. For the measured transfer matrix it proves the diagonal form and the sharp upper bound with denominators cleared. The block-scale lemma assumes the flow inequality. The two Python verifiers in \path{explore/verification/} exercise YM1--YM7, including the Maxwell mode, the 32 legal cubes and the mixed-entry extension beyond the measured span.
+The Lean library proves the sweep algebra, integer $\mathfrak{su}(2)$
+identities, valley splitting, Weyl-cone nonnegativity and the Weyl
+sum. It checks face parity, incidence arithmetic and the sign of the
+factored curvature term. After clearing denominators it proves the
+two-probe bound and both directions of the three-probe test for rational
+entries. The block-scale lemma assumes the flow inequality.
+The accompanying programs in \path{arxiv_submission/anc/} exercise
+YM1--YM7. The Hermite levels and matrix exponentials are numerical.
+The Maxwell modes, six-face cubes and signed transfer tests use exact
+arithmetic.
 
 \begin{thebibliography}{12}
 \bibitem{Bianchi} L.~Bianchi, \emph{Sui simboli a quattro indici e sulla curvatura di Riemann}, Rend.\ Accad.\ Naz.\ Lincei \textbf{11} (1902), 3--7.

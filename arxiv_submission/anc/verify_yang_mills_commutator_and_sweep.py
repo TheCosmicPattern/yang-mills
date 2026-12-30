@@ -5,7 +5,7 @@ Yang--Mills sweep coercivity, non-Abelian BCH commutator-valley separation
 (SU(2)/SU(3) vs. U(1) failing twin), strong-coupling Dobrushin contraction, and
 4D lattice Maxwell failing twin.
 
-Every positive assertion is paired with an explicit failing twin:
+The programs distinguish exact identities from numerical comparisons.
   YM1. Color-free sweep inequality sum ||(I-P_i)f||^2 >= ((1-q)/(1+q)) ||f||^2
        (exact rational matrices) + failing twin: nearly parallel projections q->1.
   YM2. Numerical BCH plaquette defect and transverse slopes compared with
@@ -120,21 +120,27 @@ def check_ym2_bch_commutator_valley():
             for b in range(d):
                 c = H @ basis[b] - basis[b] @ H
                 adH[a, b] = float(np.real(np.trace(basis[a].conj().T @ c)))
-        freqs = np.sqrt(np.maximum(np.linalg.eigvalsh(adH.T @ adH), 0.0))
-        return int(np.sum(freqs > 1e-10)) * 2, float(np.sum(freqs))
+        # These named rays are diagonal in the given basis. Equal entries
+        # force zero roots. A frequency threshold could erase a small split.
+        diagonal = np.diag(H)
+        assert np.array_equal(H, np.diag(diagonal))
+        roots = [abs(a-b) for a in diagonal for b in diagonal if a != b]
+        predicted = sorted([0.0]*(d-len(roots)) + [w*w for w in roots])
+        squared = np.linalg.eigvalsh(adH.T @ adH)
+        np.testing.assert_allclose(squared, predicted, rtol=1e-12, atol=0)
+        return 2*len(roots), float(sum(roots)**2)
 
-    n_u1, s_u1 = zpe_slope([np.array([[1j]])])
-    n_su2, s_su2 = zpe_slope(su2)
-    n_su3, s_su3 = zpe_slope(su3)
-    assert n_u1 == 0 and abs(s_u1) < 1e-12
-    assert n_su2 == 4 and abs(s_su2 - 2.0 * math.sqrt(2.0)) < 1e-12
-    assert n_su3 == 12 and abs(s_su3 - 4.0 * math.sqrt(2.0)) < 1e-12
-
-    n_wall, s_wall = zpe_slope(su3, 7)
-    assert n_wall == 8 and abs(s_wall - 2 * math.sqrt(6)) < 1e-12
+    slopes = []
+    for generators, ray, modes, square in (
+        ([np.array([[1j]])], 0, 0, 0), (su2, 2, 4, 8),
+        (su3, 2, 12, 32), (su3, 7, 8, 24),
+    ):
+        count, observed = zpe_slope(generators, ray)
+        assert count == modes and abs(observed - square) < 1e-12
+        slopes.append((count, observed, observed - square))
 
     # Check leading g^4 Wilson plaquette commutator ratio at g = 0.05:
-    g = 0.05
+    g, remainders = 0.05, {}
     for name, N, X, Y, exp_hs2 in [
         ("U(1)", 1, np.array([[1j]]), np.array([[1j]]), 0.0),
         ("SU(2)", 2, su2[0], su2[1], 0.5),
@@ -142,13 +148,12 @@ def check_ym2_bch_commutator_valley():
     ]:
         Up = expm(g * X) @ expm(g * Y) @ expm(-g * X) @ expm(-g * Y)
         wilson = 1.0 - float(np.real(np.trace(Up))) / N
-        if exp_hs2 == 0.0:
-            assert abs(wilson) < 1e-15
-        else:
-            pred = (g**4) * exp_hs2 / (2.0 * N)
-            assert abs(wilson / pred - 1.0) < 1e-3
-    return (f"YM2 PASS: BCH valley slopes U(1)={s_u1:.1f} (0 modes, failing twin), "
-            f"SU(2)={s_su2:.4f} (4 modes), SU(3) regular={s_su3:.4f} (12 modes), wall={s_wall:.4f} (8 modes)")
+        pred = (g**4) * exp_hs2 / (2.0 * N)
+        remainders[name] = wilson - pred
+        assert abs(remainders[name]) < (1e-3 * pred if pred else 1e-15)
+    return (f"YM2 PASS: U(1), SU(2), SU(3) regular and wall numerical "
+            f"(modes, squared slope, deviation) {slopes}. "
+            f"Wilson loss minus leading term at g={g}: {remainders}.")
 
 
 def check_ym3_commutator_hamiltonian_gap():
@@ -164,42 +169,53 @@ def check_ym3_commutator_hamiltonian_gap():
     x_op = (a + a.T) / math.sqrt(2.0)
     p2_op = (-(a.T - a) @ (a.T - a) / 2.0)[:M, :M]
     x2_op = (x_op @ x_op)[:M, :M]
-    # <n|x^2|n> = <n|p^2|n> = n + 1/2, including the last retained state.
-    for squared_op in (x2_op, p2_op):
-        np.testing.assert_allclose(squared_op.diagonal(), np.arange(M) + 0.5, rtol=1e-14)
+    # A sign error can preserve every diagonal entry. Check the two-level
+    # hops too, from the ladder coefficients rather than another matrix square.
+    level = np.arange(M)
+    hop = np.sqrt((level[:-2]+1)*(level[:-2]+2))/2
+    off = np.diag(hop, 2) + np.diag(hop, -2)
+    for squared_op, sign in ((x2_op, 1), (p2_op, -1)):
+        np.testing.assert_allclose(squared_op, np.diag(level + 0.5) + sign*off, rtol=1e-14, atol=0)
     I = np.eye(M)
     H = np.kron(p2_op, I) + np.kron(I, p2_op) + np.kron(x2_op, x2_op)
-    eigs = np.linalg.eigvalsh(H)[:4]
-    assert eigs[0] > 1.01879297
-    gap = float(eigs[1] - eigs[0])
-    assert abs(eigs[0] - 1.108224) < 1e-6 and abs(gap - 1.270439) < 1e-6
-    eigs_u1 = np.linalg.eigvalsh(np.kron(p2_op, I) + np.kron(I, p2_op))[:2]
-    assert eigs_u1[0] < 0.25 and eigs_u1[0] < eigs[0]
-    return (f"YM3 PASS: {M} Hermite states per axis, ground Ritz value {eigs[0]:.6f}, "
-            f"level spacing {gap:.6f}, free ground Ritz value {eigs_u1[0]:.6f}.")
+    # If we had cut off the intermediate level M before squaring, the
+    # last diagonal term would lose the excursion through it, of size M/2.
+    early = x_op[:M, :M] @ x_op[:M, :M]
+    assert np.isclose(x2_op[-1,-1] - early[-1,-1], M/2, rtol=1e-14, atol=0)
+    # The first two min–max lower bounds in the paper apply to every
+    # conforming trial basis. Only the ground level has a trial upper
+    # bound of 5/4. The difference of Ritz values is a numerical result.
+    ground, first = map(float, np.linalg.eigvalsh(H)[:2])
+    assert math.isclose(H[0,0], 5/4, rel_tol=1e-14)
+    assert 1 < ground <= H[0,0] and first > 3/2
+    free = float(np.linalg.eigvalsh(np.kron(p2_op, I) + np.kron(I, p2_op))[0])
+    assert 0 < free < 1/4 < first-ground
+    return (f"YM3 PASS: {M} Hermite states per axis, numerical Ritz values {ground}, "
+            f"{first}, spacing {first-ground}, free ground Ritz value {free}.")
 
 
 def check_ym4_4d_maxwell_failing_twin():
-    """Evaluate the transverse mode and its sweep bound on four periodic lattices."""
-    import numpy as np
+    """Check the periodic mode in the exact field of 2*cos(2*pi/n)."""
+    # Each (a,b) denotes a+b*sqrt(d). The doubled cosine has initial
+    # values 2 and u. The recurrence must also hold across the seam.
+    for n, d, u in ((4, 0, (0, 0)), (6, 0, (1, 0)), (8, 2, (0, 1)), (12, 3, (0, 1))):
+        def times(a, b):
+            return a[0]*b[0]+d*a[1]*b[1], a[0]*b[1]+a[1]*b[0]
 
-    bounds = {}
-    for n in (4, 6, 8, 12):
-        # Transverse 1-cochain l_b = cos(2*pi*x1/n) on direction-2 links, 0 on others:
-        x1 = np.arange(n)
-        f = np.cos(2.0 * math.pi * x1 / n)
-        assert abs(np.dot(f, f) - n / 2) < 1e-12
-        # Discrete 1D Laplacian along x1 (which equals d*d on direction-2 links!):
-        lap_f = 2.0 * f - np.roll(f, 1) - np.roll(f, -1)
-        lam = 2.0 - 2.0 * math.cos(2.0 * math.pi / n)
-        assert np.max(np.abs(lap_f - lam * f)) < 1e-12
-        B_n = (4.0 * math.sin(math.pi / n) ** 2) / 6.0
-        bounds[n] = (1.0 - B_n) / (1.0 + B_n)
-        assert abs(lam / 6.0 - B_n) < 1e-12
-    # sin(pi/12)^2 = (2 - sqrt(3))/4 supplies an independent value.
-    exact_at_12 = (4 + math.sqrt(3)) / (8 - math.sqrt(3))
-    assert abs(bounds[12] - exact_at_12) < 1e-12
-    return f"YM4 PASS: periodic cosine mode at n=4,6,8,12; sweep lower bound at n=12 is {bounds[12]:.6f} (rounded)."
+        wave = [(2, 0), u]
+        while len(wave) < n:
+            x, y = times(wave[-1], u)
+            a, b = wave[-2]
+            wave.append((x-a, y-b))
+        assert tuple(map(sum, zip(*(times(v, v) for v in wave)))) == (2*n, 0)
+        for i, v in enumerate(wave):
+            before, after = wave[i-1], wave[(i+1) % n]
+            laplacian = tuple(2*z-a-b for z, a, b in zip(v, before, after))
+            assert laplacian == times(v, (2-u[0], -u[1]))
+        # B=(2-u)/6, so the bound is (4+u)/(8-u).
+        if n == 12:
+            assert times((35, 12), (8, -1)) == (4*61, 61)
+    return "YM4 PASS: exact periodic modes at n=4,6,8,12. At n=12 the sweep bound is (35+12 sqrt(3))/61."
 
 
 def check_ym5_strong_coupling_and_dilution_twin():
@@ -297,7 +313,19 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
             if r == Fraction(1, 2):
                 assert det == (0 if holonomy == 1 else Fraction(1, 4))
 
-    # 3. Denominator-free RG balance cocycle (Face XI Law 1): Lambda_M N_M = N_0 + sum Lambda_{m+1} delta_m
+    # Two orthogonal rows against three mutually orthogonal columns.
+    # All local loops can work with the same phase yet lack a joint Gram.
+    for x, y, expected in ((-1, 0, -3), (0, -1, -3), (Fraction(-3, 5), Fraction(-4, 5), Fraction(1, 5))):
+        assert x*x + y*y == 1
+        phases = [(1, 0), (0, 1), (x, y)]
+        def minor(indices):
+            u, v = (sum(phases[i][j] for i in indices) for j in range(2))
+            return (7-2*len(indices))**2 - 4*(u*u+v*v)
+        for omit in range(3):
+            assert minor([i for i in range(3) if i != omit]) >= 0
+        assert minor(range(3)) == expected == -11-8*(x+y)
+
+    # The ratio N/J stays one even while both quantities shrink.
     def audit_cocycle(rhos, N0, J0, deltas):
         Ns, Js, Lam = [N0], [J0], [Fraction(1)]
         for rho, d in zip(rhos, deltas):

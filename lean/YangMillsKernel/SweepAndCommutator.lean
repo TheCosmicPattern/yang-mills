@@ -1,22 +1,10 @@
 /-!
 # YangMillsKernel.SweepAndCommutator
 
-Pure-`Init` (zero external dependencies, zero `sorry`) formalization of the
-exact algebraic core of the Yang--Mills sweep & non-Abelian BCH commutator
-architecture:
-
-1. Exact Pythagorean sweep telescoping over arbitrary finite color count `r`.
-2. Sharp color-count-free sweep margin inequality:
-     `(1 - t)^2 <= B * (1 - t^2)` and `0 <= t <= q < 1` imply `(1 - q) <= B * (1 + q)`
-   (stated cleanly over `Int` with scaled rational denominators, zero floats).
-3. Exact 3D `su(2)` Lie-bracket (`[T_a, T_b] = eps_{abc} T_c`) Jacobi identity,
-   Cartan non-commutation witness (`[T_3, T_1] = T_2 != 0`), and nonzero
-   commutator norm separating `su(2)` from abelian `u(1)` (`[X, Y] = 0`).
-4. Exact operator-splitting identity for the non-Abelian commutator-valley
-   Hamiltonian `p_x^2 + p_y^2 + x^2*y^2`:
-     `2*(p_x^2 + p_y^2 + x^2*y^2) = (p_x^2 + p_y^2) + (p_x^2 + x^2*y^2) + (p_y^2 + x^2*y^2)`.
-5. Exact 4D plaquette-incidence degree `6 * 3 = 18` giving the Dobrushin
-   contraction threshold `18 * beta < 1` (and 19-color greedy bound).
+These integer and Boolean results prove the algebra used in the sweep,
+the commutator model, the Weyl sum, parity and transfer tests. The
+analytic gap estimate and the limiting hypotheses are in the paper.
+The local proofs use only Init. Main checks the shared declarations.
 -/
 
 namespace YangMillsKernel
@@ -34,10 +22,7 @@ theorem sweep_telescope (e : Nat → Int) (n : Nat) :
     simp only [stepLossSum, ih]
     omega
 
-/-- Sharp color-count-free sweep margin over scaled integers (`den > 0`, `t/den <= q/den < 1`):
-if `(den - t)^2 <= B_num * (den^2 - t^2) / B_den`, i.e.
-`B_den * (den - t)^2 <= B_num * (den - t) * (den + t)`, then
-`B_den * (den - q) <= B_num * (den + q)`. -/
+/-- Cancel the positive factor den − t in the scaled sweep inequality. -/
 theorem color_free_sweep_margin
     (den t q B_num B_den : Int)
     (htq : t ≤ q) (hq : q < den) (hBn : 0 ≤ B_num) (hBd : 0 < B_den)
@@ -130,13 +115,9 @@ theorem lattice_4d_incidence_degree :
     (6 : Nat) * 3 = 18 ∧ 18 + 1 = 19 :=
   lattice_hypercubic_incidence_degree 4 (by decide)
 
-/-- Universal all-`SU(N)` Weyl-cone confinement factorization:
-for every `N >= 2` and fundamental coweight indices `1 <= m <= l <= N - 1`,
-the exact quadratic-form entry
-`A(N, m, l) = (N * m * (N - m)) * (N * l * (N - l)) - N * (N - 1) * (N * m * (N - l))`
-factors cleanly as `N^2 * m * (N - l) * (l * (N - m) - (N - 1))` and is
-strictly nonnegative (`>= 0`), proving `S(X)^2 >= N*(N-1)*||X||^2` across the
-entire Cartan sphere of every `SU(N)` (`N >= 2`) while collapsing to `0` at `N = 1` (`U(1)`). -/
+/-- Factor the coefficient for a pair of fundamental coweights.
+When N = 1 there is no permitted pair of indices. The circle group
+has a separate, empty root system. -/
 theorem weyl_cone_entry_factor (N m l : Int) :
     (N * m * (N - m)) * (N * l * (N - l)) - N * (N - 1) * (N * m * (N - l))
       = N * N * m * (N - l) * (l * (N - m) - (N - 1)) := by
@@ -202,10 +183,8 @@ theorem listPairDiffSq_lagrange (xs : List Int) :
     simp only [listPairDiffSq, listSumSq, listSum, List.length_cons, listDiffSqWith_expand, ih]
     grind
 
-/-- Universal all-`SU(N)` Weyl-Casimir Harmonic Packing Identity (for ALL `N >= 1`):
-for EVERY traceless Cartan vector `X = (x_1, ..., x_N)` (`listSum X = 0`),
-`2 * S_Weyl(X) = sum_{1 <= i < j <= N} (x_i - x_j)^2 = N * ||X||^2`,
-identifying the Weyl-packing ratio with the dual Coxeter number `h^v(SU(N)) = N`. -/
+/-- Division by the squared norm is allowed only for a nonzero list.
+The equality itself also covers the empty list and the zero list. -/
 theorem suN_weyl_casimir_packing_identity (xs : List Int) (htrace : listSum xs = 0) :
     listPairDiffSq xs = (xs.length : Int) * listSumSq xs := by
   rw [listPairDiffSq_lagrange, htrace]
@@ -258,6 +237,50 @@ theorem transfer_form_nonnegative_iff (p q : Int) (hq : 0 < q) :
     exact Int.add_nonneg
       (Int.mul_nonneg (by omega) (square _))
       (Int.mul_nonneg (by omega) (square _))
+
+/-- Test G/5 − M on two measured probes and an orthogonal unit probe.
+For rational entries r/(25d), s/(25d), t/(25d²) in the last column of
+M, this is 25 times the form at (x,y,d*z), with k = 5d² − t.
+A common rescaling lets integer triples test every rational direction. -/
+def extendedForm (r s k x y z : Int) : Int :=
+  4*(x-2*y)^2 - 2*(r*x + s*y)*z + k*z^2
+
+theorem extended_bound_iff (r s k : Int) :
+    (∀ x y z : Int, 0 ≤ extendedForm r s k x y z) ↔
+    2*r+s = 0 ∧ r*r ≤ 4*k := by
+  constructor
+  · intro h
+    have hk : 0 ≤ k := by simpa [extendedForm] using h 0 0 1
+    -- On the old null line the mixed term has no quadratic competition.
+    have line (n : Int) : 0 ≤ k - 2*(2*r+s)*n := by
+      have a := h (2*n) n 1
+      unfold extendedForm at a
+      grind
+    constructor
+    · have hp := line (k+1)
+      have hm := line (-(k+1))
+      by_cases hs : 0 < 2*r+s
+      · have := Int.mul_le_mul_of_nonneg_right
+          (show 1 ≤ 2*r+s by omega) (show 0 ≤ k+1 by omega)
+        grind
+      · by_cases hn : 2*r+s < 0
+        · have := Int.mul_le_mul_of_nonneg_right
+            (show 2*r+s ≤ -1 by omega) (show 0 ≤ k+1 by omega)
+          grind
+        · omega
+    · have bound := h r 0 4
+      unfold extendedForm at bound
+      grind
+  · rintro ⟨zero, bound⟩ x y z
+    have hs : s = -(2*r) := by omega
+    have identity : 4 * extendedForm r s k x y z =
+        (4*(x-2*y)-r*z)^2 + (4*k-r*r)*z^2 := by
+      rw [hs]
+      unfold extendedForm
+      grind
+    have squares := Int.add_nonneg (Int.sq_nonneg (4*(x-2*y)-r*z))
+      (Int.mul_nonneg (show 0 ≤ 4*k-r*r by omega) (Int.sq_nonneg z))
+    omega
 
 /-- Determinants from the two measured matrices, scaled by 25 at 1/5
 and by 150 at 1/6. A matrix scale enters the determinant twice. -/

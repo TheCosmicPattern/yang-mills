@@ -8,42 +8,63 @@
       "deps": []
     },
     "thm:ym_bch_gap": {
-      "name": "Weak-coupling BCH commutator-valley gap vs. U(1) collapse",
+      "name": "Cartan frequencies and a two-channel energy gap greater than 1/4",
       "standing": "unconditional",
       "deps": []
     },
     "thm:ym_strong": {
       "name": "4D strong-coupling Wilson contraction and reflection-positive gap",
       "standing": "unconditional",
-      "deps": ["thm:ym_sweep"]
+      "deps": [
+        "thm:ym_sweep"
+      ]
     },
     "prop:ym_maxwell": {
       "name": "4D noncompact U(1) Maxwell transverse-mode failing twin",
       "standing": "unconditional",
-      "deps": ["thm:ym_sweep"]
+      "deps": [
+        "thm:ym_sweep"
+      ]
     },
     "thm:ym_weyl_sachs_rg": {
-      "name": "Universal all-SU(N) Cartan-sphere confinement, C4 Sachs holonomy, and denominator-free RG cocycle",
+      "name": "Sharp SU(N) root bound, four-link determinant and changes of scale",
       "standing": "unconditional",
-      "deps": ["thm:ym_bch_gap"]
+      "deps": [
+        "thm:ym_bch_gap"
+      ]
     },
     "thm:ym_ten_interrogative_eversion": {
-      "name": "Weyl-Casimir identity, six-face cube parity, and a transfer bound on the measured span",
+      "name": "Weyl sums, six-face parity and extension of the measured transfer bound",
       "standing": "unconditional",
-      "deps": ["thm:ym_bch_gap", "thm:ym_weyl_sachs_rg"]
+      "deps": [
+        "thm:ym_bch_gap",
+        "thm:ym_weyl_sachs_rg"
+      ]
     },
     "thm:ym_rg_dimensional_transmutation": {
       "name": "Gap assuming Wilson blocking and dense centered transfer convergence",
       "standing": "conditional",
-      "deps": ["thm:ym_sweep", "thm:ym_strong", "thm:ym_ten_interrogative_eversion"]
+      "deps": [
+        "thm:ym_sweep",
+        "thm:ym_strong",
+        "thm:ym_ten_interrogative_eversion"
+      ]
     }
   },
   "open": {
     "open:ym_endpoint": {
       "statement": "Construct a cofinal asymptotically free four-dimensional Wilson family with reflection-positive block transformations and a uniform positive mass bound in physical time.",
+      "deps": [
+        "thm:ym_sweep",
+        "thm:ym_bch_gap",
+        "thm:ym_strong",
+        "prop:ym_maxwell",
+        "thm:ym_weyl_sachs_rg",
+        "thm:ym_ten_interrogative_eversion",
+        "thm:ym_rg_dimensional_transmutation"
+      ],
       "target": "For $SU(N)$ carry weak coupling $\\beta\\gg1$ to $\\beta_{\\mathrm{eff}}\\le1/36$ with gauge-compatible refinements and prove\n$$\\liminf_{a\\downarrow0,\\,L\\uparrow\\infty}\\frac{\\omega(a,L)}a\\frac{1-q(a,L)}{1+q(a,L)}>0.$$\nRequire tight nontrivial Osterwalder--Schrader Schwinger limits and Mosco convergence of the reconstructed physical Hamiltonian.",
-      "consequence": "The gap must survive both limits together. Fixed-volume weak coupling and the strong-coupling estimate below one eighteenth still need a uniform bridge across scales.",
-      "deps": ["thm:ym_sweep", "thm:ym_bch_gap", "thm:ym_strong", "prop:ym_maxwell", "thm:ym_weyl_sachs_rg", "thm:ym_ten_interrogative_eversion", "thm:ym_rg_dimensional_transmutation"]
+      "consequence": "The gap must survive both limits together. Fixed-volume weak coupling and the strong-coupling estimate below one eighteenth still need a uniform bridge across scales."
     }
   }
 }
