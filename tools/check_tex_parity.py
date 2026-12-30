@@ -9,7 +9,6 @@ import argparse
 import ast
 from collections import Counter
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -155,6 +154,11 @@ def challenge_diagram(diagram, dag):
 
 def check_site():
     """Read the shipped links, including their directions, against the source graph."""
+    if __package__:
+        from .build_pages import source_base
+    else:
+        from build_pages import source_base
+
     site = ROOT / "_site"
     dag = json.loads((ROOT / "docs/governance/THEOREM_DAG.json").read_text())
     claims = {**dag["nodes"], **dag["open"]}
@@ -186,8 +190,14 @@ def check_site():
     _, uses = guide.split("\n\n", 1)
     if panel.findtext(".//h2") != guide.splitlines()[0][2:] or panel.findtext("div/p[2]") != uses.split("\n\n")[0]:
         raise ValueError("worked example differs from the review guide")
-    repo, sha = os.getenv("GITHUB_REPOSITORY"), os.getenv("GITHUB_SHA")
-    base = f"https://github.com/{repo}/blob/{sha}/" if repo and sha else "../"
+    # The page and this checker could both select a local link for a fork.
+    # Hold the revision fixed and test who actually receives the link.
+    revision = "a1" * 20
+    if source_base("another-owner/paper", revision) != f"https://github.com/another-owner/paper/blob/{revision}/":
+        raise ValueError("fork links must name the checked repository and revision")
+    if source_base("another-owner/paper", "") != "../":
+        raise ValueError("incomplete address must retain the local route")
+    base = source_base()
     expected = Counter((label, base + path) for label, path in program_links(guide))
     actual = Counter((a.text, a.attrib["href"]) for a in panel.findall(".//li/a"))
     if actual != expected or panel.find("div/a").get("href") != base + "FOR_REVIEWERS.md":
