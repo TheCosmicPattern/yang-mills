@@ -212,11 +212,17 @@ def check_drawn_prerequisites(diagram: str, dag: dict) -> None:
         occupied[key].append((lo, hi, (src, dst)))
 
 
-def source_base():
+def source_base(repo=None, revision=None):
     """Hosted links open the checked edition. Local builds use the adjacent checkout."""
-    repo, revision = os.getenv("GITHUB_REPOSITORY", ""), os.getenv("GITHUB_SHA", "")
-    if (re.fullmatch(r"TheCosmicPattern/[\w.-]+", repo, re.I)
-            and re.fullmatch("[0-9a-f]{40}", revision)):
+    if repo is None:
+        repo = os.getenv("GITHUB_REPOSITORY", "")
+    if revision is None:
+        revision = os.getenv("GITHUB_SHA", "")
+    # A contributor can build this same tree under another owner. A
+    # partial address cannot identify the revision a visitor is reading.
+    if (re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", repo)
+            and repo.split("/")[1] not in (".", "..")
+            and re.fullmatch("[0-9a-fA-F]{40}", revision)):
         return f"https://github.com/{repo}/blob/{revision}/"
     return "../"
 
