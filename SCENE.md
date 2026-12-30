@@ -100,7 +100,7 @@ $$\sum_{T\subseteq S}(-1)^{|T|}
        \sum_{\substack{R\subseteq\{1,\dots,m\}\\ |R|=|T|}}
              |\det A_{R,T}|^2\ \ge 0.$$
 
-The empty determinant is one. Indeed expanding the principal determinant of $I-A_S^*A_S$ in identity entries gives the alternating sum of principal minors of $A_S^*A_S$; Cauchy–Binet gives the displayed squares. A Hermitian matrix is positive semidefinite iff all its principal minors are nonnegative: the forward implication follows by restriction; conversely the coefficients of $\det(tI+H)$ are sums of these minors, hence that polynomial is strictly positive for $t>0$ and $H$ has no negative eigenvalue. This recovers the four-contact calculation when $m=n=2$ and retains the phases and magnitudes through the actual minors at arbitrary size. It requires the stated absent intra-group contacts; an arbitrary Gram network must retain those entries too. The inequalities are a finite local admissibility relation, not a claim of scale-uniform continuum coercivity.
+The empty determinant is one. Indeed expanding the principal determinant of $I-A_S^*A_S$ in identity entries gives the alternating sum of principal minors of $A_S^*A_S$; Cauchy–Binet gives the displayed squares. A Hermitian matrix is positive semidefinite iff all its principal minors are nonnegative: the forward implication follows by restriction; conversely the coefficients of $\det(tI+H)$ are sums of these minors, hence that polynomial is strictly positive for $t>0$ and $H$ has no negative eigenvalue. This recovers the four-contact calculation when $m=n=2$ and retains the phases and magnitudes through the actual minors at arbitrary size. The within-group off-diagonal entries here are **known zeros**. Leaving them unread changes the problem. These finite inequalities give no uniform continuum estimate.
 
 ## When the omitted contacts are unread rather than zero
 
@@ -126,4 +126,46 @@ The failure of two-at-a-time checks occurs with rational complex contacts. Take 
 
 The least possible rank is one if all read magnitudes are one and their centers coincide. Otherwise it is two exactly when **every disk boundary has a common point**, and three when the disks intersect but their boundaries do not all share a point. The clique rank theorem establishes this because each triangle's rank is one plus its Schur rank, and rank at most two is precisely a vanishing Schur determinant. To decide the boundary condition, if any radius is zero test its center throughout; if every boundary is the same nonzero circle it automatically holds; otherwise the intersection candidates of two distinct circle boundaries (at most two) must be tested against every remaining boundary. In the flat four-contact $3/5$ example, $c=1$ lies on both boundaries; setting the remaining unread contact to one realizes rank two, not the rank-four completion with all off-diagonals $3/5$.
 
-The rank test here concerns the common-neighbor family. Specifying additional contacts changes the completion problem. Compare [the two moment towers](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#theorem-iii12--two-blind-moment-towers-neighbor-gap-equipoise-e--2gr-one-way-continuous-seam--cauchybinet-hankel-law), where a determinant alone can also miss a negative direction. [Return to the workshop atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#navigating-across-charts-chains-and-primordial-cleaves).
+### Can one more measurement make a contradiction harder to find?
+
+Count neighbors. Keep both endpoints, the prescribed overlaps and any additional requirement fixed. A failure is **minimal** when deleting any one neighbor restores a realization. How many neighbors can a minimal failure need?
+
+| Requirement for the common overlap | Any dimension | Dimension at most two |
+|---|---:|---:|
+| Magnitude unread | 3 | 4 |
+| Magnitude prescribed between zero and one, exclusive | No uniform bound | 3 |
+
+The disk proof gives the first entry. The other three change the **same feasibility test**. A timing experiment supplies useful examples. Each point on a circle represents a phase, with no specified turn number. A known appointment in [the signed timing calculation](https://github.com/TheCosmicPattern/exact-residuals/blob/4b6047ecd5dd9183e66aba81198dde140f996d46/docs/PROOFS_AND_PLAYBOOKS.md#can-one-clock-explain-every-arrival) supplies additional information.
+
+**Fix the magnitude.** Write $c=r e^{i\phi}$, $0<r<1$. Take $0\le\alpha\le\pi$ and set
+
+$$s=\frac{1-r^2}{2(1-r\cos\alpha)},\qquad a_j=\sqrt s\,e^{i\theta_j},\quad b_j=\sqrt s.$$
+
+Here $(1-r)/2\le s\le(1+r)/2$. The disk condition becomes
+
+$$r^2+s^2-2rs\cos(\phi-\theta_j)\le(1-s)^2
+\quad\Longleftrightarrow\quad \cos(\phi-\theta_j)\ge\cos\alpha.$$
+
+Thus **every** selection of neighbors works precisely when their phases fit in one closed arc of width $2\alpha$. Place $n\ge3$ points at equal spacing and take $\alpha=\pi(1-2/n)$. Each forbidden arc is open, centered opposite its point and of half-width one spacing. They cover the circle. Removing any one of them frees its center, including the two exact boundary contacts. No fixed number of neighbors can expose all failures, even at a fixed $r$.
+
+**Which magnitudes work if the observations stay fixed?** Let the largest gap between the given phases have angular length $g$ (one point gives $2\pi$). For a finite nonempty list the shortest covering arc has length $2\pi-g$. Its midpoint minimizes the greatest angular distance. Therefore at fixed $s$ every candidate $0\le\rho\le1$ is decided by
+
+$$\rho^2+2s\rho\cos(g/2)+2s-1\le0.$$
+
+This includes zero without assigning it a phase. Put $s=3/(7+\sqrt5)$ on the ten equally spaced phases. At $\rho=0$ every selection works. At $\rho=1/2$ each phase permits a distance of three spacings. The largest gap must be at least four. Deleting a point joins its two gaps. Thus a minimal failure has every gap smaller than four and every adjacent sum at least four. Four points have gaps $1,3,3,3$ or $2,2,3,3$ in some order. Marking a start and then forgetting it gives $10(4+6)/4=25$ choices. The adjacent sums total twenty, so at most five points occur. Equality forces alternating gaps adding to four, all two on an odd cycle. This gives just the even and odd positions. Three gaps below four cannot span ten.
+
+**Limit the dimension.** For rank at most two we need the boundaries themselves. Two distinct circles have at most two common points. Each surviving point that fails can be excluded by one more neighbor. Equal circles already work, and a circle of radius zero leaves just its center. Hence four suffice.
+
+For sharpness use the four points $(0,0),(2,0),(0,2),(2,4)$ divided by eight. Take the circle through each triple. Any three circles meet at the point in those three triples. Two circles have just their two defining shared points in common and each is absent from another circle. All four disks intersect by the three-disk test, so the least dimension is three.
+
+These circles really come from Gram data. With center $z$ and radius $R$, each satisfies $|z|+R<1$. Take $|a|^2,|b|^2$ to be the two roots of
+
+$$X^2-(1+|z|^2-R^2)X+|z|^2=0.$$
+
+The discriminant is $((1-|z|)^2-R^2)((1+|z|)^2-R^2)>0$. The roots are nonnegative by their sum and product, less than one by the product and the value at one. Choose the relative phase so $a\overline b=z$.
+
+**Impose both requirements.** Now one circle is already given. One different boundary and at most two exclusions suffice. Take $r=s=1/2$ with phases $0,2\pi/3,4\pi/3$. Each pair shares an endpoint at angular distance $\pi/3$ from both. No endpoint belongs to all three.
+
+**When will a pair suffice?** Measure the half-width $J$ in grid spacings. Centers $i\ne j$ have a common endpoint precisely when $j-i\equiv\pm2J\pmod n$. A single endpoint can serve at most two distinct centers, since these must lie at distance $J$ from it. So the only other minimal failures are triangles of pairwise matches. Starting at $i$, the other two centers must be $i\pm2J$. They must be distinct grid positions and match each other. Equivalently, $2J$ must be an integer whose first positive multiple divisible by $n$ is the third. Each triangle then recurs from its three starts. At $n=10,J=3$ there are ten matching pairs, no triangles and $\binom{10}{2}-10=35$ minimal failures. Change $J$ by any nonzero amount smaller than half a spacing. All 45 pairs now fail, even if the windows grew.
+
+[Try the same selections](examples/worked_run.py) with the interior of each arc available, then with only the ends. Compare [the two moment towers](https://github.com/TheCosmicPattern/exact-residuals/blob/main/docs/PROOFS_AND_PLAYBOOKS.md#theorem-iii12--two-blind-moment-towers-neighbor-gap-equipoise-e--2gr-one-way-continuous-seam--cauchybinet-hankel-law), where positivity also requires more than the determinant. [Return to the workshop atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#navigating-across-charts-chains-and-primordial-cleaves).
