@@ -12,7 +12,8 @@ The programs distinguish exact identities from numerical comparisons.
        their leading coefficient and root-space predictions:
        U(1): 0 modes, slope 0 (FAILING TWIN);
        SU(2): 4 modes, slope 2*sqrt(2);
-       SU(3) regular sample: 12 modes, slope 4*sqrt(2).
+       SU(3) regular sample (1,0,-1): 12 modes, slope 4*sqrt(2);
+       SU(3) wall sample (1,1,-2): 8 modes, slope 2*sqrt(6).
   YM3. The 18-by-18 product Hermite basis gives a numerical ground energy
        and level spacing. The paper proves the lower bound by operator splitting.
   YM4. Exact 4D periodic lattice Maxwell transverse mode:
@@ -21,7 +22,8 @@ The programs distinguish exact identities from numerical comparisons.
   YM5. Exact strong-coupling 4D Wilson Dobrushin threshold: 6 plaquettes * 3
        links = 18 -> contraction c = 18*beta < 1 for beta < 1/18 and exact
        comparison with a uniform refresh of one of V independent fair signs (gap 1/V).
-  YM6. Weyl-cone coefficients at N=2..6, signed four-link determinants
+  YM6. Two-sided root-sum bounds at N=2..6 with both equality cases (the two
+       SU(3) samples of YM2 are the extremes), signed four-link determinants
        and a constant ratio with shrinking numerator and denominator.
 """
 from __future__ import annotations
@@ -278,10 +280,47 @@ def check_ym5_strong_coupling_and_dilution_twin():
 def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
     """YM6: Universal all-SU(N) Weyl-cone confinement (N=2..6 vs N=1), C4 Sachs holonomy,
     and denominator-free RG balance cocycle vs scale-escape failing twin."""
-    # 1. Universal SU(N) Weyl-cone entrywise positivity: S(X)^2 - N(N-1)||X||^2 >= 0
+    # 1. The positive-root sum S(X) = sum_{i<j} |x_i - x_j| of a traceless diagonal
+    # obeys N(N-1)||X||^2 <= S(X)^2 <= (N(N^2-1)/3)||X||^2, both constants attained.
+    def root_sum(x):
+        return sum(abs(a - b) for i, a in enumerate(x) for b in x[i + 1:])
+
+    squared_slopes = {}
     for N in range(2, 7):
         w = [[N - m] * m + [-m] * (N - m) for m in range(1, N)]
+        # In the chamber x_i occurs with a plus sign N-i times and a minus sign
+        # i-1 times, so S is the pairing with rho = (N-1, N-3, ..., 1-N).
+        rho = [N - 1 - 2 * i for i in range(N)]
+        low, top = N * (N - 1), sum(v * v for v in rho)
+        assert 3 * top == N * (N * N - 1) and sum(rho) == 0 and root_sum(rho) == top
+        reach = 3 if N < 5 else 2
+        trials = [head + (-sum(head),) for head in product(range(-reach, reach + 1), repeat=N - 1)]
+        # The box is too small to hold rho at N = 6. Add it and the two extreme
+        # coweights in a shuffled order, so each equality case is met at every N.
+        trials += [tuple(rho[1:] + rho[:1]), tuple(w[0][::-1]), tuple(w[-1][1:] + w[-1][:1])]
+        on_wall = evenly_spaced = 0
+        for x in trials:
+            norm2 = sum(v * v for v in x)
+            if not norm2:
+                continue
+            chamber = sorted(x, reverse=True)
+            s = root_sum(x)
+            assert s == sum(r * v for r, v in zip(rho, chamber))
+            assert low * norm2 <= s * s <= top * norm2
+            wall = len(set(chamber[1:])) == 1 or len(set(chamber[:-1])) == 1
+            even = len({a - b for a, b in zip(chamber, chamber[1:])}) == 1
+            assert (s * s == low * norm2) == wall, (N, x)
+            assert (s * s == top * norm2) == even, (N, x)
+            on_wall += wall
+            evenly_spaced += even
+        assert on_wall and evenly_spaced
+        # Failing twin: read as an upper bound, the lower constant is refused by rho
+        # itself from N = 3 on. At N = 2 the two constants are the same number.
+        assert (low * top < root_sum(rho) ** 2) == (N >= 3) and (low == top) == (N == 2)
+        squared_slopes[N] = (4 * low, Fraction(4 * N * (N * N - 1), 3))
         for m in range(1, N):
+            # The proof uses S(w_m) = N m (N - m). Compute it from the vector.
+            assert sum(w[m - 1]) == 0 and root_sum(w[m - 1]) == N * m * (N - m)
             for l in range(1, N):
                 ip = sum(a * b for a, b in zip(w[m - 1], w[l - 1]))
                 assert ip == N * min(m, l) * (N - max(m, l))
@@ -290,6 +329,16 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
                 assert a_ml == fact and a_ml >= 0
         # Exact saturation at fundamental coweight m=1:
         assert (N * 1 * (N - 1)) ** 2 == N * (N - 1) * (N * 1 * (N - 1))
+    # Squared zero-point slope (2S)^2 on a unit ray. SU(2) has one value. The two
+    # SU(3) rays of YM2, (1,1,-2) and (1,0,-1), are the least and the greatest.
+    assert squared_slopes[2] == (8, 8) and squared_slopes[3] == (24, 32)
+    for a, c in product(range(-6, 7), repeat=2):
+        b = -a - c
+        norm2, s2 = a * a + b * b + c * c, 4 * (a - c) ** 2
+        # Both gaps at N = 3, as identities. They need no ordering of a, b, c.
+        assert s2 == 6 * norm2 + 4 * (a - b) * (b - c) == 8 * norm2 - 12 * b * b
+        if a >= b >= c:
+            assert s2 == root_sum((a, b, c)) ** 2
     # SU(1) has no nonzero traceless diagonal. U(1) has a nonzero
     # Cartan direction but no pair of indices defining a nonzero root.
     circle = (1,)
@@ -341,7 +390,8 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
     # Failing twin: constant normalized ratio T_6 = 1 hides scale escape N_6 = 1/64 -> 0!
     assert t_esc == 1 and n_esc == Fraction(1, 64)
     assert j_per > Fraction(1, 2) and n_per > Fraction(1, 2)
-    return ("YM6 PASS: Weyl bounds for SU(2) through SU(6); the separate U(1) root sum is zero. "
+    return ("YM6 PASS: root sums between sqrt(N(N-1)) and sqrt(N(N^2-1)/3) for SU(2) through SU(6), "
+            "both attained; SU(3) squared slopes run from 24 to 32; the separate U(1) root sum is zero. "
             "C4 Sachs lift (0 -> 1/4), and RG cocycle vs scale-escape twin (T=1, N=1/64)")
 
 

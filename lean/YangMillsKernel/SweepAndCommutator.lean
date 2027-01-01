@@ -140,6 +140,38 @@ theorem weyl_cone_entry_nonneg (N m l : Int)
   have hb : 0 ≤ N * N * m * (N - l) := Int.mul_nonneg ha hNl
   exact Int.mul_nonneg hb hcore
 
+/-- For a traceless triple the positive-root sum in the chamber `a ≥ b ≥ c` is `2 * (a - c)`.
+Its square exceeds six times the squared norm by `4 (a - b)(b - c)` and falls short of eight
+times the squared norm by `12 b²`. Both identities hold for every traceless triple. -/
+theorem su3_root_sum_two_sided (a b c : Int) (htrace : a + b + c = 0) :
+    (2 * (a - c)) * (2 * (a - c))
+        = 6 * (a * a + b * b + c * c) + 4 * ((a - b) * (b - c)) ∧
+    (2 * (a - c)) * (2 * (a - c)) + 12 * (b * b)
+        = 8 * (a * a + b * b + c * c) := by
+  have hb : b = -a - c := by omega
+  subst hb
+  constructor <;> grind
+
+/-- In the chamber the root sum therefore lies between the two constants. The lower one is met
+on a wall (`a = b` or `b = c`) and the upper one where the middle entry is zero, which are the
+directions `(1, 1, -2)` and `(1, 0, -1)` of the paper. -/
+theorem su3_root_sum_bounds (a b c : Int) (htrace : a + b + c = 0)
+    (hab : b ≤ a) (hbc : c ≤ b) :
+    6 * (a * a + b * b + c * c) ≤ (2 * (a - c)) * (2 * (a - c)) ∧
+    (2 * (a - c)) * (2 * (a - c)) ≤ 8 * (a * a + b * b + c * c) := by
+  have h := su3_root_sum_two_sided a b c htrace
+  have hwall : 0 ≤ (a - b) * (b - c) := Int.mul_nonneg (by omega) (by omega)
+  have hmid : 0 ≤ b * b := by
+    simpa [Int.pow_succ] using Int.sq_nonneg b
+  omega
+
+/-- The upper constant read as a lower bound fails on a wall, and the lower constant read as an
+upper bound fails at the evenly spaced direction. -/
+theorem su3_root_sum_constants_not_interchangeable :
+    ((2 * (1 - (-2))) * (2 * (1 - (-2))) : Int) < 8 * (1 * 1 + 1 * 1 + (-2) * (-2)) ∧
+    (6 * (1 * 1 + 0 * 0 + (-1) * (-1)) : Int) < (2 * (1 - (-1))) * (2 * (1 - (-1))) := by
+  decide
+
 /-- Sign of the determinant difference after the paper identifies it with
 `2 * r^4 * (1 - cos theta)`. The two nonnegative factors are hypotheses. -/
 theorem sachs_c4_curvature_lift (r4 oneMinusCos : Int)

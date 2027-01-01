@@ -27,7 +27,7 @@
       ]
     },
     "thm:ym_weyl_sachs_rg": {
-      "name": "Sharp SU(N) root bound, four-link determinant and changes of scale",
+      "name": "Sharp SU(N) root bounds on both sides, four-link determinant and changes of scale",
       "standing": "unconditional",
       "deps": [
         "thm:ym_bch_gap"

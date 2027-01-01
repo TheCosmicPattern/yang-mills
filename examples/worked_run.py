@@ -177,6 +177,20 @@ def main() -> None:
         modes, slope_squared = transverse_modes(diagonal)
         assert (modes, slope_squared) == expected, (group, diagonal, modes, slope_squared)
         print(f"  {group} {diagonal}: {modes} modes, slope squared {slope_squared}")
+    # Those two SU(3) rows are the extremes. All entries but one equal gives
+    # the least squared slope 4N(N-1); evenly spaced entries give the
+    # greatest, 4N(N^2-1)/3. Every other traceless direction lies between.
+    for N in range(2, 7):
+        least, greatest = 4 * N * (N - 1), Fraction(4 * N * (N * N - 1), 3)
+        wall = (N - 1,) + (-1,) * (N - 1)
+        spaced = tuple(range(N - 1, -N, -2))
+        assert transverse_modes(wall) == (4 * (N - 1), least)
+        assert transverse_modes(spaced) == (2 * N * (N - 1), greatest)
+        for head in product(range(-2, 3), repeat=N - 1):
+            diagonal = head + (-sum(head),)
+            if any(diagonal):
+                assert least <= transverse_modes(diagonal)[1] <= greatest
+        print(f"  SU({N}): slope squared from {least} to {greatest} over unit directions.")
 
     beta = Fraction(1, 24)
     contraction = 6 * 3 * beta

@@ -27,7 +27,7 @@ The coefficient is independent of the number of colors. On a periodic Wilson lat
 | $SU(3)$ | $(1,0,-1)$ | 12 | 32 |
 | $SU(3)$ | $(1,1,-2)$ | 8 | 24 |
 
-The last two rows have the same sum of squared root differences. Their sums of absolute differences distinguish them. The paper gives the sharp positive-root bound $\sqrt{N(N-1)}$ on unit traceless directions for $SU(N)$, $N\ge2$.
+The last two rows have the same sum of squared root differences. Their sums of absolute differences distinguish them. Can another unit direction of $SU(3)$ give a slope outside these two? On unit traceless directions of $SU(N)$, $N\ge2$, the positive-root sum lies between $\sqrt{N(N-1)}$ and $\sqrt{N(N^2-1)/3}$, and [both are attained](arxiv_submission/YangMills_Residual.tex). The squared slope is four times its square, so the two $SU(3)$ rows are the least and the greatest values possible: 24 where two entries coincide, 32 where the entries are evenly spaced. For $SU(2)$ the two bounds are the same number.
 
 **Does a bound survive a new measurement?** In the [three-probe experiment](SCENE.md#which-information-does-a-new-probe-need) one sign decides whether the sharp bound $1/5$ survives. Changing it preserves every individual response and the magnitudes of all pairings. Compare [zero opposite entries](SCENE.md#the-nonuniform-plaquette-exact-admissible-holonomy-region), [unknown overlaps](SCENE.md#exact-completion-and-least-rank-of-a-four-contact-loop) and [loops that wind around the lattice](SCENE.md#what-do-local-wilson-actions-discern-about-closed-words).
 
