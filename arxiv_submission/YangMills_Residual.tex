@@ -228,8 +228,8 @@ Let $\ell_b=\cos(2\pi x_1/n)$ on direction-$2$ links and $0$ elsewhere. Then $d^
 \section{Universal all-$SU(N)$ Cartan-sphere confinement, Sachs holonomy, and denominator-free RG cocycles}
 On the two unit $SU(3)$ rays of Theorem~\ref{thm:ym_bch_gap},
 the sum over all roots of the squared frequencies at $r=1$ is six.
-The sums of absolute frequencies are different. What lower bound
-holds for every ray? In (b) we fix the edge magnitudes and ask
+The sums of absolute frequencies are different. Between which bounds
+does that sum lie on every ray, and where are they met? In (b) we fix the edge magnitudes and ask
 how a phase changes the determinant. In (c) a ratio stays fixed
 while its numerator vanishes in the limit.
 
@@ -241,7 +241,15 @@ while its numerator vanishes in the limit.
 \[
  S(X)\;\ge\;\sqrt{N(N-1)}\,\|X\|_{\mathrm{HS}}\;\ge\;\sqrt{2}\,\|X\|_{\mathrm{HS}},
 \]
-with equality in the first bound for nonzero $X$ exactly on the Weyl images of the rays $w_1,w_{N-1}$. The group $SU(1)$ is trivial and has no unit Cartan direction. The circle $U(1)$ has a one-dimensional Lie algebra and no nonzero roots, so its transverse root sum vanishes.
+with equality in the first bound for nonzero $X$ exactly on the Weyl images of the rays $w_1,w_{N-1}$. In the other direction
+\[
+ S(X)\;\le\;\sqrt{N(N^2-1)/3}\;\|X\|_{\mathrm{HS}},
+\]
+with equality for nonzero $X$ exactly on the Weyl images of the ray $\varrho=(N-1,N-3,\dots,1-N)$. The two constants agree only at $N=2$, and the quotient of their squares is $(N+1)/3$. At $N=3$ they are $\sqrt6$ and $\sqrt8$, attained respectively by the directions $(1,1,-2)$ and $(1,0,-1)$ of Theorem~\ref{thm:ym_bch_gap}, and for $x_1\ge x_2\ge x_3$ both gaps are explicit:
+\[
+ S(X)^2\;=\;6\|X\|^2+4(x_1-x_2)(x_2-x_3)\;=\;8\|X\|^2-12x_2^2 .
+\]
+The group $SU(1)$ is trivial and has no unit Cartan direction. The circle $U(1)$ has a one-dimensional Lie algebra and no nonzero roots, so its transverse root sum vanishes.
 \item[(b)] \emph{Gauge-invariant $C_4$ plaquette Sachs lift:} For any 4-link plaquette Gram matrix $G_{C_4}$ with unit diagonal, opposite entries zero, uniform adjacent magnitude $r\in[0,\tfrac12]$ and loop holonomy $\theta$,
 \[
  \det G_{C_4}(r,\theta)\;=\;1-4r^2+2r^4(1-\cos\theta),
@@ -256,6 +264,7 @@ so at the flat-loop threshold $r=\tfrac12$, dissolving curvature ($\theta=0$) co
  A_{m,\ell}\;=\;N^2\min(m,\ell)\bigl(N-\max(m,\ell)\bigr)\Bigl[\max(m,\ell)\bigl(N-\min(m,\ell)\bigr)-(N-1)\Bigr]\;\ge\;0
 \]
 entrywise for all $1\le m,\ell\le N-1$, because $\ell(N-m)-(N-1)=(\ell-1)(N-1-m)+(\ell-m)\ge0$ when $m\le\ell$, vanishing iff $m=\ell=1$ or $m=\ell=N-1$.
+For the upper bound stay in the chamber. There $x_i$ enters $S(X)$ with a plus sign in its $N-i$ pairs with later entries and a minus sign in its $i-1$ pairs with earlier ones, so $S(X)=\sum_i(N+1-2i)x_i=\langle\varrho,X\rangle$. The Cauchy--Schwarz inequality gives $S(X)\le\|\varrho\|\,\|X\|$ with $\|\varrho\|^2=\sum_i(N+1-2i)^2=N(N^2-1)/3$, and equality holds exactly when $X$ is a nonnegative multiple of $\varrho$, which lies in the chamber. At $N=3$ put $x_2=-x_1-x_3$ in $S(X)=2(x_1-x_3)$ to obtain the two displayed identities.
 (b) In the $4\times4$ Hermitian determinant the identity contributes $1$.
 Each of the four single-edge transpositions contributes $-r^2$, and each
 of the two matchings of opposite edges contributes $r^4$. The two oriented
@@ -266,7 +275,7 @@ Every other permutation uses a zero entry. Summing gives the stated formula.
 
 \begin{inwords}
 At each nonzero traceless $SU(N)$ direction, $N\ge2$, the positive-root
-sum is at least $\sqrt{N(N-1)}\,\|X\|$. The unit circle group has no
+sum is at least $\sqrt{N(N-1)}\,\|X\|$ and at most $\sqrt{N(N^2-1)/3}\,\|X\|$. The least value occurs where all entries but one coincide and the greatest where the entries are evenly spaced. On a unit ray of $SU(3)$ the transverse slope therefore lies between $2\sqrt6$ and $4\sqrt2$, and the two rays of Theorem~\ref{thm:ym_bch_gap} are its two extremes. For $SU(2)$ every ray has the same slope. The unit circle group has no
 nonzero roots. In the scale example, numerator and denominator halve
 together. The constant ratio alone cannot certify a positive lower bound
 for the numerator.
@@ -402,8 +411,8 @@ The gap must survive both limits together. Fixed-volume weak coupling and the st
 
 \section*{Verification}
 The Lean library proves the sweep algebra, integer $\mathfrak{su}(2)$
-identities, valley splitting, Weyl-cone nonnegativity and the Weyl
-sum. It checks face parity, incidence arithmetic and the sign of the
+identities, valley splitting, Weyl-cone nonnegativity, the two $SU(3)$ root-sum identities and the Weyl
+sum. The upper root-sum bound for general $N$ is proved above and checked exactly for $N\le6$ in YM6. The library checks face parity, incidence arithmetic and the sign of the
 factored curvature term. After clearing denominators it proves the
 two-probe bound and both directions of the three-probe test for rational
 entries. The block-scale lemma assumes the flow inequality.
