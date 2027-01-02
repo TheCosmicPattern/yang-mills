@@ -29,6 +29,12 @@ The coefficient is independent of the number of colors. On a periodic Wilson lat
 
 The last two rows have the same sum of squared root differences. Their sums of absolute differences distinguish them. Can another unit direction of $SU(3)$ give a slope outside these two? On unit traceless directions of $SU(N)$, $N\ge2$, the positive-root sum lies between $\sqrt{N(N-1)}$ and $\sqrt{N(N^2-1)/3}$, and [both are attained](arxiv_submission/YangMills_Residual.tex). The squared slope is four times its square, so the two $SU(3)$ rows are the least and the greatest values possible: 24 where two entries coincide, 32 where the entries are evenly spaced. For $SU(2)$ the two bounds are the same number.
 
+Neither bound throws anything away. Sort the entries and call the differences between neighbours the gaps. For $SU(3)$ with gaps $u$ and $v$ the squared slope on a unit direction is exactly
+
+$$\frac{96}{3+c^2},\qquad c=\frac{u-v}{u+v}.$$
+
+Close one gap and $c=\pm1$ gives 24. Make the gaps equal and $c=0$ gives 32. For every $N$ the paper writes both inequalities as equations. What the upper bound leaves out is the squared distance from the evenly spaced direction. What the lower bound leaves out is a sum of products of two gaps. Together they always make up the same multiple of the squared length.
+
 **Does a bound survive a new measurement?** In the [three-probe experiment](SCENE.md#which-information-does-a-new-probe-need) one sign decides whether the sharp bound $1/5$ survives. Changing it preserves every individual response and the magnitudes of all pairings. Compare [zero opposite entries](SCENE.md#the-nonuniform-plaquette-exact-admissible-holonomy-region), [unknown overlaps](SCENE.md#exact-completion-and-least-rank-of-a-four-contact-loop) and [loops that wind around the lattice](SCENE.md#what-do-local-wilson-actions-discern-about-closed-words).
 
 <a id="2-theorem-ledger--standing"></a>

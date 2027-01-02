@@ -172,6 +172,50 @@ theorem su3_root_sum_constants_not_interchangeable :
     (6 * (1 * 1 + 0 * 0 + (-1) * (-1)) : Int) < (2 * (1 - (-1))) * (2 * (1 - (-1))) := by
   decide
 
+/-- What the two bounds leave out at `N = 3`, written in the gaps `u`, `v` between neighbouring
+entries. The triple `(2u + v, v - u, -u - 2v)` is three times the traceless chamber triple with
+those gaps, so its root sum is `6 (u + v)`. Above, the remainder is a multiple of `(u - v)²`,
+which is zero exactly at equal gaps. Below, it is a multiple of `u v`, zero exactly on a wall. -/
+theorem su3_root_sum_remainders (u v : Int) :
+    (2 * u + v) + (v - u) + (-u - 2 * v) = 0 ∧
+    8 * ((2 * u + v) * (2 * u + v) + (v - u) * (v - u) + (-u - 2 * v) * (-u - 2 * v))
+        - (6 * (u + v)) * (6 * (u + v)) = 12 * ((u - v) * (u - v)) ∧
+    (6 * (u + v)) * (6 * (u + v))
+        - 6 * ((2 * u + v) * (2 * u + v) + (v - u) * (v - u) + (-u - 2 * v) * (-u - 2 * v))
+        = 36 * (u * v) := by
+  refine ⟨?_, ?_, ?_⟩ <;> grind
+
+/-- The squared root sum over the squared norm is `24 / (3 + c²)` with `c = (u - v) / (u + v)`,
+here with the denominators cleared. On a unit ray the squared slope is four times this. -/
+theorem su3_slope_from_gap_contrast (u v : Int) :
+    (6 * (u + v)) * (6 * (u + v)) * (3 * ((u + v) * (u + v)) + (u - v) * (u - v))
+      = 24 * ((2 * u + v) * (2 * u + v) + (v - u) * (v - u) + (-u - 2 * v) * (-u - 2 * v))
+          * ((u + v) * (u + v)) := by
+  grind
+
+/-- `N = 4` with gaps `a`, `b`, `c`. The root sum is `3a + 4b + 3c` and four times the squared
+norm is `3a² + 4b² + 3c² + 4ab + 2ac + 4bc` (YM6 checks both readings against the vectors).
+Above, three squared gap differences with positive weights. Below, no `a²` or `c²`. -/
+theorem su4_root_sum_remainders (a b c : Int) :
+    5 * (3 * (a * a) + 4 * (b * b) + 3 * (c * c) + 4 * (a * b) + 2 * (a * c) + 4 * (b * c))
+        - (3 * a + 4 * b + 3 * c) * (3 * a + 4 * b + 3 * c)
+      = 2 * ((a - b) * (a - b)) + 2 * ((b - c) * (b - c)) + 4 * ((a - c) * (a - c)) ∧
+    (3 * a + 4 * b + 3 * c) * (3 * a + 4 * b + 3 * c)
+        - 3 * (3 * (a * a) + 4 * (b * b) + 3 * (c * c) + 4 * (a * b) + 2 * (a * c) + 4 * (b * c))
+      = 4 * (b * b) + 12 * (a * b) + 12 * (a * c) + 12 * (b * c) := by
+  constructor <;> grind
+
+/-- `N = 5` with gaps `a`, `b`, `c`, `d`. The root sum is `4a + 6b + 6c + 4d`. The distance from
+even spacing has no `(a - b)²` and no `(c - d)²` term: at this rank the two end pairs of
+neighbouring gaps are compared only through the others. From `N = 6` on that weight is negative. -/
+theorem su5_distance_from_even_spacing (a b c d : Int) :
+    8 * (4 * (a * a) + 6 * (b * b) + 6 * (c * c) + 4 * (d * d)
+          + 2 * (3 * (a * b) + 2 * (a * c) + a * d + 4 * (b * c) + 2 * (b * d) + 3 * (c * d)))
+        - (4 * a + 6 * b + 6 * c + 4 * d) * (4 * a + 6 * b + 6 * c + 4 * d)
+      = 8 * ((a - c) * (a - c)) + 8 * ((a - d) * (a - d))
+        + 4 * ((b - c) * (b - c)) + 8 * ((b - d) * (b - d)) := by
+  grind
+
 /-- Sign of the determinant difference after the paper identifies it with
 `2 * r^4 * (1 - cos theta)`. The two nonnegative factors are hypotheses. -/
 theorem sachs_c4_curvature_lift (r4 oneMinusCos : Int)

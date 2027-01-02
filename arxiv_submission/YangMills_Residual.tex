@@ -229,7 +229,7 @@ Let $\ell_b=\cos(2\pi x_1/n)$ on direction-$2$ links and $0$ elsewhere. Then $d^
 On the two unit $SU(3)$ rays of Theorem~\ref{thm:ym_bch_gap},
 the sum over all roots of the squared frequencies at $r=1$ is six.
 The sums of absolute frequencies are different. Between which bounds
-does that sum lie on every ray, and where are they met? In (b) we fix the edge magnitudes and ask
+does that sum lie on every ray, where are they met, and what exactly does each bound leave out? In (b) we fix the edge magnitudes and ask
 how a phase changes the determinant. In (c) a ratio stays fixed
 while its numerator vanishes in the limit.
 
@@ -245,9 +245,20 @@ with equality in the first bound for nonzero $X$ exactly on the Weyl images of t
 \[
  S(X)\;\le\;\sqrt{N(N^2-1)/3}\;\|X\|_{\mathrm{HS}},
 \]
-with equality for nonzero $X$ exactly on the Weyl images of the ray $\varrho=(N-1,N-3,\dots,1-N)$. The two constants agree only at $N=2$, and the quotient of their squares is $(N+1)/3$. At $N=3$ they are $\sqrt6$ and $\sqrt8$, attained respectively by the directions $(1,1,-2)$ and $(1,0,-1)$ of Theorem~\ref{thm:ym_bch_gap}, and for $x_1\ge x_2\ge x_3$ both gaps are explicit:
+with equality for nonzero $X$ exactly on the Weyl images of the ray $\varrho=(N-1,N-3,\dots,1-N)$. The two constants agree only at $N=2$, and the quotient of their squares is $(N+1)/3$. At $N=3$ they are $\sqrt6$ and $\sqrt8$, attained respectively by the directions $(1,1,-2)$ and $(1,0,-1)$ of Theorem~\ref{thm:ym_bch_gap}, and for $x_1\ge x_2\ge x_3$ both remainders are explicit:
 \[
  S(X)^2\;=\;6\|X\|^2+4(x_1-x_2)(x_2-x_3)\;=\;8\|X\|^2-12x_2^2 .
+\]
+Neither bound discards anything, for any $N$. For $x_1\ge\dots\ge x_N$ write $g_m:=x_m-x_{m+1}\ge0$ for the gaps between neighbouring entries. Then
+\[
+\begin{aligned}
+ \tfrac13N(N^2-1)\,\|X\|^2-S(X)^2&\;=\;\sum_{i<j}(\varrho_ix_j-\varrho_jx_i)^2,\\
+ S(X)^2-N(N-1)\,\|X\|^2&\;=\;\sum_{m\le\ell}(2-\delta_{m\ell})\,m(N-\ell)\bigl[(\ell-1)(N-1-m)+(\ell-m)\bigr]\,g_mg_\ell ,
+\end{aligned}
+\]
+with every term on the right nonnegative. The first remainder is $\|\varrho\|^2$ times the squared distance from $X$ to the ray through $\varrho$. The second contains no square of the first or the last gap, and every product of two different gaps has a positive coefficient. The two remainders add up to $\tfrac13N(N-1)(N-2)\|X\|^2$. At $N=3$, with $u=g_1$ and $v=g_2$, they are $\tfrac43(u-v)^2$ and $4uv$, so that
+\[
+ \frac{S(X)^2}{\|X\|^2}\;=\;\frac{24}{3+c^2},\qquad c\;=\;\frac{u-v}{u+v}\in[-1,1].
 \]
 The group $SU(1)$ is trivial and has no unit Cartan direction. The circle $U(1)$ has a one-dimensional Lie algebra and no nonzero roots, so its transverse root sum vanishes.
 \item[(b)] \emph{Gauge-invariant $C_4$ plaquette Sachs lift:} For any 4-link plaquette Gram matrix $G_{C_4}$ with unit diagonal, opposite entries zero, uniform adjacent magnitude $r\in[0,\tfrac12]$ and loop holonomy $\theta$,
@@ -265,6 +276,8 @@ so at the flat-loop threshold $r=\tfrac12$, dissolving curvature ($\theta=0$) co
 \]
 entrywise for all $1\le m,\ell\le N-1$, because $\ell(N-m)-(N-1)=(\ell-1)(N-1-m)+(\ell-m)\ge0$ when $m\le\ell$, vanishing iff $m=\ell=1$ or $m=\ell=N-1$.
 For the upper bound stay in the chamber. There $x_i$ enters $S(X)$ with a plus sign in its $N-i$ pairs with later entries and a minus sign in its $i-1$ pairs with earlier ones, so $S(X)=\sum_i(N+1-2i)x_i=\langle\varrho,X\rangle$. The Cauchy--Schwarz inequality gives $S(X)\le\|\varrho\|\,\|X\|$ with $\|\varrho\|^2=\sum_i(N+1-2i)^2=N(N^2-1)/3$, and equality holds exactly when $X$ is a nonnegative multiple of $\varrho$, which lies in the chamber. At $N=3$ put $x_2=-x_1-x_3$ in $S(X)=2(x_1-x_3)$ to obtain the two displayed identities.
+The remainders are the same two calculations with nothing dropped. Above, Lagrange's identity $\|\varrho\|^2\|X\|^2-\langle\varrho,X\rangle^2=\sum_{i<j}(\varrho_ix_j-\varrho_jx_i)^2$ replaces the Cauchy--Schwarz inequality, and division by $\|\varrho\|^2$ gives the squared distance to the ray. Below, $g_m=Nc_m$ and $A_{m,\ell}/N^2$ is the displayed coefficient, which vanishes only at $m=\ell\in\{1,N-1\}$. Adding the two lines cancels $S(X)^2$. At $N=3$, $S=2(u+v)$ and $3\|X\|^2=2(u^2+uv+v^2)$, so the remainders are $\tfrac43(u-v)^2$ and $4uv$, and $6\|X\|^2=3(u+v)^2+(u-v)^2$ gives the quotient.
+The first remainder can also be written in the gaps as $\sum_{m<\ell}W_{m\ell}(g_m-g_\ell)^2$ with $W_{m\ell}=\tfrac13m(N-\ell)\bigl[3\ell(N-m)-(N^2-1)\bigr]$, and this is the only such expression, since the products $g_mg_\ell$ fix the weights. Here $W_{12}=\tfrac13(N-1)(N-2)(5-N)$ is positive at $N=3,4$, zero at $N=5$ and negative from $N=6$ on. The squares over pairs of entries stay nonnegative term by term at every $N$. The squares of gap differences do not.
 (b) In the $4\times4$ Hermitian determinant the identity contributes $1$.
 Each of the four single-edge transpositions contributes $-r^2$, and each
 of the two matchings of opposite edges contributes $r^4$. The two oriented
@@ -275,7 +288,7 @@ Every other permutation uses a zero entry. Summing gives the stated formula.
 
 \begin{inwords}
 At each nonzero traceless $SU(N)$ direction, $N\ge2$, the positive-root
-sum is at least $\sqrt{N(N-1)}\,\|X\|$ and at most $\sqrt{N(N^2-1)/3}\,\|X\|$. The least value occurs where all entries but one coincide and the greatest where the entries are evenly spaced. On a unit ray of $SU(3)$ the transverse slope therefore lies between $2\sqrt6$ and $4\sqrt2$, and the two rays of Theorem~\ref{thm:ym_bch_gap} are its two extremes. For $SU(2)$ every ray has the same slope. The unit circle group has no
+sum is at least $\sqrt{N(N-1)}\,\|X\|$ and at most $\sqrt{N(N^2-1)/3}\,\|X\|$. The least value occurs where all entries but one coincide and the greatest where the entries are evenly spaced. Each inequality is an equation once its remainder is written. What the upper bound leaves out is how far the direction is from evenly spaced. What the lower bound leaves out is built from products of two gaps, so it is zero only when a single gap is open and that gap is the first or the last. The two remainders always add up to the same multiple of $\|X\|^2$: a direction cannot move away from one extreme without moving toward the other by exactly that amount. For $SU(3)$ the squared slope on a unit ray is $96/(3+c^2)$, where $c$ compares the two gaps. It is $24$ when one gap is closed, $32$ when the gaps are equal, and every value between occurs once on each side of equal gaps. The two rays of Theorem~\ref{thm:ym_bch_gap} are the two ends. For $SU(2)$ there is one gap and every ray has the same slope. The unit circle group has no
 nonzero roots. In the scale example, numerator and denominator halve
 together. The constant ratio alone cannot certify a positive lower bound
 for the numerator.
@@ -288,6 +301,7 @@ $E_{ij}$ the commutator with $\operatorname{diag}(x)$ is $(x_i-x_j)E_{ij}$.
 On $(1,0,-1)$ all six off-diagonal directions contribute; on $(1,1,-2)$ only four do.
 After division by $\|x\|^2$, the sum of their squares is six in both cases,
 while the square of the sum of their absolute values gives 32 and 24 respectively.
+Squaring after summing keeps the products of two different terms, 26 and 18 here. Squaring before summing drops them, and they carry the whole dependence on the ray.
 Inside the diagonal torus every generator commutes with the same $x$.
 Conjugation there cannot exchange unequal entries. The abelian Weyl sum is empty;
 an exchange of equal entries in $SU(3)$ is instead a reflection with zero displacement.
@@ -412,7 +426,7 @@ The gap must survive both limits together. Fixed-volume weak coupling and the st
 \section*{Verification}
 The Lean library proves the sweep algebra, integer $\mathfrak{su}(2)$
 identities, valley splitting, Weyl-cone nonnegativity, the two $SU(3)$ root-sum identities and the Weyl
-sum. The upper root-sum bound for general $N$ is proved above and checked exactly for $N\le6$ in YM6. The library checks face parity, incidence arithmetic and the sign of the
+sum. The upper root-sum bound and both remainder identities for general $N$ are proved above and checked exactly for $N\le6$ in YM6, with the signs of the gap-difference weights. In the gaps the library proves the remainders at $N=3,4,5$ and the $SU(3)$ quotient. The library checks face parity, incidence arithmetic and the sign of the
 factored curvature term. After clearing denominators it proves the
 two-probe bound and both directions of the three-probe test for rational
 entries. The block-scale lemma assumes the flow inequality.
