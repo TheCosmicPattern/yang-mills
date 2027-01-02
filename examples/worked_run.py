@@ -191,6 +191,15 @@ def main() -> None:
             if any(diagonal):
                 assert least <= transverse_modes(diagonal)[1] <= greatest
         print(f"  SU({N}): slope squared from {least} to {greatest} over unit directions.")
+    # Between the two SU(3) rows nothing is lost: with u, v the differences
+    # between neighbouring sorted entries, slope squared = 96/(3 + c^2),
+    # c = (u - v)/(u + v). One closed gap gives 24, equal gaps give 32.
+    for u, v in product(range(0, 7), repeat=2):
+        if u + v:
+            diagonal = (2 * u + v, v - u, -u - 2 * v)
+            contrast_squared = Fraction((u - v) ** 2, (u + v) ** 2)
+            assert transverse_modes(diagonal)[1] == Fraction(96) / (3 + contrast_squared)
+    print("  SU(3): slope squared = 96/(3+c^2), c = (u-v)/(u+v) for neighbouring gaps u, v.")
 
     beta = Fraction(1, 24)
     contraction = 6 * 3 * beta

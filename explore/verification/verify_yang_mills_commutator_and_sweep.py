@@ -23,8 +23,10 @@ The programs distinguish exact identities from numerical comparisons.
        links = 18 -> contraction c = 18*beta < 1 for beta < 1/18 and exact
        comparison with a uniform refresh of one of V independent fair signs (gap 1/V).
   YM6. Two-sided root-sum bounds at N=2..6 with both equality cases (the two
-       SU(3) samples of YM2 are the extremes), signed four-link determinants
-       and a constant ratio with shrinking numerator and denominator.
+       SU(3) samples of YM2 are the extremes) and what each bound leaves out:
+       above, squares over pairs of entries; below, products of two gaps.
+       Signed four-link determinants and a constant ratio with shrinking
+       numerator and denominator.
 """
 from __future__ import annotations
 
@@ -298,7 +300,12 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
         # The box is too small to hold rho at N = 6. Add it and the two extreme
         # coweights in a shuffled order, so each equality case is met at every N.
         trials += [tuple(rho[1:] + rho[:1]), tuple(w[0][::-1]), tuple(w[-1][1:] + w[-1][:1])]
-        on_wall = evenly_spaced = 0
+        on_wall = evenly_spaced = short_coefficient_refused = 0
+        pairs = [(m, l) for m in range(1, N) for l in range(m, N)]
+        # Gap-difference weights of the upper remainder. They are forced by the
+        # products of two different gaps, so there is no second choice to try.
+        weight = {(m, l): Fraction(m * (N - l) * (3 * l * (N - m) - (N * N - 1)), 3)
+                  for m, l in pairs if m < l}
         for x in trials:
             norm2 = sum(v * v for v in x)
             if not norm2:
@@ -307,6 +314,26 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
             s = root_sum(x)
             assert s == sum(r * v for r, v in zip(rho, chamber))
             assert low * norm2 <= s * s <= top * norm2
+            # What each bound leaves out, as equations. Above: squares over pairs
+            # of entries, which is top times the squared distance to the ray of rho.
+            gap = [a - b for a, b in zip(chamber, chamber[1:])]
+            above = sum((rho[i] * chamber[j] - rho[j] * chamber[i]) ** 2
+                        for i in range(N) for j in range(i + 1, N))
+            # Below: products of two gaps. The square of the first or the last gap
+            # has coefficient zero and every mixed product a positive one.
+            below = sum((1 + (m < l)) * m * (N - l) * ((l - 1) * (N - 1 - m) + (l - m))
+                        * gap[m - 1] * gap[l - 1] for m, l in pairs)
+            assert top * norm2 - s * s == above and s * s - low * norm2 == below
+            assert above + below == Fraction(N * (N - 1) * (N - 2), 3) * norm2
+            # The norm and the root sum themselves, read from the gaps alone.
+            assert s == sum(m * (N - m) * gap[m - 1] for m in range(1, N))
+            assert N * norm2 == sum((1 + (m < l)) * m * (N - l) * gap[m - 1] * gap[l - 1]
+                                    for m, l in pairs)
+            assert above == sum(w * (gap[m - 1] - gap[l - 1]) ** 2 for (m, l), w in weight.items())
+            # Failing twin: drop (l - m) from the bracket and the identity is refused.
+            short = sum((1 + (m < l)) * m * (N - l) * ((l - 1) * (N - 1 - m))
+                        * gap[m - 1] * gap[l - 1] for m, l in pairs)
+            short_coefficient_refused += short != below
             wall = len(set(chamber[1:])) == 1 or len(set(chamber[:-1])) == 1
             even = len({a - b for a, b in zip(chamber, chamber[1:])}) == 1
             assert (s * s == low * norm2) == wall, (N, x)
@@ -314,6 +341,13 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
             on_wall += wall
             evenly_spaced += even
         assert on_wall and evenly_spaced
+        assert bool(short_coefficient_refused) == (N >= 3)
+        # Squares of gap differences stay nonnegative term by term only up to N = 5:
+        # the weight on the first two gaps is (N-1)(N-2)(5-N)/3.
+        if N >= 3:
+            assert weight[1, 2] == Fraction((N - 1) * (N - 2) * (5 - N), 3)
+            assert (min(weight.values()) >= 0) == (N <= 5)
+            assert {k for k, w in weight.items() if w == 0} == ({(1, 2), (3, 4)} if N == 5 else set())
         # Failing twin: read as an upper bound, the lower constant is refused by rho
         # itself from N = 3 on. At N = 2 the two constants are the same number.
         assert (low * top < root_sum(rho) ** 2) == (N >= 3) and (low == top) == (N == 2)
@@ -339,6 +373,11 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
         assert s2 == 6 * norm2 + 4 * (a - b) * (b - c) == 8 * norm2 - 12 * b * b
         if a >= b >= c:
             assert s2 == root_sum((a, b, c)) ** 2
+            # In the two gaps u, v: remainders (4/3)(u-v)^2 and 4uv, and
+            # S^2 / ||X||^2 = 24 / (3 + c^2) with c = (u - v) / (u + v).
+            u, v = a - b, b - c
+            assert 3 * (8 * norm2 - s2) == 4 * (u - v) ** 2 and s2 - 6 * norm2 == 4 * u * v
+            assert s2 * (3 * (u + v) ** 2 + (u - v) ** 2) == 24 * norm2 * (u + v) ** 2
     # SU(1) has no nonzero traceless diagonal. U(1) has a nonzero
     # Cartan direction but no pair of indices defining a nonzero root.
     circle = (1,)
@@ -391,7 +430,8 @@ def check_ym6_all_sun_weyl_cone_sachs_and_rg_cocycle():
     assert t_esc == 1 and n_esc == Fraction(1, 64)
     assert j_per > Fraction(1, 2) and n_per > Fraction(1, 2)
     return ("YM6 PASS: root sums between sqrt(N(N-1)) and sqrt(N(N^2-1)/3) for SU(2) through SU(6), "
-            "both attained; SU(3) squared slopes run from 24 to 32; the separate U(1) root sum is zero. "
+            "both attained, and each bound is an equation with its remainder written out; "
+            "SU(3) squared slopes are 96/(3+c^2), from 24 to 32; the separate U(1) root sum is zero. "
             "C4 Sachs lift (0 -> 1/4), and RG cocycle vs scale-escape twin (T=1, N=1/64)")
 
 
